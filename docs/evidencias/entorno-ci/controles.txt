@@ -1,0 +1,48 @@
+2026-12-20T03:10:40-05:00
+active	active	active	active
+Docker version 29.7.1, build e9452d6
+Docker Compose version v5.2.0
+github.com/docker/buildx v0.36.0 df28b0a0b6a44453a87bd53c438432f4120962c9
+openjdk version "21.0.12" 2026-07-21 LTS
+OpenJDK Runtime Environment Temurin-21.0.12+8 (build 21.0.12+8-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12+8 (build 21.0.12+8-LTS, mixed mode, sharing)
+v24.18.1
+11.19.0
+git version 2.55.0
+Version: 0.72.0
+Plugins instalados y bloqueados por hash: 74
+Plugins inactivos:
+[]
+Controlador Jenkins:
+X-Jenkins: 2.568.1
+Jenkins API (sin credencial): 403
+SonarQube:
+{
+  "version": "26.7.0.124771",
+  "status": "UP"
+}
+03:07:02.973 INFO  SonarScanner CLI 8.1.0.6389
+03:07:52.713 INFO  QUALITY GATE STATUS: PASSED - View details on http://127.0.0.1:19000/dashboard?id=driveflow-entorno
+03:07:53.385 INFO  EXECUTION SUCCESS
+Pruebas SQL de DriveFlow-Entorno #1:
+NOTICE:  BD01 OK | Eventos contiguos para un instructor
+NOTICE:  BD02 OK | Cruce de instructor
+NOTICE:  BD03 OK | Conflicto de vehículo
+NOTICE:  BD04 OK | El alumno no se solapa entre modalidades
+NOTICE:  BD05 OK | Se permiten dos plazas y se rechaza una tercera
+NOTICE:  BD06 OK | Matrícula de otro alumno
+NOTICE:  BD07 OK | Se revierte el cambio si el destino tiene la plaza ocupada
+NOTICE:  BD08 OK | La asistencia no descuenta dos veces
+NOTICE:  BD09 OK | Cancelación y ausencia liberan el saldo
+NOTICE:  BD10 OK | Horas enlazadas al evento correcto
+Finished: SUCCESS
+Trivy (escaneo de vulnerabilidades de las imágenes base, solo HIGH o CRITICAL, sin deduplicar):
+{"imagen":"postgres:17.10-alpine","referencia":["postgres@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193"],"altas":82,"criticas":1}
+{"imagen":"postgres:17.12-alpine","referencia":["postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"],"altas":33,"criticas":1}
+{"imagen":"driveflow/postgres:17.12-local","referencia":["driveflow/postgres@sha256:6c31dbca057ee6eb688c5f2c3edea48dc99eb26a4cdee67c8859641f3b18c14a"],"altas":0,"criticas":0}
+{"imagen":"eclipse-temurin:21.0.12_8-jre-jammy","referencia":["eclipse-temurin@sha256:61d6c7b34d36aee3f45d043101259f97f3c6d428dc2a6f75513789983c5e254f"],"altas":8,"criticas":0}
+{"imagen":"driveflow/java:21-demo","referencia":["driveflow/java@sha256:2c26a5607067f2ec7247544055129e39f5372971fe338fcf5693b23eb6eb3369"],"altas":0,"criticas":0}
+Pruebas Linux independientes del pipeline:
+{'name': 'co.driveflow.PostgresIT', 'tests': '1', 'skipped': '0', 'failures': '0', 'errors': '0', 'timestamp': '2026-12-20T08:08:33.005Z'}
+{'name': 'co.driveflow.RuleTests', 'tests': '2', 'skipped': '0', 'failures': '0', 'errors': '0', 'timestamp': '2026-12-20T08:08:48.055Z'}
+{'name': 'co.driveflow.ServiceIT', 'tests': '1', 'skipped': '0', 'failures': '0', 'errors': '0', 'timestamp': '2026-12-20T08:08:48.104Z'}

@@ -1,0 +1,3 @@
+FROM eclipse-temurin@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+RUN apk upgrade --no-cache
+RUN apk add --no-cache curl
