@@ -1,0 +1,24 @@
+# Instalación y revisión del 20 de diciembre de 2026
+
+## Qué se instaló
+
+El candidato Spring Boot 4.1.0 empaqueta Angular en el mismo JAR. El proceso del contenedor corre como UID 10001. La API usa df_app con permisos de negocio y Flyway utiliza la cuenta de migraciones. PostgreSQL no publica el puerto al anfitrión. Solo se abre 127.0.0.1:18446 para la demo, con un certificado local autofirmado para localhost y 127.0.0.1. [Acceso y cuentas](../../../README.md).
+
+El primer arranque de [Jenkins #5](http://127.0.0.1:18081/job/DriveFlow/5/) sobre 6043fb4 creó el volumen de demo driveflow-approved_pgdemo. El ensayo temporal había usado otro volumen recién creado y aplicó las cuatro migraciones. Al finalizar, la prueba de acceso y saldos y `./infra/demo.ps1 salud` devolvieron 0. El escaneo y el identificador de imagen se conservan en [el informe de entrega](../P10/entrega.md). El perfil histórico de Windows quedó detenido. El script de control de la demo no modifica las herramientas instaladas.
+
+## Repetición de la instalación
+
+Usar el [agente aislado](../../../infra/driveflow-ci/README.md) y desde la raíz ejecutar `wsl.exe -d DriveFlow-CI -u root -- /usr/local/sbin/df-ci`. El servicio Git de solo lectura sirve el último commit confirmado de codex/driveflow al agente. El pipeline elimina exclusivamente su candidato e informes previos, vuelve a copiar los fuentes y reinstala con npm ci. Crea el esquema en Testcontainers y de nuevo en Compose con un volumen propio de cada ensayo. La primera instalación de la demo requiere las imágenes de ejecución preparadas en DriveFlow-CI. En un equipo sin esa distribución se puede reproducir el perfil Windows con los scripts de la [guía de arranque](../../../README.md).
+
+En Windows se ejecutó también `git archive` de d0e798b en un directorio nuevo, build/from-git-d0e798b. Allí `node infra/stage.mjs` devolvió 0. La comparación SHA-256 confirmó igualdad de baseline/frontend/package-lock.json con el lock histórico, V1 con la migración de Flyway y ambos locks del candidato con sus copias en el árbol de compilación. Esta comprobación fue independiente de la instalación completa realizada por Jenkins.
+
+## Prueba de aceptación local
+
+`node frontend/check-demo.mjs` con Chromium desde Windows y las variables del README devolvió 0 sobre la demo de 6043fb4. Verificó los tres perfiles a 360 px, redirección del estudiante ante un enlace administrativo, disponibilidad automática, recarga del filtro de estado, indicadores y anchura. Abrió otra pestaña de cada perfil, salió en la primera y comprobó que recargar la segunda solicitara acceso. El recorrido conserva las clases iniciales.
+
+## Recorrido de tres minutos
+
+1. Durante 45 segundos, entrar con dos estudiantes y elegir la misma práctica automática. Mostrar disponibilidad semanal y hora de Bogotá.
+2. Durante un minuto, confirmar ambas, contrastar los avisos y mostrar el cambio rechazado de [P06](../P06/pruebas.md). Los resultados de la [carrera grabada](../P05/carrera.md) son reproducibles en la instalación de ensayo.
+3. Durante 45 segundos, abrir la práctica terminada del alumno 7 con docente-2, cerrar con sus cinco notas y verificar el avance del titular.
+4. En los 30 segundos finales, mostrar la puerta de calidad, los informes de Trivy y la diferencia entre el primer plan SQL y V4 en [P09](../P09/carga.md).

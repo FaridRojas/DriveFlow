@@ -68,3 +68,18 @@ Los enlaces abren las publicaciones originales y los registros usados para selec
 La prueba local aplicó la migración en PostgreSQL 17.10, ejecutó diez comprobaciones reversibles y verificó la exclusión de vehículo entre dos conexiones. También se resolvió el archivo de bloqueo de npm y se ensayó una instalación aislada con los scripts de paquetes desactivados. Una plantilla vacía de Angular compiló en producción y pasaron sus dos pruebas de ejemplo con Vitest.
 
 El archivo baseline/versiones.csv amplía la procedencia por componente. Dot debe completar el inventario de imágenes, binarios y plugins efectivos de su entorno. Ninguna de estas comprobaciones equivale a una aplicación terminada ni a un pipeline aprobado.
+
+## Versiones efectivas de entrega del 20 de diciembre de 2026
+
+El histórico conserva baseline y los locks en frontend y backend. La compilación del candidato usa [un directorio independiente](../infra/candidate/) debido al bloqueo de [Trivy en #2](evidencias/P10/entrega.md). Los siguientes cambios posteriores al corte se aplican al candidato local.
+
+| Componente | Referencia | Candidato de demo |
+|---|---|---|
+| Angular y CLI | 22.1.0 y CLI 22.1.2 | Angular, CLI, CDK y Material 22.2.1 |
+| Spring MVC | 7.0.8 | 7.0.9 |
+| Tomcat embebido | 11.0.22 | 11.0.25 |
+| Jackson Databind | 3.1.4 | 3.1.7 |
+| PostgreSQL | 17.10 en Windows y Testcontainers | 17.12-local, volumen propio |
+| Java | Temurin 21.0.12+8 para compilar | 21.0.13.1 en la imagen de ejecución |
+
+Se mantienen Spring Boot 4.1.0, JUnit 6.1.2, JaCoCo 0.8.15, Flyway 12.11.0, Gradle 9.6.0, Node 24.18.1 y npm 11.19.0. Las versiones del entorno y complementos están en [el inventario](evidencias/P00/inventario.md). Las dos recetas de las bases de demo se conservan en [infra/driveflow-ci](../infra/driveflow-ci/). Las etiquetas locales identifican los resultados del entorno, que deben volver a escanearse al reconstruir.

@@ -1,0 +1,9 @@
+# Seguridad, estado y versiones
+
+La API autoriza cada operación con el actor de la sesión y las consultas comprueban la relación con el recurso. El JWT de diez minutos reside en memoria. La cookie de renovación usa HttpOnly y Secure. La sesión puede revocarse y una operación de renovación compartida evita tres renovaciones simultáneas del mismo cliente. Véanse [las pruebas de sesión](../../frontend/src/app/api.spec.ts) y [la comprobación del canal](../evidencias/P08/canal.md).
+
+El portal usa componentes standalone y estado local. El identificador de generación impide que una búsqueda lenta reemplace a la más reciente. Los filtros de fecha y agenda sobreviven a la recarga. Las selecciones temporales de transmisión y modalidad se reinician al desmontar Reservar. El arrastre revierte la posición local antes de confirmar la operación en el servidor. El botón Mover ofrece la misma operación sin arrastrar.
+
+Se usan consultas SQL parametrizadas con Spring JDBC para aprovechar las exclusiones de PostgreSQL, las vistas de saldos y las operaciones atómicas. El proyecto incluye el iniciador JPA, sin repositorios JPA en los módulos de negocio. El consejo de respuesta pagina listas en memoria después de obtenerlas. En producción convendría paginar en SQL y sustituir el bloqueo de escritura común por bloqueo ordenado por recurso, con las mismas pruebas de contención.
+
+La rama conserva las dependencias de referencia. El candidato de demo usa correcciones posteriores en un árbol separado. La selección de los manifiestos se comprueba antes de compilar. Se escanea el repositorio completo para clasificar el histórico, cada secreto detectado bloquea y las vulnerabilidades altas o críticas del candidato o de las imágenes impiden su promoción. El resultado corresponde al inventario de esa ejecución. No se concede una excepción permanente a ningún hallazgo de la demo.

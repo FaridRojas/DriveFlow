@@ -1,0 +1,106 @@
+# DriveFlow
+
+Academia ficticia de conducción en Bogotá. Angular sirve los portales de alumno, instructor y administración desde el mismo JAR que la API Spring Boot. PostgreSQL conserva la agenda, la asistencia y el historial de cada matrícula. Las horas indicadas son parámetros de demostración.
+
+## Abrir la demo en este equipo
+
+Abre [DriveFlow](https://127.0.0.1:18446/acceso). Este es el candidato parcheado, instalado con Jenkins en WSL 2 DriveFlow-CI. El certificado TLS local es autofirmado. Ninguna autoridad se añade al equipo. Verifica la salud con el certificado de esta instalación antes de aceptar la excepción local del navegador.
+
+Desde PowerShell en la raíz de DriveFlow ejecuta lo siguiente. El último comando copia la contraseña compartida por las cuentas ficticias. Borra el portapapeles al terminar.
+
+```powershell
+./infra/demo.ps1 estado
+./infra/demo.ps1 salud
+./infra/demo.ps1 clave
+```
+
+Tras un reinicio, ejecuta `./infra/driveflow-ci/entorno.ps1 iniciar` y después `./infra/demo.ps1 iniciar`. Usa `./infra/demo.ps1 detener` para parar solo la aplicación y la base de esta demo. El volumen persiste. Las claves y respaldos están en el directorio privado de runner dentro de la distribución, fuera del repositorio. No reutilices contraseñas ni ingreses datos reales.
+
+| Perfil | Cuenta ficticia | Recorrido |
+| --- | --- | --- |
+| Alumno | alumno-1@example.invalid | Inicio → Reservar → elegir matrícula, fecha y transmisión → revisar franja → confirmar. La agenda permite mover, cancelar y consultar resultados. |
+| Instructor | docente-2@example.invalid | Mi agenda → Asistencia en la práctica vencida del alumno 7 → marcar presente, indicar cinco notas y una observación → Cerrar clase. |
+| Administración | admin@example.invalid | Catálogos → gestionar personas, cursos, flota o jornadas. Indicadores permite consultar el período y la auditoría. |
+
+La instalación crea 25 cuentas. Para la carrera manual abre dos perfiles de navegador independientes y usa alumno-8 y alumno-9, con el mismo dominio de la tabla. Elige el mismo automático, docente y hora antes de confirmar. La franja desaparece al actualizar y solo se genera una reserva. [Ver grabación](docs/evidencias/P05/primera-reserva.webm).
+
+Las jornadas se generan para los próximos 30 días en la primera instalación. Para prolongar el calendario usa Catálogos → Jornadas. La práctica del alumno 7 puede cerrarse una vez. La instalación temporal de CI siempre vuelve a generarla. El perfil de demo es local, sin entregas externas ni mensajes reales.
+
+## Perfil histórico en Windows sin Docker
+
+El perfil histórico conserva dependencias con hallazgos conocidos. Ejecútalo solo para reproducir los ensayos en un entorno aislado. Su dirección es [localhost en 18443](https://localhost:18443/acceso) y usa PostgreSQL 17.10 en 127.0.0.1:55439. Tiene datos y credenciales independientes de la demo aprobada. Tras el arranque, copia su clave desde PowerShell con `Get-Content "$env:LOCALAPPDATA\DriveFlow\demo-password" -Raw | Set-Clipboard`.
+
+Usar un clon local independiente en un equipo Windows x64 con PowerShell, Git, curl y tar disponibles. La preparación descarga herramientas portátiles oficiales en `%LOCALAPPDATA%\DriveFlow`. Las credenciales, el certificado privado, el clúster, los navegadores de ensayo y los logs se guardan en esa carpeta. Los scripts pueden reutilizar las herramientas ya instaladas allí.
+
+```powershell
+./infra/prepare-windows.ps1
+./infra/start.ps1 -Rebuild
+```
+
+La primera construcción requiere acceso a los registros oficiales de npm, Gradle y Maven. Usa el lock de npm y el wrapper Gradle con verificación de SHA-256. Flyway aplica las migraciones pendientes y el perfil demo crea los datos iniciales en una base nueva. Para detener exclusivamente el proceso de la aplicación de esta copia y el clúster del proyecto:
+
+```powershell
+./infra/stop.ps1
+```
+
+## Pruebas
+
+Los comandos siguientes corresponden al perfil histórico en Windows con una base desechable. Las pruebas funcionales crean y cancelan reservas y algunas cierran clases preparadas. La carrera conserva una reserva que puedes inspeccionar en la agenda. Los casos de integración de Jenkins crean su propia base desechable por Testcontainers.
+
+```powershell
+. ./infra/local-env.ps1
+$env:NODE_EXTRA_CA_CERTS="$rt/demo.crt"
+node infra/test-race.mjs
+node infra/test-service.mjs
+node infra/test-catalog.mjs
+node infra/test-live.mjs
+node infra/test-contention.mjs
+./infra/restore-check.ps1
+```
+
+```powershell
+. ./infra/local-env.ps1
+$env:PLAYWRIGHT_BROWSERS_PATH="$rt/browsers"
+Push-Location frontend
+./node_modules/.bin/playwright.cmd install chromium firefox
+node $npmCli test -- --coverage
+node $npmCli run e2e
+node check-live.mjs
+Pop-Location
+Push-Location backend
+./gradlew.bat check jacocoTestReport
+Pop-Location
+```
+
+La carga completa se reproduce con `./infra/test-load.ps1`. Crea una base independiente con prefijo df_load_, añade 10.000 reservas históricas, levanta una segunda API en 18444 y la detiene al finalizar. La recuperación usa pg_dump y pg_restore sobre una base nueva con prefijo df_restore_. Los archivos de respaldo se conservan en la carpeta local privada de DriveFlow.
+
+## Comprobar la demo aprobada desde Windows
+
+Con las dependencias de frontend y los navegadores portátiles disponibles, este recorrido crea sesiones temporales en los tres perfiles. Comprueba redirecciones, transmisión, persistencia del filtro de agenda, anchura móvil, indicadores y salida. No modifica clases ni matrículas.
+
+```powershell
+. ./infra/local-env.ps1
+$env:PLAYWRIGHT_BROWSERS_PATH="$rt/browsers"
+$env:DF_DEMO_PASSWORD=(wsl.exe -d DriveFlow-CI -u runner -- cat /home/runner/.local/share/driveflow-demo/demo).Trim()
+try { node frontend/check-demo.mjs } finally { Remove-Item Env:DF_DEMO_PASSWORD }
+```
+
+## Integración Linux y controles de salida
+
+[Guía de la distribución DriveFlow-CI](infra/driveflow-ci/README.md). El agente local `driveflow-linux` ejecuta el Jenkinsfile y Testcontainers con el socket estándar. Para analizar el último commit:
+
+```powershell
+./infra/driveflow-ci/entorno.ps1 pipeline
+```
+
+El agente parte de un directorio de candidato vacío. `node infra/stage.mjs` copia los fuentes y usa los tres bloqueos de `infra/candidate`. Gradle selecciona las correcciones con `-Pcandidate`. El histórico conserva sus ficheros originales. El código Angular se empaqueta dentro del JAR antes de crear la imagen. El ensayo temporal usa 18445 y elimina su propio volumen. En la promoción la imagen se identifica por commit y se comprueba su ID local. Una actualización respalda la base, verifica acceso y saldos y permite volver a la imagen previa solo con el mismo historial Flyway.
+
+El perfil histórico usa PostgreSQL 17.10 y el perfil de ensayo de despliegue usa las imágenes locales parcheadas en compose.demo.yaml con volumen independiente. El pipeline construye la misma aplicación, escanea la imagen final, el repositorio y PostgreSQL y conserva el SBOM. Un hallazgo bloqueante impide avanzar al ensayo de promoción. [Auditoría y resultados de entrega](docs/evidencias/P10/entrega.md).
+
+## Documentos de la demo
+
+- [Estado, fases y aceptación](ESTADO.md).
+- [Contrato OpenAPI](openapi.yaml) y [modelo relacional](db/modelo.mmd).
+- [Carrera de dos alumnos](docs/evidencias/P05/carrera.md).
+- [Versiones y excepciones del perfil](docs/08_versiones.md).
+- [Decisión de concurrencia](docs/decisiones/agenda.md) y [registro de validación asistida](docs/ia/validacion.md).
