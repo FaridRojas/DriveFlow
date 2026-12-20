@@ -43,7 +43,8 @@ class ServiceIT {
                 "test-catalog.mjs",
                 "test-live.mjs",
                 "test-group.mjs",
-                "test-permissions.mjs")) {
+                "test-permissions.mjs",
+                "test-calendar.mjs")) {
           var command = new ProcessBuilder("node", "../infra/" + test).inheritIO();
           command.environment().put("DF_ORIGIN", "http://127.0.0.1:" + port);
           command.environment().put("DF_DEMO_PASSWORD", password);

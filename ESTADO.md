@@ -99,3 +99,5 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 12:54 -05 · P03, P04, P09 y P10. La rama codex/driveflow estaba limpia sobre 508665f al reanudar. [El usuario reportó aprobada la guía manual](docs/evidencias/P11/reporte-usuario.md). Se revisaron los pendientes de autorización, cruces, accesibilidad y auditoría. Sigue una matriz de API con PostgreSQL desechable. La demo aprobada queda fuera de las escrituras de prueba.
 
 12:59 -05 · P03 y P10. Gradle candidato con Testcontainers y JaCoCo (0) tras corregir la paginación del ensayo. 47 operaciones protegidas, 291 solicitudes autenticadas, 32 comandos conciliados. Sigue P04 con series, continuidad y conflictos.
+
+13:01 -05 · P04. [Calendario](docs/evidencias/P04/pruebas.md) y [formulario de flota](docs/evidencias/P04/formulario-flota.md) en la misma línea de integración. Testcontainers (0), 52 fechas, 4/2/4 y reversión de serie. Próximo control de interfaz y ensayo negativo separado.

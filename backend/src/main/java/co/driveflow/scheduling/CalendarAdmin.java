@@ -72,14 +72,16 @@ public class CalendarAdmin {
     } else {
       require(e.endsAt() != null && e.endsAt().isAfter(e.startsAt()), 422, "Revisa el intervalo.");
       if (type.equals(WINDOWS)) {
-        id = addWindows(e);
+        return addWindows(e);
       } else {
         require(
             (e.vehicleId() == null) != (e.instructorId() == null)
                 && e.reason() != null
-                && !e.reason().isBlank(),
+                && !e.reason().isBlank()
+                && e.reason().length() <= 240,
             422,
             "Selecciona un recurso e indica el motivo.");
+        checkEvent(e, e.endsAt());
         id =
             s.id(
                 "insert into"
@@ -98,23 +100,83 @@ public class CalendarAdmin {
     return Map.of("id", id);
   }
 
-  private UUID addWindows(Entry e) {
+  private Object addWindows(Entry e) {
     int repeats = e.repeatWeeks() == null ? 1 : e.repeatWeeks();
     require(repeats >= 1 && repeats <= 52, 422, "Repetición inválida.");
-    UUID id = null;
-    for (int i = 0; i < repeats; i++)
-      id =
+    require(e.instructorId() != null, 422, "Selecciona un instructor.");
+    List<UUID> ids = new ArrayList<>();
+    for (int i = 0; i < repeats; i++) {
+      checkWindow(e.instructorId(), e.startsAt().plusWeeks(i), e.endsAt().plusWeeks(i), null);
+      UUID id =
           s.id(
               "insert into work_window(instructor_id,starts_at,ends_at) values(?,?,?) returning"
                   + " id",
               e.instructorId(),
               e.startsAt().plusWeeks(i),
               e.endsAt().plusWeeks(i));
-    return id;
+      ids.add(id);
+      s.audit("CREATED", WINDOWS, id);
+    }
+    return Map.of("id", ids.getLast(), "ids", ids);
+  }
+
+  private void checkWindow(UUID teacher, OffsetDateTime start, OffsetDateTime end, UUID except) {
+    rejectOverlaps(
+        s.rows(
+            """
+            select 'Jornada' as label, starts_at,ends_at from work_window
+            where instructor_id=? and starts_at<? and ends_at>? and id is distinct from ?::uuid
+            order by starts_at limit 6
+            """,
+            teacher,
+            end,
+            start,
+            except));
+  }
+
+  private void checkEvent(Entry e, OffsetDateTime end) {
+    rejectOverlaps(
+        s.rows(
+            """
+            select case kind when 'PRACTICE' then 'Práctica' when 'THEORY' then 'Teoría'
+              else 'Bloqueo' end as label,starts_at,ends_at from calendar_event
+            where status<>'CANCELLED' and (instructor_id=? or vehicle_id=?) and starts_at<? and ends_at>?
+            order by starts_at limit 6
+            """,
+            e.instructorId(),
+            e.vehicleId(),
+            end,
+            e.startsAt()));
+  }
+
+  private static void rejectOverlaps(List<Map<String, Object>> rows) {
+    if (rows.isEmpty()) return;
+    var ranges = new StringJoiner(". ");
+    var format =
+        java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+            .withZone(ZoneId.of("America/Bogota"));
+    rows.stream()
+        .limit(5)
+        .forEach(
+            row ->
+                ranges.add(
+                    row.get("label")
+                        + " del "
+                        + format.format(((java.sql.Timestamp) row.get("starts_at")).toInstant())
+                        + " al "
+                        + format.format(((java.sql.Timestamp) row.get("ends_at")).toInstant())));
+    if (rows.size() > 5) ranges.add("Hay más cruces en la agenda");
+    throw new org.springframework.web.server.ResponseStatusException(
+        org.springframework.http.HttpStatus.CONFLICT,
+        "Cruces en horario de Bogotá. " + ranges + ". Elige otro intervalo.");
   }
 
   private UUID publishTheory(Actor a, Entry e) {
     a.only("ADMIN");
+    require(
+        e.instructorId() != null && e.courseId() != null && e.vehicleId() == null,
+        422,
+        "Selecciona curso e instructor sin vehículo.");
     require(
         e.startsAt().getMinute() == 0
             && e.startsAt().getSecond() == 0
@@ -136,6 +198,7 @@ public class CalendarAdmin {
             e.startsAt().plusHours(1)),
         409,
         "Falta jornada habilitada.");
+    checkEvent(e, e.startsAt().plusHours(1));
     return s.id(
         "insert into"
             + " calendar_event(kind,course_id,instructor_id,starts_at,ends_at,capacity,created_by)"
@@ -169,6 +232,7 @@ public class CalendarAdmin {
             e.endsAt()),
         409,
         "El recorte dejaría una clase o bloqueo fuera de jornada.");
+    checkWindow((UUID) w.get(INSTRUCTOR_ID), e.startsAt(), e.endsAt(), id);
     s.db.update(
         "update work_window set starts_at=?,ends_at=? where id=?", e.startsAt(), e.endsAt(), id);
     s.audit("UPDATED", WINDOWS, id);
