@@ -7,7 +7,10 @@ services:
       POSTGRES_USER: driveflow
       POSTGRES_PASSWORD_FILE: /run/secrets/db_password
     secrets: [db_password,app_password]
-    volumes: [pgdata:/var/lib/postgresql/data, ./infra/postgres-init.sh:/docker-entrypoint-initdb.d/10-role.sh:ro, ./infra/runtime-role.sql:/opt/df/runtime-role.sql:ro]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - "${DF_INIT_DIR:-./infra}/postgres-init.sh:/docker-entrypoint-initdb.d/10-role.sh:ro"
+      - "${DF_INIT_DIR:-./infra}/runtime-role.sql:/opt/df/runtime-role.sql:ro"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U driveflow -d driveflow"]
       interval: 5s
@@ -41,7 +44,7 @@ services:
       retries: 15
     volumes: ["${DF_TLS_CERT:?Ruta del certificado}:/run/certs/demo.crt:ro"]
 secrets:
-  app_password: {file: "${DF_APP_SECRET:?Ruta de secreto de aplicación}"}
+  app_password: {file: "${DF_APP_SECRET:?Ruta de secreto de aplicaciÃ³n}"}
   db_password: {file: "${DF_DB_SECRET:?Ruta de secreto PostgreSQL}"}
   demo_password: {file: "${DF_DEMO_SECRET:?Ruta de secreto demo}"}
   tls_store: {file: "${DF_TLS_STORE:?Ruta de PKCS12}"}

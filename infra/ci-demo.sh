@@ -18,6 +18,8 @@ chmod a+r infra/postgres-init.sh infra/runtime-role.sql
 docker compose up --wait --wait-timeout 180 --no-build
 export NODE_EXTRA_CA_CERTS="$DF_TLS_CERT" DF_DEMO_PASSWORD="$(cat "$DF_DEMO_SECRET")" DF_ORIGIN=https://localhost:18445
 node infra/test-race.mjs
+node infra/test-service.mjs
+node infra/test-contention.mjs
 export DF_CAPTURE_DIR="$PWD/evidence"
 mkdir -p "$DF_CAPTURE_DIR"
 (cd frontend && npm run e2e)
