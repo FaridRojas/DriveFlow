@@ -1,0 +1,3 @@
+# Última plaza y saldo cero
+
+20 de diciembre de 2026. En Testcontainers, `node infra/test-service.mjs` pasó la competencia por la última plaza y la baja. Un cambio hacia una práctica ocupada devolvió 409 y mantuvo la original. El cambio válido devolvió 201. Se probó además `node infra/test-catalog.mjs` en Windows. Se creó una matrícula de una hora y se reservó hasta dejarla en cero. El retiro dio 409. Se forzó una modalidad incorrecta en el cambio después de actualizar la reserva original. El 422 dejó la original BOOKED y una hora reservada. Cambiar a otra franja válida mantuvo el saldo cero y cancelar devolvió exactamente una hora. Ambos scripts terminaron con código 0. RuleTests verifica a 12 h, 11 h 59 min, administrador y clase iniciada.

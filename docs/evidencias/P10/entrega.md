@@ -16,3 +16,8 @@ La aplicación del perfil solicitado queda limitada a la demo local. La puerta p
 Jenkins #3 sobre 70707e5 pasó las pruebas Angular, Java y Testcontainers. SonarQube rechazó el candidato por cobertura nueva de 58 % y 59 observaciones. La imagen no se promovió. Se mantienen los umbrales y se amplían las pruebas.
 
 `./infra/restore-check.ps1` devolvió 0 en Windows. En 3,71 s restauró en df_restore_47fb38b9e191 y comparó 26 usuarios, 37 reservas y las cuatro migraciones correctas. Saldos en orden completadas, reservadas, disponibles. Práctica 2, 3, 198. Teoría 0, 1, 79. Checksums V1 a V4 iguales en origen y copia (-1771130691, 548692488, 1360246159, -224571438).
+
+
+El job #4 del commit c4fb648 mantuvo el bloqueo por cinco observaciones de SonarQube aun con cobertura de 82,3 %. Se extrajeron funciones, se corrigió el ciclo de inicio de Angular y se asignaron los escenarios de Playwright a sus proyectos de navegador. El job #5 de 6043fb4 pasó la puerta de calidad con 83,7 % de cobertura en código nuevo, cero observaciones nuevas y 0 % de duplicación nueva.
+
+El escaneo de #5 dio 0 secretos y 0 hallazgos HIGH/CRITICAL en candidato, imagen final y PostgreSQL de demo. El repositorio completo conserva 19 detecciones HIGH/CRITICAL y la imagen PostgreSQL histórica 83. Se mantienen en los informes. Durante el escaneo se advirtió de metadatos incompletos de CVE-2026-155441 y del ciclo de soporte de Alpine 3.25. Estos resultados describen la base disponible en la fecha del ensayo.

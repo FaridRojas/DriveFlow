@@ -21,3 +21,6 @@ La verificación de compatibilidad, versiones de imágenes, plugins, dependencia
 Registro de arranque del 2026-12-20T02:50:52.0893711-05:00.
 
 2026-12-20T02:56:15.4853793-05:00 — Temurin 21.0.12+8 (Adoptium, ZIP comprobado contra SHA-256 de la API), Gradle 9.6.0 (suma en wrapper), Node 24.18.1, npm 11.19.0 y PostgreSQL EDB 17.10 en %LOCALAPPDATA%\DriveFlow. Clúster nuevo con SCRAM en 127.0.0.1:55439. Git anfitrión 2.40.1.windows.1. Docker y Jenkins ausentes del PATH Windows. DriveFlow-CI en preparación por separado.
+
+
+Se completó el inventario con [los controles de DriveFlow-CI](../entorno-ci/README.md) y el [lock de extensiones](../../../infra/driveflow-ci/plugins.lock). Git Linux 2.55.0, Docker 29.7.1, Compose 5.2.0, Jenkins 2.568.1, Trivy 0.72.0 y SonarScanner 8.1.0.6389. WSL tiene un límite de 5 GB. El agente es persistente y trabaja con un solo ejecutor. Los directorios de candidato e informes se recrean en cada ejecución. Windows usa Git anfitrión solo para gestionar la copia independiente.

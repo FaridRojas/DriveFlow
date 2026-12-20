@@ -15,3 +15,13 @@ Registro recuperado de df_load_5f6a319aa5.log. En los últimos 300 segundos hast
 ## Repetición con V4, 20 de diciembre de 2026
 
 `./infra/test-load.ps1` terminó con código 0 sobre la API Windows en 18444, con datos de `infra/load-fixture.sql` en una base nueva. [Medición del cliente](cliente.json) en milisegundos. En 13.606 lecturas, p50 29,04, p95 42,70 y p99 54,48. En 1.323 altas p50 29,65, p95 62,84 y p99 88,63. Hubo 37 conflictos esperados y 0 errores. Se cumplieron los tiempos de RNF03 con la afinidad y el heap indicados. Falta reproducir el límite conjunto de CPU y memoria en contenedores. El ensayo precede a los últimos cambios de cobertura y no identifica un binario de entrega.
+
+## Pantallas verificadas
+
+El 20 de diciembre, en Windows, `npm run e2e` sobre 1318cdb pasó 15 pruebas en 56,4 s, con un worker y sin reintentos. Los dos recorridos por combinación probaron acceso, reserva, cancelación, agenda, recarga, docente y administración. Además se hicieron dos series de capturas y [una carrera en navegador](../P05/carrera.md). La [conciliación grupal](../P07/pruebas.md) y la [prueba de teclado y recuperación](../P08/canal.md) son independientes. No se ha realizado una auditoría humana completa de WCAG.
+
+| Vista | 360 px | 1440 px |
+|---|---|---|
+| Estudiante | [Móvil](alumno-1-chromium-360.png) | [Escritorio](alumno-1-chromium-1440.png) |
+| Instructor | [Móvil](docente-1-chromium-360.png) | [Escritorio](docente-1-chromium-1440.png) |
+| Administración | [Móvil](admin-chromium-360.png) | [Escritorio](admin-chromium-1440.png) |

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { login } from "./api-test-client.mjs";
+import { login, headers } from "./api-test-client.mjs";
 const [admin, student, teacher] = await Promise.all(
   ["admin", "alumno-1", "docente-1"].map(login),
 );
@@ -48,6 +48,66 @@ assert.equal(
   (await admin.call("courses/" + course.id, "PATCH", { practiceHours: 2 }))
     .status,
   409,
+);
+
+// A one-hour course must support replacement without any free hours.
+const period = new URLSearchParams({
+  enrollmentId: en.id,
+  kind: "PRACTICE",
+  transmission: "MANUAL",
+  from: new Date(Date.now() + 86400000 * 9).toISOString(),
+  to: new Date(Date.now() + 86400000 * 11).toISOString(),
+});
+const available = () => admin.json("availability?" + period);
+const hours = async () =>
+  (await admin.json("enrollments/" + en.id + "/progress")).find(
+    (h) => h.kind === "PRACTICE",
+  );
+const choose = ({ startsAt, instructorId, vehicleId }) => ({
+  enrollmentId: en.id,
+  kind: "PRACTICE",
+  startsAt,
+  instructorId,
+  vehicleId,
+});
+const [slot] = await available();
+const first = await admin.json("bookings", "POST", choose(slot), headers());
+assert.equal(Number((await hours()).available), 0);
+assert.equal(
+  (await admin.call("enrollments/" + en.id, "PATCH", { status: "WITHDRAWN" }))
+    .status,
+  409,
+);
+period.set("replacingBookingId", first.id);
+const next = (await available()).find((r) => r.startsAt !== slot.startsAt);
+const moveUrl = "bookings/" + first.id + "/move";
+const bad = {
+  reason: "Reversión",
+  destination: { ...choose(next), kind: "THEORY" },
+};
+assert.equal(
+  (await admin.call(moveUrl, "POST", bad, headers(first.version))).status,
+  422,
+);
+assert.equal((await admin.json("bookings/" + first.id)).status, "BOOKED");
+assert.equal(Number((await hours()).reserved), 1);
+const second = await admin.json(
+  moveUrl,
+  "POST",
+  { reason: "Nueva fecha", destination: choose(next) },
+  headers(first.version),
+);
+assert.equal((await admin.json("bookings/" + first.id)).status, "CANCELLED");
+assert.equal(Number((await hours()).available), 0);
+await admin.json(
+  "bookings/" + second.id + "/cancel",
+  "POST",
+  { reason: "Fin de prueba" },
+  headers(second.version),
+);
+assert.equal(Number((await hours()).available), 1);
+console.log(
+  "Movimiento con saldo cero, reversión, retiro rechazado y liberación única verificados.",
 );
 await admin.json("enrollments/" + en.id, "PATCH", { status: "WITHDRAWN" });
 const date = new Date(Date.now() + 32 * 86400000).toISOString().slice(0, 10);
