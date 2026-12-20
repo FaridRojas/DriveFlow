@@ -17,7 +17,7 @@ Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificad
 | P06 | Teoría, cambio atómico y cancelación | verificada | [Última plaza, cambio con saldo cero y reversión](docs/evidencias/P06/pruebas.md). |
 | P07 | Asistencia, evaluación y progreso | verificada | [Asistencia y avance](docs/evidencias/P07/pruebas.md). Verificado el paso a COMPLETED al alcanzar los dos objetivos. |
 | P08 | Notificaciones y WebSocket | verificada | [Canal, desconexión, respaldo y aviso único](docs/evidencias/P08/canal.md). |
-| P09 | Indicadores, accesibilidad y carga | parcial | [Mediciones y capturas](docs/evidencias/P09/carga.md). Sin límite de memoria conjunto de referencia ni revisión completa de accesibilidad. |
+| P09 | Indicadores, accesibilidad y carga | parcial | [Mediciones y capturas](docs/evidencias/P09/carga.md). Límites conjuntos de CPU y memoria probados. Revisión integral de accesibilidad pendiente. |
 | P10 | Jenkins, seguridad y recuperación | parcial | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Fallos reales antes de promoción. Falta inyectar un fallo controlado en una rama temporal. |
 | P11 | Instalación limpia y entrega | verificada | [Instalación, demo y guion](docs/evidencias/P11/entrega.md). Revisión humana pendiente. |
 
@@ -51,10 +51,10 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 | RF14 | Progreso y finalización con los dos objetivos | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
 | RF15 | Reseña, lectura persistente y recordatorio deduplicado | Windows y WSL · PostgreSQL 17 | verificada | [P08](docs/evidencias/P08/canal.md) |
 | RF16 | Informe 1 clase, 50 % y 10 %. Auditoría de cierre único | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
-| RNF01 | Autorización por rol y titular en casos críticos. Sin matriz exhaustiva | Windows y WSL · PostgreSQL 17 | parcial | [P03](docs/evidencias/P03/pruebas.md) |
+| RNF01 | 105 consultas por rol y titular. Faltan combinaciones de escritura | Windows y WSL · PostgreSQL 17 | parcial | [P03](docs/evidencias/P03/pruebas.md) |
 | RNF02 | Diez franjas y diez grupos nuevos, 20 solicitudes por lote. Cero solapes | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
-| RNF03 | p95 de lectura 42,70 ms y escritura 62,84 ms. Afinidad parcial | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
-| RNF04 | Teclado en acceso y foco en confirmación. Sin auditoría AA integral | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
+| RNF03 | p95 de lectura 57,74 ms y alta 68,43 ms con 4 CPU lógicas y 8 GiB | Windows · PostgreSQL 17.10 | verificada | [P09](docs/evidencias/P09/carga.md) |
+| RNF04 | Teclado, etiquetas y contraste mínimo medido 5,66 a 1. Sin auditoría AA integral | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
 | RNF05 | Chromium y Firefox en tres anchos. Persistencia probada para agenda, no para todos los filtros | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
 | RNF06 | Sesión activa 118 ms, respaldo 30,28 s y reconexión | Windows y WSL · PostgreSQL 17 | verificada | [P08](docs/evidencias/P08/canal.md) |
 | RNF07 | Trivy sin secretos detectados y muestra de auditoría. Sin conciliación del 100 % de escrituras | Windows y WSL · PostgreSQL 17 | parcial | [P10](docs/evidencias/P10/entrega.md) |
@@ -80,3 +80,5 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 2026-12-20 11:02 -05 · P09/P10 · La revisión 1d05334 pasó 30 pruebas Vitest en Windows. Jenkins #7 registró 84,1 % en SonarQube con cero observaciones y duplicación nueva. El recorrido de teclado de la demo d0e798b devolvió 0. Se inició una carga del JAR histórico 1d05334 en df_load_d860b6a672 con afinidad 0xF y 8 GiB compartidos. Esperar la medición completa y el nuevo despliegue antes de cerrar.
 
 2026-12-20 11:05 -05 · P09/P10 · #7 falló en el selector del nuevo filtro administrativo. Se interrumpieron las repeticiones tras reproducir el fallo. El control impidió que cambiara la versión d0e798b. Se corrigió el selector y se inició de nuevo la validación completa. Véase [entrega](docs/evidencias/P10/entrega.md).
+
+2026-12-20 11:07 -05 · P09 · `./infra/test-load-capped.ps1` (0), [salida limitada](docs/evidencias/P09/limites.txt). Disponibilidad p95 57,74 ms y alta p95 68,43 ms. 31 conflictos y ningún error. El wrapper Windows descargó y validó Gradle 9.6.0 con JDK 21.0.12. Falta confirmar la promoción con la corrección de Playwright.

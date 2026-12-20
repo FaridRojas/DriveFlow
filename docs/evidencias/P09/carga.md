@@ -35,3 +35,14 @@ Sobre la demo d0e798b se ejecutó `node frontend/check-accessibility.mjs` en Chr
 ## Protocolo de recursos compartidos
 
 Con el clúster histórico detenido, `./infra/test-load-capped.ps1` crea un proceso hijo de PowerShell para el ensayo. Un Job Object de Windows impone conjuntamente 8 GiB de memoria comprometida y afinidad a cuatro procesadores lógicos. Se comprueba con IsProcessInJob y ProcessorAffinity que pertenecen al grupo el servidor PostgreSQL, Java y el intérprete que inicia el generador. Solo se inicia PostgreSQL en el clúster nuevo de DriveFlow, separado de la demo en WSL. Al finalizar se detienen la API de ensayo y el clúster. El primer intento de arranque usó una ruta de PowerShell no disponible, se corrigió tomando la ruta del proceso en uso.
+
+### Resultado acotado
+
+El ensayo del 20 de diciembre a las 11:00 en Windows 11 x64 terminó a las 11:07 con salida 0. El frontend histórico y el JAR se compilaron desde 1d05334, antes del cambio exclusivo del selector en Playwright. PostgreSQL 17.10 usó la base nueva df_load_d860b6a672. Se cargaron 500 matrículas y 10.000 reservas sintéticas. El proceso limitó a cuatro CPU lógicas y 8 GiB el conjunto incluido el generador. Spring ejecutó con heap máximo de 384 MiB. En paralelo hubo actividad de Jenkins en WSL, fuera del grupo de procesos.
+
+Tras 60 segundos de calentamiento, se midieron cinco minutos con 20 clientes. El cliente consultó un intervalo de siete días para transmisión automática y pidió la primera página. Cada diez ciclos intentó una reserva y canceló las altas con éxito. Los 31 conflictos esperados se contabilizaron aparte, incluidos los del calentamiento. Cero errores inesperados. Se cumplieron los dos límites de RNF03. [Salida real](limites.txt).
+
+| Operación | Muestras | p50 ms | p95 ms | p99 ms | Umbral p95 ms |
+|---|---:|---:|---:|---:|---:|
+| Disponibilidad | 13.459 | 32,09 | 57,74 | 76,01 | < 500 |
+| Alta confirmada | 1.333 | 28,35 | 68,43 | 99,97 | < 800 |

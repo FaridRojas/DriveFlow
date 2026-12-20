@@ -1,0 +1,22 @@
+pwsh PID 29760 in shared 8 GiB job, mask 0xF
+waiting for server to start.... done
+server started
+postgres PID 25768 in shared 8 GiB job, mask 0xF
+java PID 27704 in shared 8 GiB job, mask 0xF
+Base de ensayo df_load_d860b6a672
+BEGIN
+DO
+SELECT 20
+SELECT 3
+SELECT 3
+INSERT 0 1
+SELECT 500
+INSERT 0 500
+SELECT 10000
+INSERT 0 10000
+UPDATE 10000
+INSERT 0 10000
+COMMIT
+{"clients":20,"warmupSeconds":60,"measurementSeconds":300,"reads":{"requests":13459,"p50":32.086100000014994,"p95":57.73560000001453,"p99":76.01339999999618},"writes":{"requests":1333,"p50":28.354699999996228,"p95":68.42919999995502,"p99":99.97450000001118},"conflicts":31,"errors":0}
+waiting for server to shut down.... done
+server stopped
