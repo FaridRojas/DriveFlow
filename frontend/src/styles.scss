@@ -349,7 +349,18 @@ nav a:last-child {
   display: block;
 }
 .next {
-  background: #123a36 url(/track.svg) bottom right / 15rem auto no-repeat;
+  position: relative;
+  background: #123a36;
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 15rem);
+    height: 8rem;
+    background: url(/track.svg) bottom right / contain no-repeat;
+    pointer-events: none;
+  }
   color: white;
   padding-bottom: 8.5rem;
   a {
@@ -375,10 +386,10 @@ nav a:last-child {
 }
 .feedback {
   position: sticky;
-  top: .75rem;
+  top: 0.75rem;
   z-index: 5;
   border: 1px solid #799c76;
-  box-shadow: 0 .4rem 1rem #123a3626;
+  box-shadow: 0 0.4rem 1rem #123a3626;
   display: block;
   margin: 0.5rem 0;
 }
@@ -456,4 +467,8 @@ nav a:last-child {
   border-radius: 0.45rem;
   color: #642b09;
   line-height: 1.5;
+}
+
+df-catalog article button + button {
+  margin-left: 0.35rem;
 }

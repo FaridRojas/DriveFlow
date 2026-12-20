@@ -77,6 +77,13 @@ type Row = Record<string, any>;
     @if (!instructor || type !== 'theory-sessions') {
       <form (ngSubmit)="save()">
         <h3>{{ editing ? 'Editar registro' : 'Nuevo registro' }}</h3>
+        @if (instructor) {
+          <p class="muted">Los cambios se aplican a tu horario en Bogotá.</p>
+        } @else if (type === 'blocks') {
+          <p class="muted">
+            Selecciona solo un instructor o un vehículo. Indica las horas de Bogotá.
+          </p>
+        }
         <div class="filters">
           @for (f of fields; track f[0]) {
             <label
@@ -182,7 +189,7 @@ export class Catalog implements OnInit {
   form: Row = {};
   editing = '';
   rows: Row[] = [];
-  refs: Record<string, string[][]> = {};
+  refs: Record<string, string[][]> = { teachers: [], students: [], courses: [], vehicles: [] };
   message = '';
   busy = false;
   names: Record<string, string> = {
@@ -203,6 +210,8 @@ export class Catalog implements OnInit {
   get fields() {
     if (this.editing && this.type === 'windows')
       return schemas[this.type].filter((f) => ['startsAt', 'endsAt'].includes(f[0]));
+    if (this.instructor)
+      return schemas[this.type].filter((f) => !['instructorId', 'vehicleId'].includes(f[0]));
     return schemas[this.type].filter(
       (f) => !this.editing || !['role', 'password', 'code'].includes(f[0]),
     );

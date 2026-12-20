@@ -78,7 +78,11 @@ public class Store {
   }
 
   public void audit(String action, String type, UUID object) {
-    recordChange(action, type, object);
+    auditSeries(action, type, List.of(object));
+  }
+
+  public void auditSeries(String action, String type, List<UUID> objects) {
+    objects.forEach(object -> recordChange(action, type, object));
     events.publishEvent(new co.driveflow.messaging.Live.Invalidation(action, null));
   }
 

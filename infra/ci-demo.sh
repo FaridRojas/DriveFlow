@@ -25,4 +25,5 @@ export DF_CAPTURE_DIR="$PWD/evidence"
 mkdir -p "$DF_CAPTURE_DIR"
 (cd frontend && npm run e2e && node check-live.mjs)
 (cd frontend && node check-accessibility.mjs) | tee evidence/accessibility.txt
+(cd frontend && node check-windows.mjs) | tee evidence/windows.txt
 bash infra/restore-demo.sh | tee evidence/restore.txt

@@ -117,8 +117,8 @@ public class CalendarAdmin {
               e.startsAt().plusWeeks(i),
               e.endsAt().plusWeeks(i));
       ids.add(id);
-      s.audit("CREATED", WINDOWS, id);
     }
+    s.auditSeries("CREATED", WINDOWS, ids);
     return Map.of("id", ids.getLast(), "ids", ids);
   }
 

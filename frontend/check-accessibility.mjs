@@ -62,7 +62,9 @@ async function survey(page, name) {
     const result = await window.axe.run({ runOnly: { type: 'tag', values: tags } });
     return {
       passes: result.passes.length,
-      incomplete: result.incomplete.map((r) => r.id),
+      incomplete: result.incomplete.map(
+        (r) => r.id + ' ' + JSON.stringify(r.nodes.slice(0, 3).map((n) => n.target)),
+      ),
       violations: result.violations.map((r) => [r.id, r.nodes.map((n) => n.target).slice(0, 4)]),
     };
   }, wcag);
@@ -92,6 +94,7 @@ async function verify(browser, width) {
   ]) {
     const page = await browser.newPage({
       baseURL,
+      locale: 'es-CO',
       ignoreHTTPSErrors: true,
       viewport: { width, height: 850 },
     });
@@ -148,9 +151,9 @@ async function verify(browser, width) {
       const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Bogota' }).format(
         new Date(Date.now() + 2 * 86400000),
       );
-      await form.locator('[name=instructorId]').selectOption({ label: 'docente 1' });
-      await form.locator('[name=startsAt]').fill(date + 'T10:00');
-      await form.locator('[name=endsAt]').fill(date + 'T11:00');
+      await form.getByRole('combobox', { name: 'Instructor' }).selectOption({ label: 'docente 1' });
+      await form.getByLabel('Inicio').fill(date + 'T10:00');
+      await form.getByLabel('Fin').fill(date + 'T11:00');
       await form.getByLabel('Motivo').fill('Comprobación de cruce');
       await tabTo(page, button('Guardar'));
       const pending = page.waitForResponse(
