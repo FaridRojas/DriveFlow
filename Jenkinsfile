@@ -6,6 +6,7 @@ pipeline {
         stage('Código local') { steps {
             checkout scm
             dir('build/candidate') { deleteDir() }
+            dir('reports') { deleteDir() }
             sh 'node infra/stage.mjs'
         } }
         stage('Herramientas') { steps { sh 'test "$(node -v)" = v24.18.1 && test "$(npm -v)" = 11.19.0 && docker version && docker compose version' } }
@@ -19,6 +20,6 @@ pipeline {
         stage('Ensayo local') { steps { dir('build/candidate') { sh 'bash infra/ci-demo.sh' } } }
         stage('Demo privada') { steps { dir('build/candidate') { sh 'bash infra/local-demo.sh deploy' } } }
     }
-    post { always { junit allowEmptyResults: true, testResults: 'build/candidate/backend/build/test-results/test/*.xml'; archiveArtifacts allowEmptyArchive: true, artifacts: 'build/candidate/backend/build/reports/jacoco/**,build/candidate/frontend/coverage/**,reports/*.json,reports/image-id.txt,build/candidate/evidence/**' } }
+    post { always { junit allowEmptyResults: true, testResults: 'build/candidate/backend/build/test-results/test/*.xml,build/candidate/frontend/coverage/angular.xml'; archiveArtifacts allowEmptyArchive: true, artifacts: 'build/candidate/backend/build/reports/jacoco/**,build/candidate/frontend/coverage/**,reports/*.json,reports/image-id.txt,build/candidate/evidence/**' } }
 }
 
