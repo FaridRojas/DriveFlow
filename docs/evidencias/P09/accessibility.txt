@@ -1,0 +1,55 @@
+chromium-360 login {"measured":11,"minimum":"5.66","failures":[],"overflow":false,"passes":16,"incomplete":[],"violations":[]}
+chromium-360 /alumno/inicio {"measured":29,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":["color-contrast [[\".next > h2\"],[\".next > p\"],[\"a[routerlink=\\\"/alumno/reservar\\\"]\"]]"],"violations":[]}
+chromium-360 horarios {"measured":334,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-360 revisar {"measured":35,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-360 /instructor/agenda {"measured":142,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+chromium-360 asistencia {"measured":25,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+chromium-360 /admin/agenda {"measured":227,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-360 indicadores {"measured":22,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":[],"violations":[]}
+chromium-360 cruce {"measured":32,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+chromium-768 login {"measured":11,"minimum":"5.66","failures":[],"overflow":false,"passes":16,"incomplete":[],"violations":[]}
+chromium-768 /alumno/inicio {"measured":29,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":["color-contrast [[\".next > h2\"],[\".next > p\"],[\"a[routerlink=\\\"/alumno/reservar\\\"]\"]]"],"violations":[]}
+chromium-768 horarios {"measured":334,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-768 revisar {"measured":35,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-768 /instructor/agenda {"measured":142,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+chromium-768 asistencia {"measured":25,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+chromium-768 /admin/agenda {"measured":227,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-768 indicadores {"measured":22,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":[],"violations":[]}
+chromium-768 cruce {"measured":32,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+chromium-1440 login {"measured":11,"minimum":"5.66","failures":[],"overflow":false,"passes":16,"incomplete":[],"violations":[]}
+chromium-1440 /alumno/inicio {"measured":29,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":["color-contrast [[\".next > h2\"],[\".next > p\"],[\"a[routerlink=\\\"/alumno/reservar\\\"]\"]]"],"violations":[]}
+chromium-1440 horarios {"measured":334,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-1440 revisar {"measured":35,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-1440 /instructor/agenda {"measured":141,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+chromium-1440 asistencia {"measured":25,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+chromium-1440 /admin/agenda {"measured":227,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+chromium-1440 indicadores {"measured":22,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":[],"violations":[]}
+chromium-1440 cruce {"measured":32,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-360 login {"measured":11,"minimum":"5.66","failures":[],"overflow":false,"passes":16,"incomplete":[],"violations":[]}
+firefox-360 /alumno/inicio {"measured":29,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":["color-contrast [[\".next > h2\"],[\".next > p\"],[\"a[routerlink=\\\"/alumno/reservar\\\"]\"]]"],"violations":[]}
+firefox-360 horarios {"measured":334,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-360 revisar {"measured":35,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-360 /instructor/agenda {"measured":142,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-360 asistencia {"measured":25,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-360 /admin/agenda {"measured":227,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-360 indicadores {"measured":22,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":[],"violations":[]}
+firefox-360 cruce {"measured":32,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-768 login {"measured":11,"minimum":"5.66","failures":[],"overflow":false,"passes":16,"incomplete":[],"violations":[]}
+firefox-768 /alumno/inicio {"measured":29,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":["color-contrast [[\".next > h2\"],[\".next > p\"],[\"a[routerlink=\\\"/alumno/reservar\\\"]\"]]"],"violations":[]}
+firefox-768 horarios {"measured":334,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-768 revisar {"measured":35,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-768 /instructor/agenda {"measured":142,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-768 asistencia {"measured":25,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-768 /admin/agenda {"measured":227,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-768 indicadores {"measured":22,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":[],"violations":[]}
+firefox-768 cruce {"measured":32,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-1440 login {"measured":11,"minimum":"5.66","failures":[],"overflow":false,"passes":16,"incomplete":[],"violations":[]}
+firefox-1440 /alumno/inicio {"measured":29,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":["color-contrast [[\".next > h2\"],[\".next > p\"],[\"a[routerlink=\\\"/alumno/reservar\\\"]\"]]"],"violations":[]}
+firefox-1440 horarios {"measured":334,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-1440 revisar {"measured":35,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-1440 /instructor/agenda {"measured":142,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-1440 asistencia {"measured":25,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+firefox-1440 /admin/agenda {"measured":227,"minimum":"5.66","failures":[],"overflow":false,"passes":19,"incomplete":[],"violations":[]}
+firefox-1440 indicadores {"measured":22,"minimum":"5.66","failures":[],"overflow":false,"passes":18,"incomplete":[],"violations":[]}
+firefox-1440 cruce {"measured":32,"minimum":"5.66","failures":[],"overflow":false,"passes":22,"incomplete":[],"violations":[]}
+54 estados en 6 configuraciones. Teclado, formularios, contraste y axe-core sin infracciones automáticas.

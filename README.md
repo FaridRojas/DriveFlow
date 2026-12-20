@@ -24,6 +24,8 @@ Tras un reinicio, ejecuta `./infra/driveflow-ci/entorno.ps1 iniciar` y después 
 
 La instalación crea 25 cuentas. Para la carrera manual abre dos perfiles de navegador independientes y usa alumno-8 y alumno-9, con el mismo dominio de la tabla. Elige el mismo automático, docente y hora antes de confirmar. La franja desaparece al actualizar y solo se genera una reserva. [Ver grabación](docs/evidencias/P05/primera-reserva.webm).
 
+Para crear un vehículo, entra en **Catálogos → Flota** y escribe el kilometraje en números enteros, incluido cero para un vehículo nuevo. Las prácticas combinan las jornadas con la flota disponible. La asignación de ambos recursos se guarda al confirmar la reserva. Consulta la [guía de asignación](docs/evidencias/P04/formulario-flota.md).
+
 Las jornadas se generan para los próximos 30 días en la primera instalación. Para prolongar el calendario usa Catálogos → Jornadas. La práctica del alumno 7 puede cerrarse una vez. La instalación temporal de CI siempre vuelve a generarla. El perfil de demo es local, sin entregas externas ni mensajes reales.
 
 ## Perfil histórico en Windows sin Docker
@@ -79,20 +81,9 @@ Con el perfil histórico ya instalado y detenido, la prueba limitada a cuatro CP
 
 ## Comprobar la demo aprobada desde Windows
 
-Con las dependencias de frontend y los navegadores portátiles disponibles, este recorrido crea sesiones temporales en los tres perfiles. Comprueba redirecciones, transmisión, persistencia del filtro de agenda, anchura móvil, indicadores y salida. No modifica clases ni matrículas.
+Con `./infra/demo.ps1 estado` y `./infra/demo.ps1 salud` compruebas los contenedores y TLS sin crear sesiones. El formulario de acceso está en [127.0.0.1:18446](https://127.0.0.1:18446/acceso). La demo conserva las altas y clases del usuario entre actualizaciones. Los datos disponibles pueden diferir de la instalación inicial.
 
-```powershell
-. ./infra/local-env.ps1
-$env:PLAYWRIGHT_BROWSERS_PATH="$rt/browsers"
-$env:DF_DEMO_PASSWORD=(wsl.exe -d DriveFlow-CI -u runner -- cat /home/runner/.local/share/driveflow-demo/demo).Trim()
-$env:DF_ORIGIN="https://127.0.0.1:18446"
-$env:NODE_EXTRA_CA_CERTS="$rt/approved.crt"
-try {
-    node infra/check-roles.mjs
-    node frontend/check-demo.mjs
-    node frontend/check-accessibility.mjs
-} finally { Remove-Item Env:DF_DEMO_PASSWORD }
-```
+Las pruebas que crean cuentas, cambian horarios o envían el formulario de acceso se ejecutan en los entornos desechables de Jenkins. La matriz de permisos y los disparadores de conciliación usan un PostgreSQL nuevo de Testcontainers. El recorrido de accesibilidad y la creación de jornadas en navegador se ejecutan dentro del ensayo Compose en 18445. No apuntes esos recorridos a la base persistente.
 
 ## Integración Linux y controles de salida
 
@@ -102,7 +93,7 @@ try {
 ./infra/driveflow-ci/entorno.ps1 pipeline
 ```
 
-El agente parte de un directorio de candidato vacío. `node infra/stage.mjs` copia los fuentes y usa los tres bloqueos de `infra/candidate`. Gradle selecciona las correcciones con `-Pcandidate`. El histórico conserva sus ficheros originales. El código Angular se empaqueta dentro del JAR antes de crear la imagen. El ensayo temporal usa 18445 y elimina su propio volumen. En la promoción la imagen se identifica por commit y se comprueba su ID local. Una actualización respalda la base, verifica acceso y saldos y permite volver a la imagen previa solo con el mismo historial Flyway.
+El agente parte de un directorio de candidato vacío. `node infra/stage.mjs` copia los fuentes y usa los tres bloqueos de `infra/candidate`. Gradle selecciona las correcciones con `-Pcandidate`. El histórico conserva sus ficheros originales. El código Angular se empaqueta dentro del JAR antes de crear la imagen. El ensayo temporal usa 18445 y elimina su propio volumen. En la promoción la imagen se identifica por commit y se comprueba su ID local. La prueba de inicio de sesión y consulta de saldos utiliza la imagen candidata en el proyecto temporal. Antes de actualizar el servicio persistente se crea una copia privada y se verifica su catálogo con pg_restore. Se comprueban salud, ruta interna, rechazo sin credenciales y saldos en una transacción de solo lectura. La reversión de imagen requiere el mismo historial Flyway.
 
 Después de un pipeline satisfactorio, fuera de una ejecución de Jenkins, `wsl.exe -d DriveFlow-CI -u runner -- bash infra/test-promotion.sh` prepara una copia desechable del control de despliegue con un identificador de imagen incorrecto. Verifica que se rechaza antes de tocar la demo y que los identificadores de imagen y contenedor siguen intactos.
 
@@ -112,6 +103,8 @@ El perfil histórico usa PostgreSQL 17.10 y el perfil de ensayo de despliegue us
 
 - [Estado, fases y aceptación](ESTADO.md).
 - [Contrato OpenAPI](openapi.yaml) y [modelo relacional](db/modelo.mmd).
+- [Matriz de permisos](docs/evidencias/P03/pruebas.md) y [conciliación de auditoría](docs/evidencias/P10/conciliacion.md).
+- [Control negativo independiente de Jenkins](docs/evidencias/P10/negativo.md).
 - [Carrera de dos alumnos](docs/evidencias/P05/carrera.md).
 - [Versiones y excepciones del perfil](docs/08_versiones.md).
 - [Decisión de concurrencia](docs/decisiones/agenda.md) y [registro de validación asistida](docs/ia/validacion.md).

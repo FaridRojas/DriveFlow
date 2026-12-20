@@ -83,3 +83,7 @@ El histórico conserva baseline y los locks en frontend y backend. La compilaci�
 | Java | Temurin 21.0.12+8 para compilar | 21.0.13.1 en la imagen de ejecución |
 
 Se mantienen Spring Boot 4.1.0, JUnit 6.1.2, JaCoCo 0.8.15, Flyway 12.11.0, Gradle 9.6.0, Node 24.18.1 y npm 11.19.0. Las versiones del entorno y complementos están en [el inventario](evidencias/P00/inventario.md). Las dos recetas de las bases de demo se conservan en [infra/driveflow-ci](../infra/driveflow-ci/). Las etiquetas locales identifican los resultados del entorno, que deben volver a escanearse al reconstruir.
+
+## Herramienta auxiliar de accesibilidad
+
+El ensayo desechable incorpora axe-core 4.12.1 de 10 de junio de 2026. Se obtuvo la fecha del registro oficial mediante `npm view axe-core time --json`. Su [lock independiente](../infra/a11y/package-lock.json) conserva la integridad del paquete. El agente lo instala con `npm ci --ignore-scripts --no-audit --no-fund` en infra/a11y antes de los escaneos. No se incorpora al JAR ni se modifica el bloqueo histórico o el del candidato.

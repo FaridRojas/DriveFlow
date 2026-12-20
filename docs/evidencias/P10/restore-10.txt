@@ -1,0 +1,11 @@
+26
+39
+PRACTICE|2|4|196
+THEORY|0|1|79
+1|-1771130691|t
+2|548692488|t
+3|1360246159|t
+4|-224571438|t
+0
+0
+Restored df_restore_10 and checked balances in 2s

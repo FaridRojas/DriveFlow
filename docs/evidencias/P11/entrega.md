@@ -27,6 +27,11 @@ La comprobación de dos pestañas extendió este recorrido. Cada pestaña renov�
 
 La validación de 87de2e7 amplió el recorrido de administración con el filtro por vehículo e incluyó la persistencia de la fecha y la transmisión del estudiante. El [detalle de Playwright](../P09/carga.md) conserva también el resultado de la revisión previa. En Windows, `./gradlew.bat --version` desde el directorio backend descargó Gradle 9.6.0 con el hash del wrapper, ejecutó con Temurin 21.0.12 y devolvió 0.
 
-## Estado al terminar
+## Primer cierre de la mañana
 
-La revisión instalada es 87de2e7. La [ejecución 8](http://127.0.0.1:18081/job/DriveFlow/8/) y los [controles de promoción](../P10/entrega.md) pasaron. Con la actualización en ejecución se repitieron `./infra/demo.ps1 estado`, `./infra/demo.ps1 salud`, `node infra/check-roles.mjs`, `node frontend/check-demo.mjs` y `node frontend/check-accessibility.mjs` desde Windows. Todos devolvieron 0. Se verificaron de nuevo las 105 lecturas, los tres accesos, la revocación tras recargar otra pestaña, las ocho vistas a 360 px y contraste mínimo de 5,66 a 1 en la muestra. El perfil Windows quedó detenido. [Ver limitaciones y matriz](../../../ESTADO.md).
+La revisión instalada entonces fue 87de2e7. La [ejecución 8](http://127.0.0.1:18081/job/DriveFlow/8/) y los [controles de promoción](../P10/entrega.md) pasaron. Con la actualización en ejecución se repitieron `./infra/demo.ps1 estado`, `./infra/demo.ps1 salud`, `node infra/check-roles.mjs`, `node frontend/check-demo.mjs` y `node frontend/check-accessibility.mjs` desde Windows. Todos devolvieron 0. Se verificaron de nuevo las 105 lecturas, los tres accesos, la revocación tras recargar otra pestaña, las ocho vistas a 360 px y contraste mínimo de 5,66 a 1 en la muestra. El perfil Windows quedó detenido. [Ver limitaciones y matriz](../../../ESTADO.md).
+
+
+## Actualización de las 15:59 de Bogotá
+
+[Jenkins #10](http://127.0.0.1:18081/job/DriveFlow/10/) instaló 0dd5bc6 con las correcciones de flota de 47eb913. Se comprobaron la copia privada, el volumen y la huella de la base, la identidad de la imagen, los recursos y la salud TLS. [Detalle técnico](../P10/entrega.md). El ensayo de accesibilidad se ejecuta ahora solo en Compose temporal. La [confirmación manual del usuario](reporte-usuario.md) corresponde a la guía inicial y se conserva por separado.

@@ -2,9 +2,9 @@
 
 DriveFlow se ejecuta en [la demo local](https://127.0.0.1:18446/acceso). Consulta [cuentas e inicio](README.md) y [los ensayos de entrega](docs/evidencias/P10/entrega.md).
 
-**Entrega local** — [Jenkins #8](http://127.0.0.1:18081/job/DriveFlow/8/) aprobó y desplegó 87de2e7. [Evidencia y huellas](docs/evidencias/P10/entrega.md) · [Guion y comprobación final](docs/evidencias/P11/entrega.md) · [Resultados de carga](docs/evidencias/P09/carga.md).
+**Entrega local** — [Jenkins #10](http://127.0.0.1:18081/job/DriveFlow/10/) aprobó y desplegó 0dd5bc6 con la corrección de vehículos de 47eb913. La huella de 226 filas de la demo se conservó. [Evidencia y huellas](docs/evidencias/P10/entrega.md) · [Guion y comprobación final](docs/evidencias/P11/entrega.md) · [Resultados de carga](docs/evidencias/P09/carga.md).
 
-**Siguiente acción** — Completar la validación visual y la nueva entrega con Jenkins. Antes de cualquier actualización repetir el pipeline completo desde la rama local.
+**Siguiente acción** — Para abrir la versión aprobada, consulta [inicio y credenciales locales](README.md). Queda como revisión especializada el uso con tecnologías de asistencia.
 
 Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificada. No marcar como verificada una fase con controles obligatorios pendientes.
 
@@ -14,13 +14,13 @@ Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificad
 | P01 | Estructura, compilación y salud | verificada | [Compilación, certificación local y salud](docs/evidencias/P01/pruebas.md). |
 | P02 | Flyway, Testcontainers y datos demo | verificada | [Flyway y BD01–BD11](docs/evidencias/P02/migracion.md), PostgreSQL 17.10 en Testcontainers. |
 | P03 | Cuentas y permisos | verificada | [Acceso y permisos](docs/evidencias/P03/pruebas.md). 47 operaciones protegidas por seis identidades en Testcontainers. |
-| P04 | Catálogos, jornadas y disponibilidad | parcial | [Catálogos y disponibilidad](docs/evidencias/P04/pruebas.md). El bloqueo parcial 4/2/4 pasó en API. Falta la revisión visual de cruces y ventanas contiguas. |
+| P04 | Catálogos, jornadas y disponibilidad | verificada | [Catálogos y disponibilidad](docs/evidencias/P04/pruebas.md). 52 semanas, reversión y franjas contiguas. [Cruces en interfaz](docs/evidencias/P09/accesibilidad.md). |
 | P05 | Primera reserva práctica en Angular | verificada | [Reserva real, vídeo, 201/409 y reintento](docs/evidencias/P05/carrera.md). |
 | P06 | Teoría, cambio atómico y cancelación | verificada | [Última plaza, cambio con saldo cero y reversión](docs/evidencias/P06/pruebas.md). |
 | P07 | Asistencia, evaluación y progreso | verificada | [Asistencia y avance](docs/evidencias/P07/pruebas.md). Verificado el paso a COMPLETED al alcanzar los dos objetivos. |
 | P08 | Notificaciones y WebSocket | verificada | [Canal, desconexión, respaldo y aviso único](docs/evidencias/P08/canal.md). |
-| P09 | Indicadores, accesibilidad y carga | parcial | [Mediciones y capturas](docs/evidencias/P09/carga.md). Límites conjuntos de CPU y memoria probados. Revisión integral de accesibilidad pendiente. |
-| P10 | Jenkins, seguridad y recuperación | parcial | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Bloqueo real en #7 y rechazo controlado de ID de imagen incorrecto. [Prueba JUnit aislada](docs/evidencias/P10/negativo.md) verificada. |
+| P09 | Indicadores, accesibilidad y carga | verificada | [Mediciones y capturas](docs/evidencias/P09/carga.md). [54 estados, contraste y límites de la revisión técnica](docs/evidencias/P09/accesibilidad.md). |
+| P10 | Jenkins, seguridad y recuperación | verificada | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Entrega #10 y [conciliación de 83 transacciones](docs/evidencias/P10/conciliacion.md). [Prueba JUnit aislada](docs/evidencias/P10/negativo.md) verificada. |
 | P11 | Instalación limpia y entrega | verificada | [Instalación, demo y guion](docs/evidencias/P11/entrega.md). [Guía aprobada por el usuario](docs/evidencias/P11/reporte-usuario.md). |
 
 ## Bitácora
@@ -42,9 +42,9 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 | RF03 | Matrícula duplicada, tarifa conservada y objetivos congelados | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
 | RF04 | Placa normalizada, kilometraje y baja | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
 | RF05 | Jornada, recorte y rol ajeno. Serie de 52 y reversión | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
-| RF06 | Bloqueos y conflicto. Falta desglose visual de los cruces | Windows y WSL · PostgreSQL 17 | parcial | [P04](docs/evidencias/P04/pruebas.md) |
+| RF06 | Bloqueo parcial y avisos con intervalos y tipo de conflicto | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
 | RF07 | Plaza final 201/409, alta y capacidad entre 2 y 50 | Windows y WSL · PostgreSQL 17 | verificada | [P06](docs/evidencias/P06/pruebas.md) |
-| RF08 | Día, semana, límite de siete días, transmisión y recursos inactivos | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
+| RF08 | Día, semana, límite de siete días, transmisión y recursos inactivos | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
 | RF09 | Dos alumnos por un automático, repetición del ganador y alta por administración | Windows y WSL · PostgreSQL 17 | verificada | [P05](docs/evidencias/P05/carrera.md) |
 | RF10 | Reversión, cambio con saldo cero y cancelación | Windows y WSL · PostgreSQL 17 | verificada | [P06](docs/evidencias/P06/pruebas.md) |
 | RF11 | Fecha, estado, docente y vehículo. Filtro de vehículo tras recargar | Windows y WSL · PostgreSQL 17 | verificada | [P11](docs/evidencias/P11/entrega.md) |
@@ -56,13 +56,13 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 | RNF01 | 47 métodos protegidos, cinco cuentas y anónimo | Windows y WSL · PostgreSQL 17 | verificada | [P03](docs/evidencias/P03/pruebas.md) |
 | RNF02 | Diez franjas y diez grupos nuevos, 20 solicitudes por lote. Cero solapes | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
 | RNF03 | p95 de lectura 57,74 ms y alta 68,43 ms con 4 CPU lógicas y 8 GiB | Windows · PostgreSQL 17.10 | verificada | [P09](docs/evidencias/P09/carga.md) |
-| RNF04 | Teclado, etiquetas y contraste mínimo medido 5,66 a 1. Sin auditoría AA integral | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
-| RNF05 | Chromium y Firefox en tres anchos. Recarga de fecha, transmisión, estado y vehículo | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
-| RNF06 | Sesión activa 118 ms, respaldo 30,28 s y reconexión | Windows y WSL · PostgreSQL 17 | verificada | [P08](docs/evidencias/P08/canal.md) |
-| RNF07 | Trivy sin secretos detectados y muestra de auditoría. Sin conciliación del 100 % de escrituras | Windows y WSL · PostgreSQL 17 | parcial | [P10](docs/evidencias/P10/entrega.md) |
-| RNF08 | 943/972 líneas Java y 5/5 funciones de reserva Angular | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
-| RNF09 | Compose desde cero y restauración Windows en 3,71 s | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
-| RNF10 | #2 bloqueado. #5 candidato sin HIGH/CRITICAL detectados | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
+| RNF04 | Teclado, etiquetas, errores y contraste mínimo medido 5,66 a 1. Alcance técnico | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/accesibilidad.md) |
+| RNF05 | Chromium y Firefox en tres anchos. Recarga de fecha, transmisión y vehículo | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/accesibilidad.md) |
+| RNF06 | Sesión activa 131 ms, respaldo 30,223 s y reconexión | Windows y WSL · PostgreSQL 17 | verificada | [P08](docs/evidencias/P08/canal.md) |
+| RNF07 | Trivy sin secretos detectados. 83/83 transacciones observadas con auditoría | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/conciliacion.md) |
+| RNF08 | 996/1020 líneas Java y 5/5 funciones de reserva Angular | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
+| RNF09 | Compose desde cero y restauración WSL en 2 s. Windows en 3,71 s | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
+| RNF10 | #2 bloqueado. #10 candidato sin HIGH/CRITICAL detectados | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
 
 2026-12-20T02:56:15.4853793-05:00 · P00/P01 · Instalación aislada y ng new + npm ci completados (0). Preparados JDK, wrapper y clúster. Sigue la compilación e integración. Véase el inventario.
 
@@ -90,7 +90,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 ## Límites de la revisión
 
 - La [conciliación de auditoría](docs/evidencias/P10/conciliacion.md) abarca las transacciones de negocio del conjunto desechable. La matriz de métodos HTTP usa recursos representativos, con y sin titularidad.
-- Las pruebas de accesibilidad son parciales. Quedan la revisión humana, tecnologías de asistencia y pruebas de uso prolongado.
+- La evaluación técnica de accesibilidad se limita a los [54 estados comprobados](docs/evidencias/P09/accesibilidad.md). No acredita conformidad WCAG AA. Faltan pruebas especializadas con tecnologías de asistencia y dispositivos reales.
 - El entorno CI reutiliza un agente privado con un ejecutor. La distribución tiene 5 GB. El ensayo de 8 GiB compartidos se ejecutó en Windows. Los locks históricos conservan sus detecciones de Trivy y se reservan para ensayos aislados.
 - El servidor usa Spring JDBC y Flyway. La agenda serializa escrituras mediante un bloqueo asesor común. Ver [decisiones](docs/decisiones/entrega.md) y [concurrencia](docs/decisiones/agenda.md). No se ha autorizado ni efectuado una publicación externa.
 
@@ -107,3 +107,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 15:49 -05 · P09/P10. Jenkins #9 de 41b91c8 (1). 41 pruebas Angular y 994/1018 líneas Java. SonarQube midió 87,1 % nuevo y 0 % de duplicación. Bloqueó por dos literales repetidos de CalendarAdmin y complejidad 25 en el comando de catálogo. Se extrajeron las constantes y la validación numérica. Sigue comprobar la interfaz y repetir todos los controles.
 
 15:52 -05 · P04/P09. Ensayo aislado del JAR de #9. El primer arranque auxiliar falló al copiar el inicializador de PostgreSQL desde Windows. Se usó la copia Linux con permisos y saltos de línea Git. Los selectores por atributo no encontraban campos dinámicos. Con etiquetas y rol combobox, el reintento interno completó 54 estados sin infracciones automáticas y cuatro tarjetas de jornadas tras recarga. El lanzador de diagnóstico conservó salida 1 del primer intento. La imagen de diagnóstico no se promocionó. Se aisló la decoración de próxima clase para medir el contraste y se retiró el selector redundante de docente. Sigue Jenkins completo.
+
+15:59 -05 · P03/P04/P09/P10. [Jenkins #10](http://127.0.0.1:18081/job/DriveFlow/10/) de 0dd5bc6 SUCCESS (0). Los controles incluyeron 41 pruebas Angular, 5 Java, 15 Playwright, 54 estados de accesibilidad y 83 transacciones conciliadas. SonarQube 86,9 % nuevo y cero observaciones. Trivy sin HIGH/CRITICAL en candidato e imágenes de demo. Recuperación de la base temporal en 2 s. Copia privada verificada antes de promocionar.
+
+15:59:57 -05 · P11. `./infra/demo.ps1 estado` y `./infra/demo.ps1 salud` (0). Ambos contenedores sanos. Coincidieron la revisión del agente, la etiqueta, el ID de imagen y los seis recursos JS/CSS. La consulta de solo lectura confirmó idéntica [huella](docs/evidencias/P10/entrega.md) y el mismo volumen. Solo se añaden informes y documentación después de esa revisión.
