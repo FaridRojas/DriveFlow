@@ -1,7 +1,5 @@
 # <img src="frontend/public/mark.svg" alt="" width="34" align="absmiddle"> DriveFlow · Reservas de clases de conducción
 
-**Dos alumnos eligen el mismo vehículo a la misma hora. ¿Quién se queda con la clase?** DriveFlow confirma una sola reserva, conserva el saldo del otro alumno y le ofrece horarios alternativos.
-
 Proyecto individual para una academia ficticia de Bogotá. La interfaz en **Angular 22 y TypeScript** y la API REST en **Spring Boot 4 y Java 21** se distribuyen en un solo JAR. **PostgreSQL 17** conserva las reservas, el progreso de cada alumno y la auditoría de cambios. El pipeline de **Jenkins** verifica los cambios y despliega la aplicación con **Docker** en el entorno local.
 
 [Ver la prueba de concurrencia](docs/evidencias/P05/carrera.md) · [Explorar la API](openapi.yaml) · [Revisar las pruebas](#resultados-verificados) · [Probar el código](#pruebas-desde-un-clon-limpio)
