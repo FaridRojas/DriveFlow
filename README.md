@@ -85,7 +85,10 @@ Con las dependencias de frontend y los navegadores portátiles disponibles, este
 . ./infra/local-env.ps1
 $env:PLAYWRIGHT_BROWSERS_PATH="$rt/browsers"
 $env:DF_DEMO_PASSWORD=(wsl.exe -d DriveFlow-CI -u runner -- cat /home/runner/.local/share/driveflow-demo/demo).Trim()
+$env:DF_ORIGIN="https://127.0.0.1:18446"
+$env:NODE_EXTRA_CA_CERTS="$rt/approved.crt"
 try {
+    node infra/check-roles.mjs
     node frontend/check-demo.mjs
     node frontend/check-accessibility.mjs
 } finally { Remove-Item Env:DF_DEMO_PASSWORD }
@@ -100,6 +103,8 @@ try {
 ```
 
 El agente parte de un directorio de candidato vacío. `node infra/stage.mjs` copia los fuentes y usa los tres bloqueos de `infra/candidate`. Gradle selecciona las correcciones con `-Pcandidate`. El histórico conserva sus ficheros originales. El código Angular se empaqueta dentro del JAR antes de crear la imagen. El ensayo temporal usa 18445 y elimina su propio volumen. En la promoción la imagen se identifica por commit y se comprueba su ID local. Una actualización respalda la base, verifica acceso y saldos y permite volver a la imagen previa solo con el mismo historial Flyway.
+
+Después de un pipeline satisfactorio, fuera de una ejecución de Jenkins, `wsl.exe -d DriveFlow-CI -u runner -- bash infra/test-promotion.sh` prepara una copia desechable del control de despliegue con un identificador de imagen incorrecto. Verifica que se rechaza antes de tocar la demo y que los identificadores de imagen y contenedor siguen intactos.
 
 El perfil histórico usa PostgreSQL 17.10 y el perfil de ensayo de despliegue usa las imágenes locales parcheadas en compose.demo.yaml con volumen independiente. El pipeline construye la misma aplicación, escanea la imagen final, el repositorio y PostgreSQL y conserva el SBOM. Un hallazgo bloqueante impide avanzar al ensayo de promoción. [Auditoría y resultados de entrega](docs/evidencias/P10/entrega.md).
 

@@ -1,0 +1,880 @@
+{
+  "build": 7,
+  "revision": "1d0533437a404682c802c240b5eb3814fc66138d",
+  "imageId": "sha256:d0e2d1f7bd9d3a1bf29eeb7e8e7704cb56d4a3426c73b46f15672f34cde62ba5",
+  "reports": {
+    "app-demo.json": {
+      "sha256": "a0f5f082641fae995e0e80b105ba0d975f8b301449eb2164b4765c33f7f754e5",
+      "createdAt": "2026-12-20T11:02:41.53372606-05:00",
+      "secretCount": 0,
+      "severityCounts": {
+        "HIGH": 0,
+        "CRITICAL": 0
+      }
+    },
+    "candidato.json": {
+      "sha256": "11a03026c7483e2b86ba4c5a2a3e2d0752f1c97d832bb8591957fe7143e9f7cb",
+      "createdAt": "2026-12-20T11:02:28.984999668-05:00",
+      "secretCount": 0,
+      "severityCounts": {
+        "HIGH": 0,
+        "CRITICAL": 0
+      }
+    },
+    "postgres-demo.json": {
+      "sha256": "61f3299d92b426bedfdb6ec596657526529d911b240466222275308e3885f1a9",
+      "createdAt": "2026-12-20T11:02:29.180307861-05:00",
+      "secretCount": 0,
+      "severityCounts": {
+        "HIGH": 0,
+        "CRITICAL": 0
+      }
+    },
+    "postgres-historico.json": {
+      "sha256": "bc1f0eeb61d0b6af7eb2d0b08020ebb384980c17c9a0435e32b91560bcf17421",
+      "createdAt": "2026-12-20T11:02:21.811538091-05:00",
+      "severityCounts": {
+        "HIGH": 82,
+        "CRITICAL": 1
+      },
+      "findings": [
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r35",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r32",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r33",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r35",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r32",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r33",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-107364",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112315",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112316",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112317",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112318",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112319",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112320",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112321",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112322",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-112323",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-118380",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-119079",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-137717",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.4-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-40355",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-40356",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-71199",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-71200",
+          "PkgName": "krb5-libs",
+          "InstalledVersion": "1.22.2-r1",
+          "FixedVersion": "1.22.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.7-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.7-r0",
+          "FixedVersion": "3.5.9-r2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-14456",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.7-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.7-r0",
+          "FixedVersion": "3.5.10-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.7-r0",
+          "FixedVersion": "3.5.9-r2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-14456",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.7-r0",
+          "FixedVersion": "3.5.8-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-53612",
+          "PkgName": "libuuid",
+          "InstalledVersion": "2.42.1-r0",
+          "FixedVersion": "2.42.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-53613",
+          "PkgName": "libuuid",
+          "InstalledVersion": "2.42.1-r0",
+          "FixedVersion": "2.42.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-53614",
+          "PkgName": "libuuid",
+          "InstalledVersion": "2.42.1-r0",
+          "FixedVersion": "2.42.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libuuid",
+          "InstalledVersion": "2.42.1-r0",
+          "FixedVersion": "2.42.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libuuid",
+          "InstalledVersion": "2.42.1-r0",
+          "FixedVersion": "2.42.3-r1",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libuuid",
+          "InstalledVersion": "2.42.1-r0",
+          "FixedVersion": "2.42.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libuuid",
+          "InstalledVersion": "2.42.1-r0",
+          "FixedVersion": "2.42.3-r0",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-11979",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.13.9-r2",
+          "FixedVersion": "2.13.9-r5",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-86138",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.13.9-r2",
+          "FixedVersion": "2.13.9-r4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-86139",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.13.9-r2",
+          "FixedVersion": "2.13.9-r4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-86140",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.13.9-r2",
+          "FixedVersion": "2.13.9-r4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-86142",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.13.9-r2",
+          "FixedVersion": "2.13.9-r4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-86143",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.13.9-r2",
+          "FixedVersion": "2.13.9-r4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-86144",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.13.9-r2",
+          "FixedVersion": "2.13.9-r3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-125350",
+          "PkgName": "libxslt",
+          "InstalledVersion": "1.1.43-r3",
+          "FixedVersion": "1.1.43-r4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-87636",
+          "PkgName": "libxslt",
+          "InstalledVersion": "1.1.43-r3",
+          "FixedVersion": "1.1.43-r4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-9947",
+          "PkgName": "libxslt",
+          "InstalledVersion": "1.1.43-r3",
+          "FixedVersion": "1.1.43-r4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-107891",
+          "PkgName": "musl",
+          "InstalledVersion": "1.2.6-r2",
+          "FixedVersion": "1.2.6-r3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-107891",
+          "PkgName": "musl-utils",
+          "InstalledVersion": "1.2.6-r2",
+          "FixedVersion": "1.2.6-r3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-124747",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r35",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r32",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-38754",
+          "PkgName": "ssl_client",
+          "InstalledVersion": "1.37.0-r31",
+          "FixedVersion": "1.37.0-r33",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "postgres:17.10-alpine (alpine 3.24.1)",
+          "VulnerabilityID": "CVE-2026-85091",
+          "PkgName": "zlib",
+          "InstalledVersion": "1.3.2-r0",
+          "FixedVersion": "1.3.2-r1",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2025-68121",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.24.13, 1.25.7, 1.26.0-rc.3",
+          "Severity": "CRITICAL"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2025-61726",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.24.12, 1.25.6",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2025-61729",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.24.11, 1.25.5",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-111943",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.10, 1.27.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-25679",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.8, 1.26.1",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-27145",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.11, 1.26.4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-32280",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.9, 1.26.2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-32281",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.9, 1.26.2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-32283",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.9, 1.26.2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-33811",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.10, 1.26.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-33814",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.10, 1.26.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-33818",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-39820",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.10, 1.26.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-39821",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-39822",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.12, 1.26.5, 1.27.0-rc.2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-39836",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.10, 1.26.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-42499",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.10, 1.26.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-42504",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.11, 1.26.4",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-56853",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-56858",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-56859",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-56860",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-56862",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.25.13, 1.26.6, 1.27.0-rc.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-78667",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-78669",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-97031",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.9, 1.27.2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-97044",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-97047",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-97048",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-97049",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "usr/local/bin/gosu",
+          "VulnerabilityID": "CVE-2026-97053",
+          "PkgName": "stdlib",
+          "InstalledVersion": "v1.24.6",
+          "FixedVersion": "1.26.12, 1.27.5",
+          "Severity": "HIGH"
+        }
+      ]
+    },
+    "repositorio.json": {
+      "sha256": "ae6b1d9185268b23fa81ff2d7dca512903615d71792c0c33d47a567a91d3e7a5",
+      "createdAt": "2026-12-20T11:02:26.025063895-05:00",
+      "secretCount": 0,
+      "severityCounts": {
+        "HIGH": 12,
+        "CRITICAL": 7
+      },
+      "findings": [
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-55276",
+          "PkgName": "org.apache.tomcat.embed:tomcat-embed-core",
+          "InstalledVersion": "11.0.22",
+          "FixedVersion": "11.0.23, 10.1.56, 9.0.119",
+          "Severity": "CRITICAL"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-65182",
+          "PkgName": "org.apache.tomcat.embed:tomcat-embed-core",
+          "InstalledVersion": "11.0.22",
+          "FixedVersion": "11.0.25, 10.1.58, 9.0.121",
+          "Severity": "CRITICAL"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-65637",
+          "PkgName": "org.apache.tomcat.embed:tomcat-embed-core",
+          "InstalledVersion": "11.0.22",
+          "FixedVersion": "11.0.25, 10.1.59, 9.0.121",
+          "Severity": "CRITICAL"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-65905",
+          "PkgName": "org.apache.tomcat.embed:tomcat-embed-core",
+          "InstalledVersion": "11.0.22",
+          "FixedVersion": "11.0.25, 10.1.58, 9.0.121",
+          "Severity": "CRITICAL"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-68525",
+          "PkgName": "org.apache.tomcat.embed:tomcat-embed-core",
+          "InstalledVersion": "11.0.22",
+          "FixedVersion": "11.0.25, 10.1.58, 9.0.121",
+          "Severity": "CRITICAL"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-53404",
+          "PkgName": "org.apache.tomcat.embed:tomcat-embed-core",
+          "InstalledVersion": "11.0.22",
+          "FixedVersion": "11.0.23, 10.1.56, 9.0.119",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-47884",
+          "PkgName": "org.springframework:spring-webmvc",
+          "InstalledVersion": "7.0.8",
+          "FixedVersion": "7.0.9",
+          "Severity": "CRITICAL"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-47890",
+          "PkgName": "org.springframework:spring-webmvc",
+          "InstalledVersion": "7.0.8",
+          "FixedVersion": "7.0.9",
+          "Severity": "CRITICAL"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-89407",
+          "PkgName": "tools.jackson.core:jackson-core",
+          "InstalledVersion": "3.1.4",
+          "FixedVersion": "3.1.7, 3.2.2",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-89425",
+          "PkgName": "tools.jackson.core:jackson-core",
+          "InstalledVersion": "3.1.4",
+          "FixedVersion": "3.1.7, 3.2.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-68497",
+          "PkgName": "tools.jackson.core:jackson-databind",
+          "InstalledVersion": "3.1.4",
+          "FixedVersion": "3.2.2, 3.1.6",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-91776",
+          "PkgName": "tools.jackson.core:jackson-databind",
+          "InstalledVersion": "3.1.4",
+          "FixedVersion": "3.1.7, 3.2.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "backend/gradle.lockfile",
+          "VulnerabilityID": "CVE-2026-91777",
+          "PkgName": "tools.jackson.core:jackson-databind",
+          "InstalledVersion": "3.1.4",
+          "FixedVersion": "3.1.7, 3.2.3",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "baseline/frontend/package-lock.json",
+          "VulnerabilityID": "CVE-2026-101896",
+          "PkgName": "@angular/router",
+          "InstalledVersion": "22.1.0",
+          "FixedVersion": "22.2.0, 21.2.24, 20.3.32",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "baseline/frontend/package-lock.json",
+          "VulnerabilityID": "CVE-2026-111751",
+          "PkgName": "@angular/router",
+          "InstalledVersion": "22.1.0",
+          "FixedVersion": "22.2.1, 21.2.25",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "baseline/frontend/package-lock.json",
+          "VulnerabilityID": "CVE-2026-111752",
+          "PkgName": "@angular/router",
+          "InstalledVersion": "22.1.0",
+          "FixedVersion": "22.2.1, 21.2.25, 20.3.33",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "frontend/package-lock.json",
+          "VulnerabilityID": "CVE-2026-101896",
+          "PkgName": "@angular/router",
+          "InstalledVersion": "22.1.0",
+          "FixedVersion": "22.2.0, 21.2.24, 20.3.32",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "frontend/package-lock.json",
+          "VulnerabilityID": "CVE-2026-111751",
+          "PkgName": "@angular/router",
+          "InstalledVersion": "22.1.0",
+          "FixedVersion": "22.2.1, 21.2.25",
+          "Severity": "HIGH"
+        },
+        {
+          "target": "frontend/package-lock.json",
+          "VulnerabilityID": "CVE-2026-111752",
+          "PkgName": "@angular/router",
+          "InstalledVersion": "22.1.0",
+          "FixedVersion": "22.2.1, 21.2.25, 20.3.33",
+          "Severity": "HIGH"
+        }
+      ]
+    },
+    "sbom.json": {
+      "sha256": "ef5216f8309d919d005bdacd15145239bb0d5df1f5f65448794b66640a64e4d5",
+      "components": 178
+    },
+    "secretos.json": {
+      "sha256": "ae7477e90827b798f7db6aaf2bc819803ca93e37432acf8e8a30bd6fa03a981d",
+      "createdAt": "2026-12-20T11:02:28.148450635-05:00",
+      "secretCount": 0
+    }
+  }
+}
