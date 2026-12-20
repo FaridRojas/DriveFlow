@@ -58,6 +58,53 @@ const reserved = await a.json(
   choice(options[0]),
   headers(),
 );
+const preview = await a.json(
+  "availability?" +
+    new URLSearchParams({
+      enrollmentId: en.id,
+      kind: "PRACTICE",
+      from: from.toISOString(),
+      to: to.toISOString(),
+      replacingBookingId: reserved.id,
+      instructorId: options[0].instructorId,
+      transmission: options[0].transmission,
+    }),
+);
+assert.ok(preview.some((row) => row.startsAt === reserved.startsAt));
+assert.equal((await a.json("bookings/" + reserved.id)).status, "BOOKED");
+assert.equal(
+  (
+    await a.call(
+      "bookings/" + reserved.id + "/cancel",
+      "POST",
+      { reason: "Versión anterior" },
+      headers(10),
+    )
+  ).status,
+  412,
+);
+assert.equal(
+  (
+    await a.call(
+      "bookings/" + reserved.id + "/cancel",
+      "POST",
+      { reason: "" },
+      headers(reserved.version),
+    )
+  ).status,
+  422,
+);
+assert.equal(
+  (
+    await a.call(
+      "bookings",
+      "POST",
+      { kind: "PRACTICE", enrollmentId: en.id },
+      headers(),
+    )
+  ).status,
+  422,
+);
 const competitor = await b.json(
   "bookings",
   "POST",

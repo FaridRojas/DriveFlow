@@ -34,7 +34,8 @@ public class Lists implements ResponseBodyAdvice<Object> {
     if (!(body instanceof List<?> list) || !(request instanceof ServletServerHttpRequest servlet))
       return wire(body);
     HttpServletRequest req = servlet.getServletRequest();
-    int page = number(req, "page", 0), size = number(req, "size", 50);
+    int page = number(req, "page", 0);
+    int size = number(req, "size", 50);
     require(
         page >= 0 && size >= 1 && size <= 100, 422, "Consulta entre una y cien filas por página.");
     int start = (int) Math.min((long) page * size, list.size());

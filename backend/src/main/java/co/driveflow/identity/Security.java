@@ -18,6 +18,8 @@ import org.springframework.security.web.csrf.*;
 
 @Configuration
 public class Security {
+  static final SecureRandom RANDOM = new SecureRandom();
+
   @Bean
   Argon2PasswordEncoder passwords() {
     return new Argon2PasswordEncoder(16, 32, 1, 19456, 2);
@@ -26,7 +28,7 @@ public class Security {
   @Bean
   SecretKey signingKey() {
     byte[] b = new byte[32];
-    new SecureRandom().nextBytes(b);
+    RANDOM.nextBytes(b);
     return new SecretKeySpec(b, "HmacSHA256");
   }
 

@@ -25,7 +25,13 @@ public class Auth {
   private final Clock clock;
   private final String dummy;
 
-  public Auth(JdbcClient db, Argon2PasswordEncoder hash, JwtEncoder encoder, Clock clock) {
+  public Auth(
+      JdbcClient db,
+      Argon2PasswordEncoder hash,
+      JwtEncoder encoder,
+      Clock clock,
+      AttemptLimiter limiter) {
+    this.limiter = limiter;
     this.db = db;
     this.hash = hash;
     this.encoder = encoder;
@@ -72,11 +78,11 @@ public class Auth {
     return grant(sid, user.get(), token, response);
   }
 
-  @org.springframework.beans.factory.annotation.Autowired AttemptLimiter limiter;
+  private final AttemptLimiter limiter;
 
   static String opaque() {
     byte[] b = new byte[32];
-    new SecureRandom().nextBytes(b);
+    Security.RANDOM.nextBytes(b);
     return Base64.getUrlEncoder().withoutPadding().encodeToString(b);
   }
 

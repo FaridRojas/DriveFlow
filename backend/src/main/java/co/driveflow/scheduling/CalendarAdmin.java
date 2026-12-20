@@ -12,9 +12,16 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1")
 public class CalendarAdmin {
+  private static final String WINDOWS = "windows";
+  private static final String INSTRUCTOR_ID = "instructor_id";
+  private static final String THEORY_SESSIONS = "theory-sessions";
+
   final Store s;
 
-  public CalendarAdmin(Store s) {
+  final Clock clock;
+
+  public CalendarAdmin(Store s, Clock clock) {
+    this.clock = clock;
     this.s = s;
   }
 
@@ -42,7 +49,7 @@ public class CalendarAdmin {
     require(!a.role().equals("STUDENT"), 403, "Sin permiso.");
     String sql =
         switch (type) {
-          case "windows" -> "select * from work_window where true";
+          case WINDOWS -> "select * from work_window where true";
           case "blocks" ->
               "select * from calendar_event where kind like '%BLOCK' and status='PLANNED'";
           default -> "select * from calendar_event where kind='THEORY' and status='PLANNED'";
@@ -60,43 +67,11 @@ public class CalendarAdmin {
     s.lock();
     require(e.startsAt() != null, 422, "Falta el inicio.");
     UUID id;
-    if (type.equals("theory-sessions")) {
-      a.only("ADMIN");
-      require(
-          e.startsAt().getMinute() == 0
-              && e.startsAt().getSecond() == 0
-              && e.startsAt().getNano() == 0
-              && e.startsAt().isAfter(OffsetDateTime.now())
-              && e.capacity() != null
-              && e.capacity() >= 2
-              && e.capacity() <= 50,
-          422,
-          "Hora o capacidad inválida.");
-      require(
-          s.yes(
-              "select exists(select from work_window w join instructor i on"
-                  + " i.user_id=w.instructor_id join app_user u on u.id=i.user_id where"
-                  + " i.can_theory and u.enabled and instructor_id=? and starts_at<=? and"
-                  + " ends_at>=?)",
-              e.instructorId(),
-              e.startsAt(),
-              e.startsAt().plusHours(1)),
-          409,
-          "Falta jornada habilitada.");
-      id =
-          s.id(
-              "insert into"
-                  + " calendar_event(kind,course_id,instructor_id,starts_at,ends_at,capacity,created_by)"
-                  + " values('THEORY',?,?,?,?,?,?) returning id",
-              e.courseId(),
-              e.instructorId(),
-              e.startsAt(),
-              e.startsAt().plusHours(1),
-              e.capacity(),
-              a.id());
+    if (type.equals(THEORY_SESSIONS)) {
+      id = publishTheory(a, e);
     } else {
       require(e.endsAt() != null && e.endsAt().isAfter(e.startsAt()), 422, "Revisa el intervalo.");
-      if (type.equals("windows")) {
+      if (type.equals(WINDOWS)) {
         int repeats = e.repeatWeeks() == null ? 1 : e.repeatWeeks();
         require(repeats >= 1 && repeats <= 52, 422, "Repetición inválida.");
         id = null;
@@ -133,12 +108,47 @@ public class CalendarAdmin {
     return Map.of("id", id);
   }
 
+  private UUID publishTheory(Actor a, Entry e) {
+    a.only("ADMIN");
+    require(
+        e.startsAt().getMinute() == 0
+            && e.startsAt().getSecond() == 0
+            && e.startsAt().getNano() == 0
+            && e.startsAt().isAfter(OffsetDateTime.now(clock))
+            && e.capacity() != null
+            && e.capacity() >= 2
+            && e.capacity() <= 50,
+        422,
+        "Hora o capacidad inválida.");
+    require(
+        s.yes(
+            "select exists(select from work_window w join instructor i on"
+                + " i.user_id=w.instructor_id join app_user u on u.id=i.user_id where"
+                + " i.can_theory and u.enabled and instructor_id=? and starts_at<=? and"
+                + " ends_at>=?)",
+            e.instructorId(),
+            e.startsAt(),
+            e.startsAt().plusHours(1)),
+        409,
+        "Falta jornada habilitada.");
+    return s.id(
+        "insert into"
+            + " calendar_event(kind,course_id,instructor_id,starts_at,ends_at,capacity,created_by)"
+            + " values('THEORY',?,?,?,?,?,?) returning id",
+        e.courseId(),
+        e.instructorId(),
+        e.startsAt(),
+        e.startsAt().plusHours(1),
+        e.capacity(),
+        a.id());
+  }
+
   @Transactional
   @PatchMapping("/windows/{id}")
   public Object adjust(@PathVariable UUID id, @RequestBody Entry e) {
     s.lock();
     var w = s.one("select * from work_window where id=?", id);
-    owner((UUID) w.get("instructor_id"));
+    owner((UUID) w.get(INSTRUCTOR_ID));
     require(
         e.startsAt() != null && e.endsAt() != null && e.endsAt().isAfter(e.startsAt()),
         422,
@@ -147,7 +157,7 @@ public class CalendarAdmin {
         !s.yes(
             "select exists(select from calendar_event where instructor_id=? and status='PLANNED'"
                 + " and starts_at<? and ends_at>? and (starts_at<? or ends_at>?))",
-            w.get("instructor_id"),
+            w.get(INSTRUCTOR_ID),
             w.get("ends_at"),
             w.get("starts_at"),
             e.startsAt(),
@@ -156,7 +166,7 @@ public class CalendarAdmin {
         "El recorte dejaría una clase o bloqueo fuera de jornada.");
     s.db.update(
         "update work_window set starts_at=?,ends_at=? where id=?", e.startsAt(), e.endsAt(), id);
-    s.audit("UPDATED", "windows", id, UUID.randomUUID());
+    s.audit("UPDATED", WINDOWS, id, UUID.randomUUID());
     return Map.of("id", id);
   }
 
@@ -164,14 +174,14 @@ public class CalendarAdmin {
   @DeleteMapping("/{type:windows|blocks|theory-sessions}/{id}")
   public Object remove(@PathVariable String type, @PathVariable UUID id) {
     s.lock();
-    if (type.equals("windows")) {
+    if (type.equals(WINDOWS)) {
       var w = s.one("select * from work_window where id=?", id);
-      owner((UUID) w.get("instructor_id"));
+      owner((UUID) w.get(INSTRUCTOR_ID));
       require(
           !s.yes(
               "select exists(select from calendar_event where instructor_id=? and status='PLANNED'"
                   + " and starts_at<? and ends_at>?)",
-              w.get("instructor_id"),
+              w.get(INSTRUCTOR_ID),
               w.get("ends_at"),
               w.get("starts_at")),
           409,
@@ -183,8 +193,8 @@ public class CalendarAdmin {
               "select * from calendar_event where id=? and status='PLANNED' and "
                   + (type.equals("blocks") ? "kind like '%BLOCK'" : "kind='THEORY'"),
               id);
-      owner((UUID) e.get("instructor_id"));
-      if (type.equals("theory-sessions")) {
+      owner((UUID) e.get(INSTRUCTOR_ID));
+      if (type.equals(THEORY_SESSIONS)) {
         Actor.get().only("ADMIN");
         require(
             !s.yes("select exists(select from booking where event_id=? and status='BOOKED')", id),

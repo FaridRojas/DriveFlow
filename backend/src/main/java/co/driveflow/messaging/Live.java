@@ -13,13 +13,14 @@ import org.springframework.transaction.event.TransactionalEventListener;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.socket.*;
 import org.springframework.web.socket.config.annotation.*;
+import org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 @Configuration
 @EnableWebSocket
 @RestController
 public class Live extends TextWebSocketHandler implements WebSocketConfigurer {
-  public record Invalidation(String action) {}
+  public record Invalidation(String action, UUID recipient) {}
 
   record Grant(UUID sid, UUID user, Instant until) {}
 
@@ -67,8 +68,11 @@ public class Live extends TextWebSocketHandler implements WebSocketConfigurer {
       return;
     }
     clients.put(
-        socket.getId(), new Client(socket, new Grant(grant.sid(), grant.user(), Instant.MAX)));
-    send(socket, "ready");
+        socket.getId(),
+        new Client(
+            new ConcurrentWebSocketSessionDecorator(socket, 3000, 65536),
+            new Grant(grant.sid(), grant.user(), Instant.MAX)));
+    send(clients.get(socket.getId()).socket(), "ready");
   }
 
   boolean valid(Grant grant) {
@@ -79,9 +83,7 @@ public class Live extends TextWebSocketHandler implements WebSocketConfigurer {
   }
 
   void send(WebSocketSession ws, String text) throws Exception {
-    synchronized (ws) {
-      if (ws.isOpen()) ws.sendMessage(new TextMessage(text));
-    }
+    if (ws.isOpen()) ws.sendMessage(new TextMessage(text));
   }
 
   public void afterConnectionClosed(WebSocketSession socket, CloseStatus status) {
@@ -90,16 +92,16 @@ public class Live extends TextWebSocketHandler implements WebSocketConfigurer {
 
   @TransactionalEventListener
   public void committed(Invalidation changed) {
-    update(true);
+    update(changed);
   }
 
   @Scheduled(fixedDelay = 3000)
   public void expire() {
     tickets.values().removeIf(g -> g.until().isBefore(Instant.now()));
-    update(false);
+    update(null);
   }
 
-  void update(boolean changed) {
+  void update(Invalidation changed) {
     for (Client c : clients.values())
       try {
         Grant g = c.grant();
@@ -107,7 +109,10 @@ public class Live extends TextWebSocketHandler implements WebSocketConfigurer {
           c.socket().close(CloseStatus.POLICY_VIOLATION);
           continue;
         }
-        if (changed && g.sid() != null) send(c.socket(), "agenda.changed");
+        if (changed != null && g.sid() != null) {
+          if (changed.recipient() == null) send(c.socket(), "agenda.changed");
+          else if (changed.recipient().equals(g.user())) send(c.socket(), "inbox.changed");
+        }
       } catch (Exception e) {
         clients.remove(c.socket().getId());
       }

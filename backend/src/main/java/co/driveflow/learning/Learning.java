@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1")
 public class Learning {
+  private static final String STATUS = "status";
+
   final Commands commands;
   final Store s;
   final Bookings bookings;
@@ -70,12 +72,16 @@ public class Learning {
     Actor.get().only("INSTRUCTOR");
     s.lock();
     var ev =
-        s.one("select * from calendar_event where id=? and instructor_id=?", id, Actor.get().id());
+        s.one(
+            "select * from calendar_event where id=? and instructor_id=? and kind in"
+                + " ('PRACTICE','THEORY')",
+            id,
+            Actor.get().id());
     var replay = commands.begin(key, "close" + id + version + cmd);
     if (replay != null) return replay.body();
     require(version.equals("\"" + ev.get("version") + "\""), 412, "La clase ya cambió.");
     require(
-        "PLANNED".equals(ev.get("status"))
+        "PLANNED".equals(ev.get(STATUS))
             && !((Timestamp) ev.get("ends_at")).toInstant().isAfter(clock.instant()),
         409,
         "La clase debe haber terminado.");
@@ -87,26 +93,9 @@ public class Learning {
     for (Mark m : cmd.marks()) {
       require(m != null && m.present() != null, 422, "Indica presente o ausente.");
       require(ids.remove(m.bookingId()), 422, "Asistencia duplicada o ajena.");
-      boolean evaluate = m.present() && ev.get("kind").equals("PRACTICE");
+      boolean evaluate = Boolean.TRUE.equals(m.present()) && ev.get("kind").equals("PRACTICE");
       if (evaluate) {
-        require(
-            m.comments() != null
-                && !m.comments().isBlank()
-                && m.comments().length() <= 1000
-                && m.scores() != null
-                && m.scores()
-                    .keySet()
-                    .equals(Set.of("PARKING", "SIGNALS", "CONTROL", "SLOPES", "OBSERVATION")),
-            422,
-            "Completa la observación y las cinco competencias.");
-        s.db.update(
-            "insert into evaluation(booking_id,comments) values(?,?)", m.bookingId(), m.comments());
-        m.scores()
-            .forEach(
-                (skill, n) -> {
-                  require(n != null && n >= 1 && n <= 5, 422, "Nota fuera de rango.");
-                  s.db.update("insert into skill_score values(?,?,?)", m.bookingId(), skill, n);
-                });
+        evaluatePractice(m);
       } else
         require(
             (m.scores() == null || m.scores().isEmpty())
@@ -115,12 +104,14 @@ public class Learning {
             "Esta marca no admite evaluación.");
       s.db.update(
           "update booking set status=?,version=version+1 where id=?",
-          m.present() ? "ATTENDED" : "ABSENT",
+          Boolean.TRUE.equals(m.present()) ? "ATTENDED" : "ABSENT",
           m.bookingId());
-      s.db.update(
-          "insert into notification(user_id,booking_id,kind) select student_id,id,'EVALUATED' from"
-              + " booking where id=?",
-          m.bookingId());
+      UUID recipient =
+          s.id(
+              "insert into notification(user_id,booking_id,kind) select student_id,id,'EVALUATED'"
+                  + " from booking where id=? returning user_id",
+              m.bookingId());
+      s.inboxChanged(recipient);
     }
     s.db.update("update calendar_event set status='FINISHED',version=version+1 where id=?", id);
     s.db.update(
@@ -130,10 +121,31 @@ public class Learning {
         and not exists(select from v_enrollment_hours h where h.enrollment_id=e.id and completed<target)
         """,
         id);
-    var result = Map.of("status", "FINISHED");
+    var result = Map.of(STATUS, "FINISHED");
     commands.finish(key, id, 200, result);
     s.audit("CLOSED", "event", id, key);
     return result;
+  }
+
+  private void evaluatePractice(Mark m) {
+    require(
+        m.comments() != null
+            && !m.comments().isBlank()
+            && m.comments().length() <= 1000
+            && m.scores() != null
+            && m.scores()
+                .keySet()
+                .equals(Set.of("PARKING", "SIGNALS", "CONTROL", "SLOPES", "OBSERVATION")),
+        422,
+        "Completa la observación y las cinco competencias.");
+    s.db.update(
+        "insert into evaluation(booking_id,comments) values(?,?)", m.bookingId(), m.comments());
+    m.scores()
+        .forEach(
+            (skill, n) -> {
+              require(n != null && n >= 1 && n <= 5, 422, "Nota fuera de rango.");
+              s.db.update("insert into skill_score values(?,?,?)", m.bookingId(), skill, n);
+            });
   }
 
   @GetMapping("/bookings/{id}/evaluation")
@@ -159,7 +171,7 @@ public class Learning {
     var b = bookings.detail(id);
     require(Actor.get().id().equals(b.get("studentId")), 403, "Solo el titular puede reseñar.");
     require(
-        b.get("status").equals("ATTENDED")
+        b.get(STATUS).equals("ATTENDED")
             && r.stars() >= 1
             && r.stars() <= 5
             && (r.comment() == null || r.comment().length() <= 500),

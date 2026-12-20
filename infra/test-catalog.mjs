@@ -69,3 +69,103 @@ await teacher.json("windows/" + w.id, "DELETE");
 console.log(
   "Catálogos, duplicados, precio pactado, objetivos, último administrador, jornadas y bloqueos verificados.",
 );
+
+const otherTeacher = await login("docente-3");
+const windows = await otherTeacher.json("windows");
+const target = windows.find(
+  (w) => Date.parse(w.startsAt) > Date.now() + 3 * 86400000,
+);
+const active = (await admin.json("courses")).items.find((r) => r.code === "B1");
+const session = {
+  instructorId: otherTeacher.user.id,
+  courseId: active.id,
+  startsAt: target.startsAt,
+  capacity: 10,
+};
+const path = "theory-sessions";
+assert.equal((await teacher.call(path, "POST", session)).status, 403);
+for (const capacity of [1, 51]) {
+  assert.equal(
+    (await admin.call(path, "POST", { ...session, capacity })).status,
+    422,
+  );
+}
+assert.equal(
+  (
+    await admin.call(path, "POST", {
+      ...session,
+      startsAt: new Date(Date.parse(target.startsAt) + 60000).toISOString(),
+    })
+  ).status,
+  422,
+);
+const published = await admin.json(path, "POST", session);
+assert.ok((await admin.json(path)).some((r) => r.id === published.id));
+const change = {
+  startsAt: new Date(Date.parse(target.startsAt) + 3600000).toISOString(),
+  endsAt: target.endsAt,
+};
+assert.equal(
+  (await otherTeacher.call("windows/" + target.id, "PATCH", change)).status,
+  409,
+);
+assert.equal(
+  (await teacher.call("windows/" + target.id, "PATCH", change)).status,
+  403,
+);
+await admin.json(path + "/" + published.id, "DELETE");
+await otherTeacher.json("windows/" + target.id, "PATCH", change);
+await otherTeacher.json("windows/" + target.id, "PATCH", {
+  startsAt: target.startsAt,
+  endsAt: target.endsAt,
+});
+const blockData = {
+  vehicleId: vehicle.id,
+  startsAt: target.startsAt,
+  endsAt: target.endsAt,
+  reason: "Ensayo",
+};
+const carBlock = await admin.json("blocks", "POST", blockData);
+assert.ok((await admin.json("blocks")).some((r) => r.id === carBlock.id));
+await admin.json("blocks/" + carBlock.id, "DELETE");
+assert.equal(
+  (await admin.call("blocks", "POST", { ...blockData, reason: "" })).status,
+  422,
+);
+const timeQuery = new URLSearchParams({
+  from: new Date(Date.now() - 86400000).toISOString(),
+  to: new Date(Date.now() + 10 * 86400000).toISOString(),
+});
+const records = await admin.json("audit?" + timeQuery);
+assert.ok(records.length);
+timeQuery.set("instructorId", teacher.user.id);
+timeQuery.set("vehicleId", vehicle.id);
+timeQuery.set("status", "BOOKED");
+assert.equal((await admin.json("agenda?" + timeQuery)).length, 0);
+assert.equal((await admin.call("users?page=-1")).status, 422);
+assert.equal((await admin.call("notifications?size=x")).status, 422);
+assert.equal(
+  (await admin.call("users/" + learner.id, "PATCH", { role: "ADMIN" })).status,
+  422,
+);
+await admin.json("users/" + learner.id, "PATCH", {
+  displayName: "Ensayo de actualización",
+  enabled: false,
+});
+assert.equal((await admin.json("users/" + learner.id)).enabled, false);
+const refresh = await student.auth("refresh");
+assert.equal(refresh.status, 200);
+assert.equal((await student.auth("logout")).status, 204);
+assert.equal((await student.auth("refresh")).status, 401);
+assert.equal(
+  (
+    await student.auth("login", {
+      email: "demo@example.invalid",
+      password: "invalid",
+    })
+  ).status,
+  401,
+);
+console.log(
+  "Autorización de jornadas, teoría, límites, filtros y rotación de sesión verificados.",
+);

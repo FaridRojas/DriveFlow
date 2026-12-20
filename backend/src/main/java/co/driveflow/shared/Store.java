@@ -9,13 +9,12 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Store {
-  @org.springframework.beans.factory.annotation.Autowired
-  org.springframework.context.ApplicationEventPublisher events;
-
+  private final org.springframework.context.ApplicationEventPublisher events;
   public final JdbcTemplate db;
 
-  public Store(JdbcTemplate db) {
+  public Store(JdbcTemplate db, org.springframework.context.ApplicationEventPublisher events) {
     this.db = db;
+    this.events = events;
   }
 
   public List<Map<String, Object>> rows(String sql, Object... args) {
@@ -49,13 +48,11 @@ public class Store {
                 + order
                 + " limit ? offset ?",
             args.toArray());
-    long total =
-        items.isEmpty()
-            ? (page == 0
-                ? 0
-                : db.queryForObject(
-                    "select count(*) from (" + query + ") q", Long.class, params.toArray()))
-            : ((Number) items.getFirst().get("df_count")).longValue();
+    long total = 0;
+    if (!items.isEmpty()) total = ((Number) items.getFirst().get("df_count")).longValue();
+    else if (page > 0)
+      total =
+          db.queryForObject("select count(*) from (" + query + ") q", Long.class, params.toArray());
     items.forEach(r -> r.remove("df_count"));
     return Map.of(
         "page",
@@ -74,6 +71,10 @@ public class Store {
     db.queryForList("select pg_advisory_xact_lock(31719001)");
   }
 
+  public void inboxChanged(UUID recipient) {
+    events.publishEvent(new co.driveflow.messaging.Live.Invalidation("inbox", recipient));
+  }
+
   public void audit(String action, String type, UUID object, UUID key) {
     db.update(
         "insert into audit_event(actor_id,action,object_type,object_id,request_id)"
@@ -83,6 +84,6 @@ public class Store {
         type,
         object,
         key);
-    events.publishEvent(new co.driveflow.messaging.Live.Invalidation(action));
+    events.publishEvent(new co.driveflow.messaging.Live.Invalidation(action, null));
   }
 }

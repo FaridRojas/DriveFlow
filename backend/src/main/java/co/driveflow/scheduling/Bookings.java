@@ -15,6 +15,13 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1")
 public class Bookings {
+  private static final String STUDENT_COLUMN = "student_id";
+  private static final String STUDENT_FIELD = "studentId";
+  private static final String BOOKED = "BOOKED";
+  private static final String STATUS = "status";
+  private static final String PRACTICE = "PRACTICE";
+  private static final String COURSE_ID = "course_id";
+
   final Store s;
   final Clock clock;
   final Commands commands;
@@ -38,7 +45,7 @@ public class Bookings {
   Map<String, Object> enrollment(UUID en) {
     var row = s.one("select * from enrollment where id=?", en);
     var a = Actor.get();
-    require(a.admin() || a.id().equals(row.get("student_id")), 404, "Matrícula no disponible.");
+    require(a.admin() || a.id().equals(row.get(STUDENT_COLUMN)), 404, "Matrícula no disponible.");
     return row;
   }
 
@@ -87,16 +94,16 @@ public class Bookings {
       var original = detail(replacingBookingId);
       var a = Actor.get();
       require(
-          (a.admin() || a.id().equals(original.get("studentId")))
+          (a.admin() || a.id().equals(original.get(STUDENT_FIELD)))
               && enrollmentId.equals(original.get("enrollmentId"))
               && kind.equals(original.get("kind"))
-              && "BOOKED".equals(original.get("status")),
+              && BOOKED.equals(original.get(STATUS)),
           422,
           "Reserva incompatible.");
       s.db.update(
           "update booking set status='CANCELLED',cancel_reason='Simulación' where id=?",
           replacingBookingId);
-      if (kind.equals("PRACTICE"))
+      if (kind.equals(PRACTICE))
         s.db.update(
             "update calendar_event set status='CANCELLED' where id=?", original.get("eventId"));
       org.springframework.transaction.interceptor.TransactionAspectSupport
@@ -104,9 +111,9 @@ public class Bookings {
           .setRollbackOnly();
     }
     var en = enrollment(enrollmentId);
-    require(Set.of("THEORY", "PRACTICE").contains(kind), 422, "Modalidad inválida.");
-    if (!"ACTIVE".equals(en.get("status")) || !balance(enrollmentId, kind)) return List.of();
-    boolean practice = kind.equals("PRACTICE");
+    require(Set.of("THEORY", PRACTICE).contains(kind), 422, "Modalidad inválida.");
+    if (!"ACTIVE".equals(en.get(STATUS)) || !balance(enrollmentId, kind)) return List.of();
+    boolean practice = kind.equals(PRACTICE);
     String source =
         practice
             ? """
@@ -119,12 +126,12 @@ public class Bookings {
             where kind='THEORY' and status='PLANNED' and course_id=?
             """;
     List<Object> p = new ArrayList<>();
-    if (!practice) p.add(en.get("course_id"));
+    if (!practice) p.add(en.get(COURSE_ID));
     p.add(from);
     p.add(to);
     p.add(Timestamp.from(clock.instant().plusSeconds(7200)));
     p.add(Timestamp.from(clock.instant().plus(Duration.ofDays(30))));
-    p.add(en.get("student_id"));
+    p.add(en.get(STUDENT_COLUMN));
     String filter = "";
     if (instructorId != null) {
       filter += " and instructor_id=?";
@@ -201,14 +208,16 @@ public class Bookings {
     var d = s.one("select * from booking_detail where id=?", id);
     var a = Actor.get();
     require(
-        a.admin() || a.id().equals(d.get("studentId")) || a.id().equals(d.get("instructorId")),
+        a.admin() || a.id().equals(d.get(STUDENT_FIELD)) || a.id().equals(d.get("instructorId")),
         404,
         "Reserva no disponible.");
     return d;
   }
 
   void record(UUID id, UUID key, int code, String action) {
-    commands.finish(key, id, code, detail(id));
+    var booking = detail(id);
+    commands.finish(key, id, code, booking);
+    s.inboxChanged((UUID) booking.get(STUDENT_FIELD));
     s.audit(action, "booking", id, key);
     s.db.update(
         "insert into notification(user_id,booking_id,kind) select student_id,id,? from booking"
@@ -229,24 +238,23 @@ public class Bookings {
       result = prior.body() != null ? prior.body() : current;
     } else {
       id = create(c, null);
-      record(id, key, 201, "BOOKED");
+      record(id, key, 201, BOOKED);
       result = detail(id);
     }
     return ResponseEntity.created(java.net.URI.create("/api/v1/bookings/" + id)).body(result);
   }
 
   UUID create(Choice c, UUID replaces) {
+    if (c == null) throw new IllegalArgumentException("Destino obligatorio");
     require(
-        c != null && c.enrollmentId() != null && c.kind() != null,
-        422,
-        "Falta la matrícula o la modalidad.");
+        c.enrollmentId() != null && c.kind() != null, 422, "Falta la matrícula o la modalidad.");
     var en = enrollment(c.enrollmentId());
     require(
-        "ACTIVE".equals(en.get("status")) && balance(c.enrollmentId(), c.kind()),
+        "ACTIVE".equals(en.get(STATUS)) && balance(c.enrollmentId(), c.kind()),
         409,
         "No hay horas libres.");
     UUID event;
-    if (c.kind().equals("PRACTICE")) {
+    if (c.kind().equals(PRACTICE)) {
       require(
           c.startsAt() != null
               && c.vehicleId() != null
@@ -268,7 +276,7 @@ public class Bookings {
               "insert into"
                   + " calendar_event(kind,course_id,instructor_id,vehicle_id,starts_at,ends_at,created_by)"
                   + " values('PRACTICE',?,?,?,?,?,?) returning id",
-              en.get("course_id"),
+              en.get(COURSE_ID),
               c.instructorId(),
               c.vehicleId(),
               c.startsAt(),
@@ -291,7 +299,7 @@ public class Bookings {
                 + " where e.id=? and kind=? and course_id=? and status='PLANNED'",
             event,
             c.kind(),
-            en.get("course_id"));
+            en.get(COURSE_ID));
     Instant start = ((Timestamp) ev.get("starts_at")).toInstant(), now = clock.instant();
     require(Rules.bookable(start, now), 422, "Horario fuera de la ventana de reserva.");
     var seats =
@@ -307,7 +315,7 @@ public class Bookings {
         select id,?,?,course_id,starts_at,ends_at,capacity,?,?,? from calendar_event where id=? returning id
         """,
         c.enrollmentId(),
-        en.get("student_id"),
+        en.get(STUDENT_COLUMN),
         seats.getFirst().get("n"),
         replaces,
         Actor.get().id(),
@@ -331,11 +339,11 @@ public class Bookings {
     }
     var d = detail(id);
     var a = Actor.get();
-    require(a.admin() || a.id().equals(d.get("studentId")), 403, "Sin permiso.");
+    require(a.admin() || a.id().equals(d.get(STUDENT_FIELD)), 403, "Sin permiso.");
     require(version.equals("\"" + d.get("version") + "\""), 412, "La reserva cambió.");
     Instant start = ((Timestamp) d.get("startsAt")).toInstant();
     require(
-        "BOOKED".equals(d.get("status")) && Rules.changeable(start, clock.instant(), a.admin()),
+        BOOKED.equals(d.get(STATUS)) && Rules.changeable(start, clock.instant(), a.admin()),
         409,
         "Venció el plazo de cambio.");
     require(
@@ -346,7 +354,7 @@ public class Bookings {
         "update booking set status='CANCELLED',cancel_reason=?,version=version+1 where id=?",
         command.reason(),
         id);
-    if (d.get("kind").equals("PRACTICE"))
+    if (d.get("kind").equals(PRACTICE))
       s.db.update(
           "update calendar_event set status='CANCELLED',version=version+1 where id=?",
           d.get("eventId"));
