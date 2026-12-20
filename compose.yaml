@@ -6,8 +6,8 @@ services:
       POSTGRES_DB: driveflow
       POSTGRES_USER: driveflow
       POSTGRES_PASSWORD_FILE: /run/secrets/db_password
-    secrets: [db_password]
-    volumes: [pgdata:/var/lib/postgresql/data]
+    secrets: [db_password,app_password]
+    volumes: [pgdata:/var/lib/postgresql/data, ./infra/postgres-init.sh:/docker-entrypoint-initdb.d/10-role.sh:ro, ./infra/runtime-role.sql:/opt/df/runtime-role.sql:ro]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U driveflow -d driveflow"]
       interval: 5s
@@ -22,13 +22,15 @@ services:
     environment:
       SPRING_CONFIG_IMPORT: configtree:/run/secrets/
       DF_JDBC: jdbc:postgresql://postgres/driveflow
-      DF_USER: driveflow
+      DF_USER: df_app
+      SPRING_FLYWAY_USER: driveflow
       SPRING_PROFILES_ACTIVE: demo
       SERVER_SSL_KEY_STORE: file:/run/secrets/demo.p12
       SERVER_SSL_KEY_STORE_TYPE: PKCS12
     ports: ["127.0.0.1:${DF_HOST_PORT:-18443}:18443"]
     secrets:
-      - {source: db_password, target: DF_PASSWORD}
+      - {source: app_password, target: DF_PASSWORD}
+      - {source: db_password, target: spring.flyway.password}
       - {source: db_password, target: server.ssl.key-store-password}
       - {source: demo_password, target: df.demo.password}
       - {source: tls_store, target: demo.p12}
@@ -39,8 +41,10 @@ services:
       retries: 15
     volumes: ["${DF_TLS_CERT:?Ruta del certificado}:/run/certs/demo.crt:ro"]
 secrets:
+  app_password: {file: "${DF_APP_SECRET:?Ruta de secreto de aplicación}"}
   db_password: {file: "${DF_DB_SECRET:?Ruta de secreto PostgreSQL}"}
   demo_password: {file: "${DF_DEMO_SECRET:?Ruta de secreto demo}"}
   tls_store: {file: "${DF_TLS_STORE:?Ruta de PKCS12}"}
 volumes: {pgdata: {}}
+
 

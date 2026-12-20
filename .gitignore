@@ -35,3 +35,5 @@ postgres-data/
 jenkins_home/
 .sonar/
 .scannerwork/
+
+reports/

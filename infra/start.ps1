@@ -23,6 +23,10 @@ try {
     $env:SERVER_SSL_KEY_STORE="$rt\demo.p12"
     $env:SERVER_SSL_KEY_STORE_TYPE='PKCS12'
     $env:SPRING_PROFILES_ACTIVE='demo'
+    $env:SPRING_FLYWAY_USER=$env:DF_USER
+    $env:SPRING_FLYWAY_PASSWORD=$env:DF_PASSWORD
+    $env:DF_USER='df_app'
+    $env:DF_PASSWORD=$env:DF_RUNTIME_PASSWORD
     $jar=(Resolve-Path backend/build/libs/driveflow-0.1.0.jar).Path
     if(Test-Path "$rt\app.pid"){
         $running=Get-CimInstance Win32_Process -Filter "ProcessId=$(Get-Content "$rt\app.pid")"
@@ -38,3 +42,4 @@ try {
     }
     throw 'Tiempo de arranque agotado'
 } finally { Pop-Location }
+

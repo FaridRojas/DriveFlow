@@ -1,6 +1,6 @@
 . "$PSScriptRoot/local-env.ps1"
 New-Item -Force -Type Directory $rt | Out-Null
-foreach ($name in 'db-password','demo-password') {
+foreach ($name in 'db-password','demo-password','app-password') {
     if (!(Test-Path "$rt\$name")) {
         $bytes = New-Object byte[] 36
         [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
@@ -27,3 +27,6 @@ if ($exists -ne '1') {
     if ($LASTEXITCODE) { throw 'createdb' }
 }
 
+$env:DF_RUNTIME_PASSWORD=[IO.File]::ReadAllText("$rt/app-password").Trim()
+& "$pgBin/psql.exe" -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 55439 -U driveflow -d driveflow -f "$PSScriptRoot/runtime-role.sql"
+if($LASTEXITCODE){throw 'Preparación del rol de ejecución'}
