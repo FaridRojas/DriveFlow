@@ -24,3 +24,9 @@ En Windows se ejecutó también `git archive` de d0e798b en un directorio nuevo,
 4. En los 30 segundos finales, mostrar la puerta de calidad, los informes de Trivy y la diferencia entre el primer plan SQL y V4 en [P09](../P09/carga.md).
 
 La comprobación de dos pestañas extendió este recorrido. Cada pestaña renovó la sesión con la cookie compartida. Al salir de la primera, la segunda redirigió a la pantalla de acceso tras recargar. Se comprobó en alumno, instructor y administración.
+
+La validación de 87de2e7 amplió el recorrido de administración con el filtro por vehículo e incluyó la persistencia de la fecha y la transmisión del estudiante. El [detalle de Playwright](../P09/carga.md) conserva también el resultado de la revisión previa. En Windows, `./gradlew.bat --version` desde el directorio backend descargó Gradle 9.6.0 con el hash del wrapper, ejecutó con Temurin 21.0.12 y devolvió 0.
+
+## Estado al terminar
+
+La revisión instalada es 87de2e7. La [ejecución 8](http://127.0.0.1:18081/job/DriveFlow/8/) y los [controles de promoción](../P10/entrega.md) pasaron. Con la actualización en ejecución se repitieron `./infra/demo.ps1 estado`, `./infra/demo.ps1 salud`, `node infra/check-roles.mjs`, `node frontend/check-demo.mjs` y `node frontend/check-accessibility.mjs` desde Windows. Todos devolvieron 0. Se verificaron de nuevo las 105 lecturas, los tres accesos, la revocación tras recargar otra pestaña, las ocho vistas a 360 px y contraste mínimo de 5,66 a 1 en la muestra. El perfil Windows quedó detenido. [Ver limitaciones y matriz](../../../ESTADO.md).

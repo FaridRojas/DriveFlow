@@ -2,6 +2,8 @@
 
 DriveFlow se ejecuta en [la demo local](https://127.0.0.1:18446/acceso). Consulta [cuentas e inicio](README.md) y [los ensayos de entrega](docs/evidencias/P10/entrega.md).
 
+**Entrega local** — [Jenkins #8](http://127.0.0.1:18081/job/DriveFlow/8/) aprobó y desplegó 87de2e7. [Evidencia y huellas](docs/evidencias/P10/entrega.md) · [Guion y comprobación final](docs/evidencias/P11/entrega.md) · [Resultados de carga](docs/evidencias/P09/carga.md).
+
 **Siguiente acción** — Completar la matriz de permisos por operación y la revisión de accesibilidad. Antes de cualquier actualización repetir el pipeline completo desde la rama local.
 
 Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificada. No marcar como verificada una fase con controles obligatorios pendientes.
@@ -18,7 +20,7 @@ Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificad
 | P07 | Asistencia, evaluación y progreso | verificada | [Asistencia y avance](docs/evidencias/P07/pruebas.md). Verificado el paso a COMPLETED al alcanzar los dos objetivos. |
 | P08 | Notificaciones y WebSocket | verificada | [Canal, desconexión, respaldo y aviso único](docs/evidencias/P08/canal.md). |
 | P09 | Indicadores, accesibilidad y carga | parcial | [Mediciones y capturas](docs/evidencias/P09/carga.md). Límites conjuntos de CPU y memoria probados. Revisión integral de accesibilidad pendiente. |
-| P10 | Jenkins, seguridad y recuperación | parcial | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Fallos reales antes de promoción. Falta inyectar un fallo controlado en una rama temporal. |
+| P10 | Jenkins, seguridad y recuperación | parcial | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Bloqueo real en #7 y rechazo controlado de ID de imagen incorrecto. Sin inyección en otra rama. |
 | P11 | Instalación limpia y entrega | verificada | [Instalación, demo y guion](docs/evidencias/P11/entrega.md). Revisión humana pendiente. |
 
 ## Bitácora
@@ -45,7 +47,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 | RF08 | Día, semana y transmisión. Faltan combinaciones de borde | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
 | RF09 | Dos alumnos por un automático, repetición del ganador y alta por administración | Windows y WSL · PostgreSQL 17 | verificada | [P05](docs/evidencias/P05/carrera.md) |
 | RF10 | Reversión, cambio con saldo cero y cancelación | Windows y WSL · PostgreSQL 17 | verificada | [P06](docs/evidencias/P06/pruebas.md) |
-| RF11 | Recarga del estado y agenda. Falta filtro de vehículo en la pantalla administrativa | Windows y WSL · PostgreSQL 17 | parcial | [P11](docs/evidencias/P11/entrega.md) |
+| RF11 | Fecha, estado, docente y vehículo. Filtro de vehículo tras recargar | Windows y WSL · PostgreSQL 17 | verificada | [P11](docs/evidencias/P11/entrega.md) |
 | RF12 | Diez alumnos, lista inválida, ausencia y cierre repetido | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
 | RF13 | Cinco notas, comentario y lectura ajena | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
 | RF14 | Progreso y finalización con los dos objetivos | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
@@ -55,7 +57,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 | RNF02 | Diez franjas y diez grupos nuevos, 20 solicitudes por lote. Cero solapes | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
 | RNF03 | p95 de lectura 57,74 ms y alta 68,43 ms con 4 CPU lógicas y 8 GiB | Windows · PostgreSQL 17.10 | verificada | [P09](docs/evidencias/P09/carga.md) |
 | RNF04 | Teclado, etiquetas y contraste mínimo medido 5,66 a 1. Sin auditoría AA integral | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
-| RNF05 | Chromium y Firefox en tres anchos. Persistencia probada para agenda, no para todos los filtros | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
+| RNF05 | Chromium y Firefox en tres anchos. Recarga de fecha, transmisión, estado y vehículo | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
 | RNF06 | Sesión activa 118 ms, respaldo 30,28 s y reconexión | Windows y WSL · PostgreSQL 17 | verificada | [P08](docs/evidencias/P08/canal.md) |
 | RNF07 | Trivy sin secretos detectados y muestra de auditoría. Sin conciliación del 100 % de escrituras | Windows y WSL · PostgreSQL 17 | parcial | [P10](docs/evidencias/P10/entrega.md) |
 | RNF08 | 943/972 líneas Java y 5/5 funciones de reserva Angular | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
@@ -82,3 +84,12 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 2026-12-20 11:05 -05 · P09/P10 · #7 falló en el selector del nuevo filtro administrativo. Se interrumpieron las repeticiones tras reproducir el fallo. El control impidió que cambiara la versión d0e798b. Se corrigió el selector y se inició de nuevo la validación completa. Véase [entrega](docs/evidencias/P10/entrega.md).
 
 2026-12-20 11:07 -05 · P09 · `./infra/test-load-capped.ps1` (0), [salida limitada](docs/evidencias/P09/limites.txt). Disponibilidad p95 57,74 ms y alta p95 68,43 ms. 31 conflictos y ningún error. El wrapper Windows descargó y validó Gradle 9.6.0 con JDK 21.0.12. Falta confirmar la promoción con la corrección de Playwright.
+
+2026-12-20 11:10 -05 · P09–P11 · [Jenkins #8](http://127.0.0.1:18081/job/DriveFlow/8/) SUCCESS (0) en 87de2e7. Restauración en 2 segundos, filtros y persistencia aprobados en ambos navegadores. El ensayo deliberado con ID incorrecto rechazó la promoción y dejó el contenedor intacto. Confirmada la salud TLS y los tres accesos después del despliegue. Perfil histórico apagado, aplicación y PostgreSQL de demo activos en WSL.
+
+## Límites de la revisión
+
+- Quedan sin agotar las combinaciones de rol y titularidad sobre escrituras, el cotejo íntegro de auditoría y los estados visuales de todos los cruces y repeticiones de jornada.
+- Las pruebas de accesibilidad son parciales. Quedan la revisión humana, tecnologías de asistencia y pruebas de uso prolongado.
+- El entorno CI reutiliza un agente privado con un ejecutor. La distribución tiene 5 GB. El ensayo de 8 GiB compartidos se ejecutó en Windows. Los locks históricos conservan sus detecciones de Trivy y se reservan para ensayos aislados.
+- El servidor usa Spring JDBC y Flyway. La agenda serializa escrituras mediante un bloqueo asesor común. Ver [decisiones](docs/decisiones/entrega.md) y [concurrencia](docs/decisiones/agenda.md). No se ha autorizado ni efectuado una publicación externa.

@@ -37,3 +37,20 @@ El ensayo temporal sobre PostgreSQL 17.12 pasó la contención, los 15 recorrido
 La etapa de seguridad de [Jenkins #7](http://127.0.0.1:18081/job/DriveFlow/7/) pasó. El [extracto de los informes](trivy-7.json) contiene la huella SHA-256 de cada informe y el inventario de las detecciones HIGH y CRITICAL del histórico. El SBOM CycloneDX enumeró 178 componentes. La comprobación de secretos se realizó sobre el repositorio completo. No se detectaron secretos ni hallazgos HIGH o CRITICAL en el candidato, la imagen de aplicación ni la base de demo. El repositorio con los locks originales dio 12 HIGH y 7 CRITICAL y la imagen PostgreSQL anterior 82 HIGH y 1 CRITICAL. Los [informes completos](http://127.0.0.1:18081/job/DriveFlow/7/artifact/reports/) permanecen en el Jenkins local.
 
 La calidad de #7 pasó con cobertura nueva de 84,1 %. La ejecución se detuvo después de que Playwright registrara el primer timeout de 60 s en Docente y administración. El selector textual exacto de Vehículo no coincidía con la etiqueta que envolvía a las opciones. Se reprodujo en Chromium con el frontend compilado y la API aprobada. El selector por rol combobox y nombre accesible exacto encontró un único elemento y se verificó en él la persistencia tras recargar. Se interrumpieron las repeticiones restantes del proceso Playwright, con salida 130. Jenkins terminó en FAILURE, ejecutó la limpieza del ensayo y mantuvo la revisión d0e798b. Se conserva este resultado aunque se repita la validación completa.
+
+## Versión instalada el 20 de diciembre de 2026 a las 11:10 de Bogotá
+
+[Jenkins #8](http://127.0.0.1:18081/job/DriveFlow/8/) de 87de2e7692aaf4a1c83e0399604a498906349c2f finalizó en SUCCESS. El comando `wsl.exe -d DriveFlow-CI -u root -- /usr/local/sbin/df-ci` devolvió 0. La etiqueta de la demo corresponde a ese commit. Las confirmaciones posteriores añaden evidencias, documentación y controles de verificación independientes.
+
+| Control | Resultado |
+|---|---|
+| Angular | 30 pruebas Vitest aprobadas. 5/5 funciones de booking.ts |
+| Java | JUnit, PostgreSQL real y JaCoCo. 943/972 líneas cubiertas |
+| SonarQube | 84,1 % de cobertura nueva, 0 % de duplicación nueva y 0 observaciones nuevas |
+| Trivy | [Resumen y hashes de los siete informes](trivy-8.json). 178 componentes en el SBOM. Cero detecciones HIGH/CRITICAL en candidato y ambas imágenes, cero secretos detectados. Histórico 19 en manifiestos y 83 en PostgreSQL |
+| Concurrencia y navegación | 10 lotes por modalidad, una alta por lote y 19 conflictos. 15 casos Playwright en 42,1 s |
+| Actualización en vivo | 133 ms con canal. Respaldo HTTP en 30.167 ms tras 6 intentos. Teclado, reconexión y salida correctos |
+| Recuperación | df_restore_8 en 2 s. 25 usuarios y 39 reservas. Práctica 2/4/196, teoría 0/1/79. V1–V4 coincidentes, 0 prácticas huérfanas y 0 saldos negativos |
+| Promoción | Respaldo de la demo a las 16:09:58 UTC. Contenedores saludables. Servicio limitado a 127.0.0.1:18446 |
+
+El ID de imagen activo es sha256:c19d783bee7a9928316403d8418cc447724bd2d9bc2cb9be219cc5289d0b2c9b. El control posterior `wsl.exe -d DriveFlow-CI -u runner -- bash infra/test-promotion.sh` presentó un identificador incorrecto a una copia del script de promoción en un directorio temporal. El despliegue se negó con código 1 y el ensayo terminó en 0. Tanto el contenedor en ejecución como la imagen conservaron sus identificadores. Esto complementa el bloqueo real de #7. No se creó otra rama para inyectar fallos. El lanzador local toma exclusivamente codex/driveflow. No se simuló un fallo posterior a una migración incompatible.

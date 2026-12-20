@@ -3,3 +3,5 @@ La compilación estricta de Angular rechazó una respuesta HTTP vacía devuelta 
 La primera prueba de reserva confirmó una sola alta en dos peticiones HTTPS. Véase [la evidencia de carrera](../evidencias/P05/carrera.md).
 
 El primer plan SQL de disponibilidad descartó 1.890.378 filas por la unión de dos recursos. La migración V4 separó las exclusiones y el [ensayo de carga](../evidencias/P09/carga.md) comparó los tiempos antes y después. El primer candidato de despliegue histórico falló en Trivy. Se preservaron los locks originales y se ensayó el candidato por separado en [Jenkins](../evidencias/P10/entrega.md). El navegador también mostró que los avisos de la carrera quedaban fuera de pantalla. Se cambió la posición y se exigió visibilidad en ambos contextos. La revisión de capturas se realizó con el agente. No implica aprobación humana.
+
+En la revisión del filtro administrativo se reprodujo el timeout del selector de Playwright. Con el mismo control, la coincidencia exacta del texto de la etiqueta encontró cero resultados y la del nombre accesible con rol combobox encontró uno. Tras el ajuste pasaron los 15 casos Windows de [P09](../evidencias/P09/carga.md).

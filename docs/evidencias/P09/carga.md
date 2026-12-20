@@ -46,3 +46,7 @@ Tras 60 segundos de calentamiento, se midieron cinco minutos con 20 clientes. El
 |---|---:|---:|---:|---:|---:|
 | Disponibilidad | 13.459 | 32,09 | 57,74 | 76,01 | < 500 |
 | Alta confirmada | 1.333 | 28,35 | 68,43 | 99,97 | < 800 |
+
+## Repetición de navegador con persistencia
+
+En Windows, el 20 de diciembre de 2026 a las 11:08, `npm run e2e` sobre 87de2e7 finalizó con salida 0, 15 pruebas en 59,0 segundos. En cada uno de los seis proyectos se recargó la lista de horarios del alumno y se verificó la misma fecha y transmisión. En administración se eligió un vehículo, se recargó y se comprobó su identificador. La selección se identificó con el rol accesible combobox y el nombre exacto Vehículo. La prueba de docente también siguió pasando en los seis proyectos. El perfil histórico se detuvo después de la prueba.
