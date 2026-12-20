@@ -10,7 +10,10 @@ async function authenticate(context: BrowserContext, base: string, name: string)
   expect(r.status()).toBe(200);
 }
 test('Dos navegadores confirman la misma franja', async ({ browser, baseURL }, info) => {
-  test.skip(info.project.name !== 'chromium-1440');
+  test.skip(
+    info.project.name !== 'chromium-1440',
+    'Una carrera por instalación en dos contextos de escritorio.',
+  );
   const capture = process.env['DF_CAPTURE_DIR'];
   const contexts = await Promise.all(
     [1, 2].map(() =>
@@ -68,7 +71,10 @@ test('Dos navegadores confirman la misma franja', async ({ browser, baseURL }, i
 });
 test('Capturas de los tres perfiles', async ({ browser, baseURL }, info) => {
   const dir = process.env['DF_CAPTURE_DIR'];
-  test.skip(!dir || !['chromium-360', 'chromium-1440'].includes(info.project.name));
+  test.skip(
+    !dir || !['chromium-360', 'chromium-1440'].includes(info.project.name),
+    'Capturar los anchos extremos cuando se pide evidencia.',
+  );
   await fs.mkdir(dir!, { recursive: true });
   for (const [name, route] of [
     ['alumno-1', 'alumno/inicio'],
@@ -85,6 +91,7 @@ test('Capturas de los tres perfiles', async ({ browser, baseURL }, info) => {
       await p.goto(baseURL + '/' + route);
       await expect(p.locator('.panel h2').first()).toBeVisible();
       await expect(p.locator('article').first()).toBeVisible();
+      await expect(p.getByRole('button', { name: 'Salir' })).toBeEnabled();
       await p.screenshot({ path: path.join(dir!, name + '-' + info.project.name + '.png') });
     } finally {
       await c.close();

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, inject, Input } from '@angular/core';
+import { OnInit, Component, ChangeDetectorRef, inject, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Api } from './api';
@@ -134,7 +134,7 @@ type Row = Record<string, any>;
     </div>
   </section>`,
 })
-export class Catalog {
+export class Catalog implements OnInit {
   @Input() instructor = false;
   api = inject(Api);
   cd = inject(ChangeDetectorRef);
@@ -235,26 +235,33 @@ export class Catalog {
     }
     this.original = { ...this.form };
   }
+  private command() {
+    const data = { ...this.form };
+    for (const [k, , t] of this.fields) {
+      if (data[k] === '' || data[k] == null) {
+        delete data[k];
+        continue;
+      }
+      if (t === 'datetime-local') data[k] += ':00-05:00';
+    }
+    if (this.editing && !this.calendar) {
+      for (const key of Object.keys(data)) if (data[key] === this.original[key]) delete data[key];
+      if (!Object.keys(data).length) {
+        return null;
+      }
+    }
+    if (this.instructor) data['instructorId'] = this.api.session()!.id;
+    return data;
+  }
   async save() {
     if (this.busy) return;
     this.busy = true;
     try {
-      const data = { ...this.form };
-      for (const [k, , t] of this.fields) {
-        if (data[k] === '' || data[k] == null) {
-          delete data[k];
-          continue;
-        }
-        if (t === 'datetime-local') data[k] += ':00-05:00';
+      const data = this.command();
+      if (!data) {
+        this.message = 'Sin cambios.';
+        return;
       }
-      if (this.editing && !this.calendar) {
-        for (const key of Object.keys(data)) if (data[key] === this.original[key]) delete data[key];
-        if (!Object.keys(data).length) {
-          this.message = 'Sin cambios.';
-          return;
-        }
-      }
-      if (this.instructor) data['instructorId'] = this.api.session()!.id;
       await this.api.call(
         this.type + (this.editing ? '/' + this.editing : ''),
         this.editing ? 'PATCH' : 'POST',
@@ -271,15 +278,12 @@ export class Catalog {
     }
   }
   async retire(r: Row) {
+    const patch = this.type === 'enrollments' ? { status: 'WITHDRAWN' } : { enabled: false };
     try {
       await this.api.call(
         this.type + '/' + r['id'],
         this.calendar ? 'DELETE' : 'PATCH',
-        this.calendar
-          ? undefined
-          : this.type === 'enrollments'
-            ? { status: 'WITHDRAWN' }
-            : { enabled: false },
+        this.calendar ? undefined : patch,
       );
       await this.load();
       this.message = 'Registro actualizado.';

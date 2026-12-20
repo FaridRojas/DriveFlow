@@ -9,7 +9,7 @@ import {
   Slot,
 } from './booking';
 import { Week } from './week';
-import { Component, inject, signal, ChangeDetectorRef } from '@angular/core';
+import { OnInit, OnDestroy, Component, inject, signal, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive, ActivatedRoute } from '@angular/router';
 import { Api } from './api';
@@ -48,7 +48,7 @@ export const label: Record<string, string> = {
   ],
   templateUrl: './desk.html',
 })
-export class Desk {
+export class Desk implements OnInit, OnDestroy {
   api = inject(Api);
   router = inject(Router);
   route = inject(ActivatedRoute);
@@ -57,21 +57,22 @@ export class Desk {
   page = this.router.url.split('?')[0].split('/').pop()!;
   role = this.user.role;
   label = label;
-  links =
-    this.role === 'STUDENT'
-      ? [
-          ['Inicio', '/alumno/inicio'],
-          ['Reservar', '/alumno/reservar'],
-          ['Mi agenda', '/alumno/agenda'],
-        ]
-      : this.role === 'ADMIN'
-        ? [
-            ['Agenda', '/admin/agenda'],
-            ['Reservar', '/admin/reservar'],
-            ['Catálogos', '/admin/catalogos'],
-            ['Indicadores', '/admin/indicadores'],
-          ]
-        : [['Mi agenda', '/instructor/agenda']];
+  links = this.navigation();
+  private navigation() {
+    if (this.role === 'ADMIN')
+      return [
+        ['Agenda', '/admin/agenda'],
+        ['Reservar', '/admin/reservar'],
+        ['Catálogos', '/admin/catalogos'],
+        ['Indicadores', '/admin/indicadores'],
+      ];
+    if (this.role === 'INSTRUCTOR') return [['Mi agenda', '/instructor/agenda']];
+    return [
+      ['Inicio', '/alumno/inicio'],
+      ['Reservar', '/alumno/reservar'],
+      ['Mi agenda', '/alumno/agenda'],
+    ];
+  }
   title =
     this.links.find((l) => l[1] === this.router.url)?.[0] ??
     (this.page === 'avisos' ? 'Avisos' : 'Cerrar clase');
@@ -91,6 +92,20 @@ export class Desk {
   hours: Row[] = [];
   slots: Slot[] = [];
   notices: Row[] = [];
+  unread = 0;
+  async refreshInbox() {
+    this.notices = await this.api.all<Row>('notifications');
+    this.unread = this.notices.filter((n) => !n['readAt']).length;
+    this.cd.markForCheck();
+  }
+  async openNotice(n: Row) {
+    if (!n['readAt']) await this.read(n);
+    await this.inspect(await this.api.call<Row>('bookings/' + n['bookingId']));
+  }
+  async seeReview() {
+    this.detail!['review'] = await this.api.call('bookings/' + this.detail!['id'] + '/review');
+  }
+
   roster: { id: string; name: string; status: string }[] = [];
   audit: Row[] = [];
   summary: Row = {};
@@ -178,6 +193,10 @@ export class Desk {
       this.socket = ws;
       ws.onopen = () => ws.send(ticket);
       ws.onmessage = (e) => {
+        if (e.data === 'inbox.changed') {
+          void this.refreshInbox().catch(() => this.message.set('No se pudo actualizar el buzón.'));
+          return;
+        }
         if (e.data === 'ready') this.delay = 500;
         if (
           !document.hidden &&
@@ -205,6 +224,13 @@ export class Desk {
     clearTimeout(this.retry);
     this.socket?.close();
   }
+  cop(fee: number) {
+    return new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      maximumFractionDigits: 0,
+    }).format(fee);
+  }
   fmt(t: string) {
     return new Intl.DateTimeFormat('es-CO', {
       dateStyle: 'medium',
@@ -226,17 +252,25 @@ export class Desk {
     }
   }
   async load() {
-    if (this.page === 'catalogos') return;
-    if (this.page === 'avisos') {
-      this.notices = await this.api.all<Row>('notifications');
-      return;
-    }
+    await this.refreshInbox();
+    if (this.page === 'catalogos' || this.page === 'avisos') return;
     if (this.page === 'indicadores') {
       await this.reports();
       return;
     }
+    await this.loadEnrollments();
+    if (this.page === 'reservar') {
+      this.teachers = await this.api.all<Row>('availability/instructors');
+      await this.search();
+      return;
+    }
+    await this.loadAgenda();
+  }
+  private async loadEnrollments() {
     if (this.role === 'STUDENT') {
       this.enrollments = await this.api.all<Row>('me/enrollments');
+      if (this.page === 'reservar')
+        this.enrollments = this.enrollments.filter((e) => e['status'] === 'ACTIVE');
       if (!this.en) this.en = this.enrollments[0]?.['id'] ?? '';
       if (this.en) this.hours = await this.api.all<Row>('enrollments/' + this.en + '/progress');
     }
@@ -256,11 +290,8 @@ export class Desk {
       if (!this.en) this.en = this.enrollments[0]?.['id'] ?? '';
       if (this.en) this.hours = await this.api.all<Row>('enrollments/' + this.en + '/progress');
     }
-    if (this.page === 'reservar') {
-      this.teachers = await this.api.all<Row>('availability/instructors');
-      await this.search();
-      return;
-    }
+  }
+  private async loadAgenda() {
     const q = new URLSearchParams();
     this.now = Date.now();
     if (this.page === 'agenda') {
@@ -275,8 +306,9 @@ export class Desk {
     this.agenda = await this.api.all<Row>('agenda?' + q);
     if (this.page === 'inicio') {
       const last = this.agenda
-        .filter((b) => b['status'] === 'ATTENDED' && b['kind'] === 'PRACTICE')
-        .at(-1);
+        .slice()
+        .reverse()
+        .find((b) => b['status'] === 'ATTENDED' && b['kind'] === 'PRACTICE');
       this.latest = last ? await this.api.call('bookings/' + last['id'] + '/evaluation') : null;
     }
     const event = this.route.snapshot.params['id'];
@@ -313,6 +345,7 @@ export class Desk {
     this.selected = slot;
     this.key = crypto.randomUUID();
     this.message.set('');
+    setTimeout(() => document.getElementById('confirm-slot')?.focus());
   }
   headers(b?: Row) {
     return mutationHeaders(this.key, b?.['version']);
@@ -348,7 +381,7 @@ export class Desk {
       this.message.set('Reserva confirmada. Puedes verla en tu agenda.');
       await this.load();
     } catch (e) {
-      if ((e as Error).message.includes('disponible')) await this.search();
+      if ((e as { status?: number }).status === 409) await this.search();
       throw e;
     }
   }
@@ -372,6 +405,7 @@ export class Desk {
     const b = this.change!;
     if (this.action === 'Mover') {
       this.moving = b;
+      this.selected = null;
       this.en = b['enrollmentId'];
       this.kind = b['kind'];
       this.change = null;
@@ -420,6 +454,7 @@ export class Desk {
   }
   async inspect(b: Row) {
     this.detail = { ...b };
+    setTimeout(() => document.getElementById('detail')?.focus());
     if (b['status'] === 'ATTENDED' && b['kind'] === 'PRACTICE')
       this.detail['evaluation'] = await this.api.call('bookings/' + b['id'] + '/evaluation');
   }

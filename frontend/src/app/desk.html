@@ -7,13 +7,18 @@
   @for (link of links; track link[1]) {
     <a [routerLink]="link[1]" routerLinkActive="active">{{ link[0] }}</a>
   }
-  <a routerLink="/avisos" routerLinkActive="active">Avisos</a>
+  <a routerLink="/avisos" routerLinkActive="active"
+    >Avisos
+    @if (unread) {
+      ({{ unread }})
+    }
+  </a>
 </nav>
 <main class="desk">
   <p class="eyebrow">Academia de conducción · Bogotá</p>
   <h1>{{ title }}</h1>
   @if (message()) {
-    <p class="feedback" role="status">{{ message() }}</p>
+    <output class="feedback">{{ message() }}</output>
   }
   @if (page === 'catalogos') {
     <df-catalog />
@@ -30,13 +35,24 @@
       @if (!en) {
         <p>Aún no tienes una matrícula activa.</p>
       }
+      @for (e of enrollments; track e['id']) {
+        @if (e['id'] === en) {
+          <p>Valor pactado · {{ cop(e['fee'] ?? e['feeCop']) }}</p>
+        }
+      }
       <div class="cards">
         @for (h of hours; track h['kind']) {
           <article>
             <h3>{{ label[h['kind']] }}</h3>
             <strong>{{ h['target'] ? h['available'] + ' h libres' : 'No aplica' }}</strong>
-            <p>{{ h['completed'] }} asistidas de {{ h['target'] }} · {{ h['reserved'] }} reservadas</p>
-            <progress [attr.aria-label]="label[h['kind']]" [max]="h['target'] || 1" [value]="h['completed']"></progress>
+            <p>
+              {{ h['completed'] }} asistidas de {{ h['target'] }} · {{ h['reserved'] }} reservadas
+            </p>
+            <progress
+              [attr.aria-label]="label[h['kind']]"
+              [max]="h['target'] || 1"
+              [value]="h['completed']"
+            ></progress>
           </article>
         }
       </div>
@@ -62,7 +78,9 @@
             Saldo posterior: {{ remaining() }} h. Podrás cambiarla hasta
             {{ cutoff(selected['startsAt']) }}.
           </p>
-          <button (click)="run(reserve.bind(this))" [disabled]="busy()">Confirmar reserva</button>
+          <button id="confirm-slot" (click)="run(reserve.bind(this))" [disabled]="busy()">
+            Confirmar reserva
+          </button>
           <button class="secondary" (click)="selected = null">Volver</button>
         </section>
       } @else {
@@ -181,6 +199,7 @@
     <section class="confirm">
       <h2>{{ action }} la reserva</h2>
       <p>{{ fmt(change['startsAt']) }} · {{ change['teacher'] }}</p>
+      <p>Plazo del estudiante hasta {{ cutoff(change['startsAt']) }}.</p>
       <p>Cancelar libera una hora. Al mover se conserva tu saldo.</p>
       <label>Motivo<input id="reason" [(ngModel)]="reason" maxlength="240" /></label
       ><button [disabled]="busy() || !reason.trim()" (click)="run(confirmChange.bind(this))">
@@ -191,7 +210,7 @@
   }
   @if (detail) {
     <section class="confirm">
-      <h2>Detalle de la clase</h2>
+      <h2 tabindex="-1" id="detail">Detalle de la clase</h2>
       <p>{{ fmt(detail['startsAt']) }} · {{ detail['teacher'] }} · {{ label[detail['status']] }}</p>
       @if (detail['evaluation']; as ev) {
         <p>{{ ev.comments }}</p>
@@ -199,7 +218,14 @@
           <span>{{ skillName(s.skill) }} {{ s.score }}/5 · </span>
         }
       }
-      @if (role === 'STUDENT' && detail['status'] === 'ATTENDED') {
+      @if (detail['status'] === 'ATTENDED') {
+        @if (detail['review']; as review) {
+          <p>Reseña privada · {{ review.stars }}/5 · {{ review.comment }}</p>
+        } @else {
+          <button class="secondary" (click)="run(seeReview.bind(this))">Consultar reseña</button>
+        }
+      }
+      @if (role === 'STUDENT' && detail['status'] === 'ATTENDED' && !detail['review']) {
         <label>Estrellas<input type="number" min="1" max="5" [(ngModel)]="reviewStars" /></label
         ><label>Reseña privada<textarea [(ngModel)]="reviewText"></textarea></label
         ><button (click)="run(review.bind(this))">Guardar reseña</button>
@@ -223,6 +249,7 @@
         <article>
           <time>{{ fmt(n['createdAt']) }}</time>
           <h3>{{ label[n['kind']] }}</h3>
+          <button class="secondary" (click)="run(openNotice.bind(this, n))">Ver reserva</button>
           @if (n['readAt']) {
             <span>Leído</span>
           } @else {

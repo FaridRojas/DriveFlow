@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { OnInit, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Api, home } from './api';
@@ -42,7 +42,7 @@ import { Api, home } from './api';
     </section>
   </main>`,
 })
-export class Login {
+export class Login implements OnInit {
   api = inject(Api);
   router = inject(Router);
   email = '';

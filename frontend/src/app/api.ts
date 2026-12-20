@@ -21,22 +21,25 @@ export class Api {
   async login(email: string, password: string) {
     const response = await this.auth('login', { email, password });
     if (!response.ok)
-      throw Error(
+      throw new Error(
         response.status === 429 ? 'Espera un minuto.' : 'Revisa el correo y la contraseña.',
       );
     this.session.set(await response.json());
   }
   renew() {
-    return (this.renewal ??= this.auth('refresh', {})
+    this.renewal ??= this.auth('refresh', {})
       .then(async (r) => {
         this.session.set(r.ok ? await r.json() : null);
         return r.ok;
       })
-      .finally(() => (this.renewal = undefined)));
+      .finally(() => {
+        this.renewal = undefined;
+      });
+    return this.renewal;
   }
   async logout() {
     const r = await this.auth('logout', {});
-    if (!r.ok) throw Error('No se pudo cerrar la sesión.');
+    if (!r.ok) throw new Error('No se pudo cerrar la sesión.');
     this.session.set(null);
   }
   async all<T>(path: string): Promise<T[]> {
@@ -70,14 +73,15 @@ export class Api {
     if (response.status === 401 && (await this.renew())) response = await request();
     if (!response.ok) {
       const p = await response.json().catch(() => ({}));
-      throw Error(p.detail ?? 'Solicitud rechazada (' + response.status + ').');
+      throw Object.assign(new Error(p.detail ?? 'Solicitud rechazada (' + response.status + ').'), {
+        status: response.status,
+      });
     }
     return response.status === 204 ? (undefined as T) : response.json();
   }
 }
-export const home = (role: string) =>
-  role === 'ADMIN'
-    ? '/admin/agenda'
-    : role === 'INSTRUCTOR'
-      ? '/instructor/agenda'
-      : '/alumno/inicio';
+export function home(role: string) {
+  if (role === 'ADMIN') return '/admin/agenda';
+  if (role === 'INSTRUCTOR') return '/instructor/agenda';
+  return '/alumno/inicio';
+}
