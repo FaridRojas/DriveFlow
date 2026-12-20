@@ -1,0 +1,12 @@
+# Concurrencia, navegadores y carga
+
+El ensayo de 20 estudiantes ejecutó diez lotes por modalidad con datos sintéticos. Cada lote lanzó 20 peticiones a la vez. Se observaron una respuesta 201 y 19 conflictos 409 en cada uno de los 20 lotes. El ganador canceló antes del siguiente lote. Ejecutar `node infra/test-contention.mjs` contra la demo para repetir.
+
+Playwright 1.62.1 ejecutó dos recorridos en cada combinación de Chromium 151.0.7922.34 y Firefox 153.0 con 360, 768 y 1440 px. Resultado inicial 12 aprobados, duración 1,2 min. Incluyó reserva y cancelación, navegación de tres perfiles, recarga y comprobación de anchura de documento.
+
+La primera carga usó una base separada con 10.000 reservas históricas. API local con afinidad a cuatro procesadores lógicos y heap máximo de 384 MiB, PostgreSQL del proyecto y otras tareas de desarrollo concurrentes. El anfitrión no tuvo un límite conjunto de 8 GB. Veinte clientes, un minuto de calentamiento y cinco de medición. En 3.236 lecturas el p95 fue 1.764 ms. En 319 altas el p95 fue 862 ms. Hubo cinco conflictos esperados y cero errores inesperados. No se alcanzaron los objetivos iniciales.
+
+El plan mostró 1.890.378 filas descartadas por la condición de unión de los dos recursos. V4 separó los dos predicados de exclusión. Sobre la misma base y la misma consulta de siete días, EXPLAIN ANALYZE pasó de 516,48 ms a 9,855 ms usando teacher_busy y car_busy. El ensayo HTTP se repitió tras reconstruir el JAR.
+
+
+Registro recuperado de df_load_5f6a319aa5.log. En los últimos 300 segundos hasta las 03:22:56, RequestLog midió 13.620 consultas HTTP 200 con p95 de 19 ms y 1.288 reservas 201 con p95 de 91 ms. Hubo 72 conflictos 409 y 1.288 bajas. Es la duración dentro de Spring. La salida de percentiles del cliente se perdió al interrumpirse la sesión.

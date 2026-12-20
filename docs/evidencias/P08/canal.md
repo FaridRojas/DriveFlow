@@ -1,0 +1,2 @@
+# Sincronización y revocación
+El ensayo `node infra/test-live.mjs` enlazó una sesión de alumno por ticket, rechazó una segunda conexión con el mismo ticket (código 1008), registró un cambio real en una sesión administrativa y recibió la invalidación tras el commit en 24 ms. Al cerrar la sesión HTTP del alumno su socket también se cerró. En Testcontainers el mismo caso midió 29 ms. La API de buzón se comprobó con infra/test-service.mjs leyendo, marcando y volviendo a leer un aviso.
