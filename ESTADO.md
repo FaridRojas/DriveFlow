@@ -21,7 +21,7 @@ Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificad
 | P08 | Notificaciones y WebSocket | verificada | [Canal, desconexión, respaldo y aviso único](docs/evidencias/P08/canal.md). |
 | P09 | Indicadores, accesibilidad y carga | parcial | [Mediciones y capturas](docs/evidencias/P09/carga.md). Límites conjuntos de CPU y memoria probados. Revisión integral de accesibilidad pendiente. |
 | P10 | Jenkins, seguridad y recuperación | parcial | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Bloqueo real en #7 y rechazo controlado de ID de imagen incorrecto. Sin inyección en otra rama. |
-| P11 | Instalación limpia y entrega | verificada | [Instalación, demo y guion](docs/evidencias/P11/entrega.md). Revisión humana pendiente. |
+| P11 | Instalación limpia y entrega | verificada | [Instalación, demo y guion](docs/evidencias/P11/entrega.md). [Guía aprobada por el usuario](docs/evidencias/P11/reporte-usuario.md). |
 
 ## Bitácora
 
@@ -33,7 +33,7 @@ Añadir una entrada por sesión o intento sustancial con fecha real, fase, requi
 
 ## Matriz de aceptación
 
-Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 en la demo de WSL. Cada enlace precisa el entorno de la prueba. La revisión humana permanece pendiente.
+Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 en la demo de WSL. Cada enlace precisa el entorno de la prueba. La [aprobación manual de la guía](docs/evidencias/P11/reporte-usuario.md) se registra aparte.
 
 | ID | Prueba | Entorno y versión | Resultado | Evidencia |
 |---|---|---|---|---|
@@ -93,3 +93,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 - Las pruebas de accesibilidad son parciales. Quedan la revisión humana, tecnologías de asistencia y pruebas de uso prolongado.
 - El entorno CI reutiliza un agente privado con un ejecutor. La distribución tiene 5 GB. El ensayo de 8 GiB compartidos se ejecutó en Windows. Los locks históricos conservan sus detecciones de Trivy y se reservan para ensayos aislados.
 - El servidor usa Spring JDBC y Flyway. La agenda serializa escrituras mediante un bloqueo asesor común. Ver [decisiones](docs/decisiones/entrega.md) y [concurrencia](docs/decisiones/agenda.md). No se ha autorizado ni efectuado una publicación externa.
+
+## Reanudación técnica del 20 de diciembre
+
+12:54 -05 · P03, P04, P09 y P10. La rama codex/driveflow estaba limpia sobre 508665f al reanudar. [El usuario reportó aprobada la guía manual](docs/evidencias/P11/reporte-usuario.md). Se revisaron los pendientes de autorización, cruces, accesibilidad y auditoría. Sigue una matriz de API con PostgreSQL desechable. La demo aprobada queda fuera de las escrituras de prueba.
