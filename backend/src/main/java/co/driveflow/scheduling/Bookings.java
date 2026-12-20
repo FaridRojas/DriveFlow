@@ -43,7 +43,11 @@ public class Bookings {
   public record Change(String reason, Choice destination) {}
 
   Map<String, Object> enrollment(UUID en) {
-    var row = s.one("select * from enrollment where id=?", en);
+    var row =
+        s.one(
+            "select e.*,u.enabled from enrollment e join app_user u on u.id=e.student_id where"
+                + " e.id=?",
+            en);
     var a = Actor.get();
     require(a.admin() || a.id().equals(row.get(STUDENT_COLUMN)), 404, "Matrícula no disponible.");
     return row;
@@ -112,7 +116,9 @@ public class Bookings {
     }
     var en = enrollment(enrollmentId);
     require(Set.of("THEORY", PRACTICE).contains(kind), 422, "Modalidad inválida.");
-    if (!"ACTIVE".equals(en.get(STATUS)) || !balance(enrollmentId, kind)) return List.of();
+    if (!Boolean.TRUE.equals(en.get("enabled"))
+        || !"ACTIVE".equals(en.get(STATUS))
+        || !balance(enrollmentId, kind)) return List.of();
     boolean practice = kind.equals(PRACTICE);
     String source =
         practice
@@ -218,7 +224,7 @@ public class Bookings {
     var booking = detail(id);
     commands.finish(key, id, code, booking);
     s.inboxChanged((UUID) booking.get(STUDENT_FIELD));
-    s.audit(action, "booking", id, key);
+    s.audit(action, "booking", id);
     s.db.update(
         "insert into notification(user_id,booking_id,kind) select student_id,id,? from booking"
             + " where id=? on conflict do nothing",
@@ -250,7 +256,9 @@ public class Bookings {
         c.enrollmentId() != null && c.kind() != null, 422, "Falta la matrícula o la modalidad.");
     var en = enrollment(c.enrollmentId());
     require(
-        "ACTIVE".equals(en.get(STATUS)) && balance(c.enrollmentId(), c.kind()),
+        Boolean.TRUE.equals(en.get("enabled"))
+            && "ACTIVE".equals(en.get(STATUS))
+            && balance(c.enrollmentId(), c.kind()),
         409,
         "No hay horas libres.");
     UUID event;

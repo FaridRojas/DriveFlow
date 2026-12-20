@@ -13,7 +13,7 @@ Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificad
 | P00 | Herramientas, aislamiento y compatibilidad | verificada | [Inventario](docs/evidencias/P00/inventario.md) y [WSL](docs/evidencias/entorno-ci/README.md). Git Windows anfitrión y Git 2.55 en Linux. |
 | P01 | Estructura, compilación y salud | verificada | [Compilación, certificación local y salud](docs/evidencias/P01/pruebas.md). |
 | P02 | Flyway, Testcontainers y datos demo | verificada | [Flyway y BD01–BD11](docs/evidencias/P02/migracion.md), PostgreSQL 17.10 en Testcontainers. |
-| P03 | Cuentas y permisos | parcial | [Acceso y permisos](docs/evidencias/P03/pruebas.md). Falta la matriz completa de combinaciones de rol y titular. |
+| P03 | Cuentas y permisos | verificada | [Acceso y permisos](docs/evidencias/P03/pruebas.md). 47 operaciones protegidas por seis identidades en Testcontainers. |
 | P04 | Catálogos, jornadas y disponibilidad | parcial | [Catálogos y disponibilidad](docs/evidencias/P04/pruebas.md). El bloqueo parcial 4/2/4 pasó en API. Falta la revisión visual de cruces y ventanas contiguas. |
 | P05 | Primera reserva práctica en Angular | verificada | [Reserva real, vídeo, 201/409 y reintento](docs/evidencias/P05/carrera.md). |
 | P06 | Teoría, cambio atómico y cancelación | verificada | [Última plaza, cambio con saldo cero y reversión](docs/evidencias/P06/pruebas.md). |
@@ -38,7 +38,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 | ID | Prueba | Entorno y versión | Resultado | Evidencia |
 |---|---|---|---|---|
 | RF01 | Tres roles, renovación concurrente, cierre y segunda pestaña | Windows y WSL · PostgreSQL 17 | verificada | [P03](docs/evidencias/P03/pruebas.md) |
-| RF02 | Altas, desactivación, último administrador y acceso denegado. Falta control completo de cuentas con clases | Windows y WSL · PostgreSQL 17 | parcial | [P03](docs/evidencias/P03/pruebas.md) |
+| RF02 | Altas, desactivación, último administrador y acceso denegado. Bajas con clase rechazadas | Windows y WSL · PostgreSQL 17 | verificada | [P03](docs/evidencias/P03/pruebas.md) |
 | RF03 | Matrícula duplicada, tarifa conservada y objetivos congelados | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
 | RF04 | Placa normalizada, kilometraje y baja | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
 | RF05 | Jornada, recorte y rol ajeno. Falta recorrido completo de repeticiones | Windows y WSL · PostgreSQL 17 | parcial | [P04](docs/evidencias/P04/pruebas.md) |
@@ -53,7 +53,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 | RF14 | Progreso y finalización con los dos objetivos | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
 | RF15 | Reseña, lectura persistente y recordatorio deduplicado | Windows y WSL · PostgreSQL 17 | verificada | [P08](docs/evidencias/P08/canal.md) |
 | RF16 | Informe 1 clase, 50 % y 10 %. Auditoría de cierre único | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
-| RNF01 | 105 consultas por rol y titular. Faltan combinaciones de escritura | Windows y WSL · PostgreSQL 17 | parcial | [P03](docs/evidencias/P03/pruebas.md) |
+| RNF01 | 47 métodos protegidos, cinco cuentas y anónimo | Windows y WSL · PostgreSQL 17 | verificada | [P03](docs/evidencias/P03/pruebas.md) |
 | RNF02 | Diez franjas y diez grupos nuevos, 20 solicitudes por lote. Cero solapes | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
 | RNF03 | p95 de lectura 57,74 ms y alta 68,43 ms con 4 CPU lógicas y 8 GiB | Windows · PostgreSQL 17.10 | verificada | [P09](docs/evidencias/P09/carga.md) |
 | RNF04 | Teclado, etiquetas y contraste mínimo medido 5,66 a 1. Sin auditoría AA integral | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
@@ -97,3 +97,5 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 ## Reanudación técnica del 20 de diciembre
 
 12:54 -05 · P03, P04, P09 y P10. La rama codex/driveflow estaba limpia sobre 508665f al reanudar. [El usuario reportó aprobada la guía manual](docs/evidencias/P11/reporte-usuario.md). Se revisaron los pendientes de autorización, cruces, accesibilidad y auditoría. Sigue una matriz de API con PostgreSQL desechable. La demo aprobada queda fuera de las escrituras de prueba.
+
+12:59 -05 · P03 y P10. Gradle candidato con Testcontainers y JaCoCo (0) tras corregir la paginación del ensayo. 47 operaciones protegidas, 291 solicitudes autenticadas, 32 comandos conciliados. Sigue P04 con series, continuidad y conflictos.

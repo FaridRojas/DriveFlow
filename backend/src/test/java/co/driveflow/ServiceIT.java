@@ -35,18 +35,22 @@ class ServiceIT {
         int port = ((WebServerApplicationContext) app).getWebServer().getPort();
         var db = app.getBean(JdbcTemplate.class);
         seedTheoryGroup(db);
+        installProbe(db);
         for (String test :
             List.of(
                 "test-race.mjs",
                 "test-service.mjs",
                 "test-catalog.mjs",
                 "test-live.mjs",
-                "test-group.mjs")) {
+                "test-group.mjs",
+                "test-permissions.mjs")) {
           var command = new ProcessBuilder("node", "../infra/" + test).inheritIO();
           command.environment().put("DF_ORIGIN", "http://127.0.0.1:" + port);
           command.environment().put("DF_DEMO_PASSWORD", password);
+          command.environment().put("DF_DISPOSABLE", "testcontainers");
           assertEquals(0, command.start().waitFor(), test);
         }
+        reconcile(db);
         db.update(
             """
             with lesson as (
@@ -61,15 +65,72 @@ class ServiceIT {
             from lesson l join enrollment e on l.course_id=e.course_id join app_user a on a.id=e.student_id
             where a.email='alumno-6@example.invalid'
             """);
+        db.execute("truncate probe");
         var inbox = app.getBean(Inbox.class);
         inbox.remind();
         inbox.remind();
+        reconcile(db);
+        assertEquals(
+            1,
+            db.queryForObject(
+                "select count(*) from audit_event a join notification n on n.id=a.object_id where"
+                    + " a.action='REMINDER' and a.actor_id is null",
+                Integer.class));
         assertEquals(
             1,
             db.queryForObject(
                 "select count(*) from notification where kind='REMINDER'", Integer.class));
       }
     }
+  }
+
+  // These objects exist only inside this fresh Testcontainers database.
+  private static void installProbe(JdbcTemplate db) {
+    db.execute("create table probe(tx bigint, relation_name text)");
+    db.execute(
+        """
+        create function trace_mutation() returns trigger language plpgsql as $$
+        begin
+          insert into probe values(txid_current(),tg_table_name);
+          return null;
+        end $$;
+        """);
+    for (String table :
+        List.of(
+            "app_user",
+            "student",
+            "instructor",
+            "work_window",
+            "vehicle",
+            "course",
+            "enrollment",
+            "calendar_event",
+            "booking",
+            "notification",
+            "evaluation",
+            "skill_score",
+            "review",
+            "audit_event")) {
+      db.execute(
+          "create trigger record_change after insert or update or delete on "
+              + table
+              + " for each row execute function trace_mutation()");
+    }
+  }
+
+  private static void reconcile(JdbcTemplate db) {
+    var summary =
+        db.queryForMap(
+            """
+            with changes as (
+              select tx,count(*) filter(where relation_name<>'audit_event') as mutations,
+                count(*) filter(where relation_name='audit_event') as audits from probe group by tx
+            ) select count(*) as transactions,sum(mutations) as mutations,sum(audits) as audits,
+              count(*) filter(where mutations=0 or audits=0) as mismatch from changes
+            """);
+    System.out.println("Reconciliation " + summary);
+    assertTrue(((Number) summary.get("transactions")).longValue() > 0);
+    assertEquals(0L, summary.get("mismatch"));
   }
 
   private static void seedTheoryGroup(JdbcTemplate db) {

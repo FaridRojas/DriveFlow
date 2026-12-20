@@ -27,14 +27,19 @@ public class Inbox {
   @Transactional
   @PatchMapping("/{id}")
   public Object read(@PathVariable UUID id) {
-    var result =
-        s.one(
-            "update notification set read_at=coalesce(read_at,now()) where id=? and user_id=?"
-                + " returning id,read_at as \"readAt\"",
+    var user = Actor.get().id();
+    var changes =
+        s.rows(
+            "update notification set read_at=now() where id=? and user_id=? and read_at is null"
+                + " returning id",
             id,
-            Actor.get().id());
-    s.inboxChanged(Actor.get().id());
-    return result;
+            user);
+    if (!changes.isEmpty()) {
+      s.recordChange("READ", "notification", id);
+      s.inboxChanged(user);
+    }
+    return s.one(
+        "select id,read_at as \"readAt\" from notification where id=? and user_id=?", id, user);
   }
 
   @Transactional
@@ -43,14 +48,17 @@ public class Inbox {
     s
         .rows(
             """
-            insert into notification(user_id,booking_id,kind)
+            with sent as (insert into notification(user_id,booking_id,kind)
             select student_id,id,'REMINDER' from booking
             where status='BOOKED' and starts_at>now() and starts_at<=now()+interval '60 minutes'
-            on conflict do nothing returning user_id
+            on conflict do nothing returning id,user_id
+            ), logged as (
+              insert into audit_event(action,object_type,object_id,request_id)
+              select 'REMINDER','notification',id,gen_random_uuid() from sent
+            ) select distinct user_id from sent
             """)
         .stream()
         .map(row -> (UUID) row.get("user_id"))
-        .distinct()
         .forEach(s::inboxChanged);
   }
 }

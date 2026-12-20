@@ -47,7 +47,8 @@ public class Reports {
     Actor.get().only("ADMIN");
     require(page >= 0 && size > 0 && size <= 100, 422, "Paginación inválida.");
     String sql =
-        "select id,actor_id,action,object_type,object_id,occurred_at from audit_event where true";
+        "select id,actor_id,action,object_type,object_id,request_id,occurred_at from audit_event"
+            + " where true";
     var params = new ArrayList<Object>();
     if (from != null) {
       sql += " and occurred_at>=?";

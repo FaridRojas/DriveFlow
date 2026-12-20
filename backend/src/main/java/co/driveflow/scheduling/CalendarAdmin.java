@@ -94,7 +94,7 @@ public class CalendarAdmin {
                 a.id());
       }
     }
-    s.audit("CREATED", type, id, UUID.randomUUID());
+    s.audit("CREATED", type, id);
     return Map.of("id", id);
   }
 
@@ -171,7 +171,7 @@ public class CalendarAdmin {
         "El recorte dejaría una clase o bloqueo fuera de jornada.");
     s.db.update(
         "update work_window set starts_at=?,ends_at=? where id=?", e.startsAt(), e.endsAt(), id);
-    s.audit("UPDATED", WINDOWS, id, UUID.randomUUID());
+    s.audit("UPDATED", WINDOWS, id);
     return Map.of("id", id);
   }
 
@@ -208,7 +208,7 @@ public class CalendarAdmin {
       }
       s.db.update("update calendar_event set status='CANCELLED',version=version+1 where id=?", id);
     }
-    s.audit("REMOVED", type, id, UUID.randomUUID());
+    s.audit("REMOVED", type, id);
     return Map.of("id", id);
   }
 }

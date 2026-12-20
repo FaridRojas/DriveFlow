@@ -6,6 +6,8 @@ import co.driveflow.identity.Actor;
 import java.util.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 
 @Component
 public class Store {
@@ -75,7 +77,16 @@ public class Store {
     events.publishEvent(new co.driveflow.messaging.Live.Invalidation("inbox", recipient));
   }
 
-  public void audit(String action, String type, UUID object, UUID key) {
+  public void audit(String action, String type, UUID object) {
+    recordChange(action, type, object);
+    events.publishEvent(new co.driveflow.messaging.Live.Invalidation(action, null));
+  }
+
+  public void recordChange(String action, String type, UUID object) {
+    var request = RequestContextHolder.currentRequestAttributes();
+    UUID key =
+        UUID.fromString(
+            (String) request.getAttribute("df.requestId", RequestAttributes.SCOPE_REQUEST));
     db.update(
         "insert into audit_event(actor_id,action,object_type,object_id,request_id)"
             + " values(?,?,?,?,?)",
@@ -84,6 +95,5 @@ public class Store {
         type,
         object,
         key);
-    events.publishEvent(new co.driveflow.messaging.Live.Invalidation(action, null));
   }
 }

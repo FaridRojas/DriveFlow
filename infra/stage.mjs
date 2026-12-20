@@ -8,7 +8,7 @@ const stage = resolve(root, 'build/candidate');
 if (existsSync(stage)) throw Error('El candidato requiere un directorio build/candidate nuevo.');
 mkdirSync(stage, { recursive: true });
 const outputs = new Set(['build', 'dist', '.angular', '.gradle', 'node_modules', 'coverage', 'test-results', 'playwright-report', 'reports']);
-for (const name of ['backend', 'frontend', 'infra', 'db', 'Dockerfile', '.dockerignore', 'compose.yaml', 'compose.demo.yaml', 'sonar-project.properties']) {
+for (const name of ['backend', 'frontend', 'infra', 'db', 'openapi.yaml', 'Dockerfile', '.dockerignore', 'compose.yaml', 'compose.demo.yaml', 'sonar-project.properties']) {
   cpSync(resolve(root, name), resolve(stage, name), {
     recursive: true,
     filter: src => !outputs.has(basename(src))

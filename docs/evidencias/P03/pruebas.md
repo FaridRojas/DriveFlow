@@ -20,3 +20,13 @@ Se amplió la matriz con `node infra/test-boundaries.mjs` sobre Windows. Trece r
 | me después de logout | 401 | 401 | 401 | 401 | 401 |
 
 El resultado 200 en agenda o buzón se limita a la proyección del actor. Las pruebas de escritura y de otros propietarios figuran en P04–P08. Este muestreo no representa todas las combinaciones de operaciones de escritura.
+
+## Matriz ampliada del 20 de diciembre de 2026
+
+En la copia Linux desechable, desde backend, `DF_TESTCONTAINERS=true DOCKER_HOST=unix:///var/run/docker.sock gradle --rerun-tasks -Pcandidate test jacocoTestReport --max-workers=1` terminó con salida 0 a las 12:59 de Bogotá. [ServiceIT](../../../backend/src/test/java/co/driveflow/ServiceIT.java) arranca una instancia limpia por ejecución. El primer intento del nuevo ensayo solo buscaba la jornada en la primera página del administrador. La prueba recorre ahora todas las páginas.
+
+[La matriz ejecutable](../../../infra/test-permissions.mjs) coteja 51 operaciones de OpenAPI. Cada uno de los 47 métodos protegidos se invoca con administración, alumno titular y ajeno, instructor asignado y ajeno, y sin credenciales. Se comprueban también CSRF, acceso, renovación y cierre en los cinco perfiles autenticados. La prueba comprueba los estados 200, 201, 401, 403 y 404 según la operación, los identificadores de agenda, los buzones, la proyección de turnos y la ausencia de campos sensibles en los errores. Para cambiar una reserva como administrador y como titular se crean reservas independientes.
+
+Se rechazaron con 409 las bajas de alumno e instructor con clase pendiente. La sesión y el estado habilitado se conservaron. Un campo de estado textual ahora da 422. Tras inactivar otra cuenta con matrícula, la oferta queda vacía y el servidor impide una reserva administrativa directa. El historial y las consultas de progreso permanecen disponibles.
+
+La matriz contrastó 291 respuestas autenticadas con la auditoría paginada. Los 32 comandos que debían generar cambios coincidieron en solicitud HTTP, actor, acción, tipo e identificador. Las consultas, denegaciones y segundas lecturas de avisos no produjeron entradas. Las sondas transaccionales del conjunto inicial registraron 66 transacciones de negocio, 144 cambios de filas y 66 entradas de auditoría, más un recordatorio para dos llamadas al programador. Cero transacciones sin pareja. La ampliación del calendario añade casos a estos totales.

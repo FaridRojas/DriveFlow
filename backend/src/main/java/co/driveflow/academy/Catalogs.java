@@ -166,7 +166,7 @@ public class Catalogs {
                 c.get("fee_cop"));
       }
     }
-    s.audit("CREATED", type, id, UUID.randomUUID());
+    s.audit("CREATED", type, id);
     return get(type, id);
   }
 
@@ -208,6 +208,7 @@ public class Catalogs {
         };
     require(
         !d.isEmpty() && fields.keySet().containsAll(d.keySet()), 422, "Campo de edición inválido.");
+    require(!d.containsKey(ENABLED) || d.get(ENABLED) instanceof Boolean, 422, "Estado inválido.");
     if (type.equals(USERS) && Boolean.FALSE.equals(d.get(ENABLED))) {
       require(
           !old.get("role").equals(ADMIN)
@@ -257,7 +258,7 @@ public class Catalogs {
     args.add(id);
     s.db.update(
         "update " + tables.get(type) + " set " + String.join(",", set) + BY_ID, args.toArray());
-    s.audit("UPDATED", type, id, UUID.randomUUID());
+    s.audit("UPDATED", type, id);
     return get(type, id);
   }
 

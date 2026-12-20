@@ -123,7 +123,7 @@ public class Learning {
         id);
     var result = Map.of(STATUS, "FINISHED");
     commands.finish(key, id, 200, result);
-    s.audit("CLOSED", "event", id, key);
+    s.audit("CLOSED", "event", id);
     return result;
   }
 
@@ -179,7 +179,7 @@ public class Learning {
         "La reseña requiere asistencia y entre una y cinco estrellas.");
     s.db.update(
         "insert into review(booking_id,stars,comment) values(?,?,?)", id, r.stars(), r.comment());
-    s.audit("REVIEW", "booking", id, UUID.randomUUID());
+    s.audit("REVIEW", "booking", id);
     return review(id);
   }
 }
