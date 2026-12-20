@@ -78,3 +78,5 @@ backups/
 *.har
 playwright/.auth/
 storageState.json
+
+/Plan de desarrollo.pdf
