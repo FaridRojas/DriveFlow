@@ -1,0 +1,20 @@
+package co.driveflow.shared;
+import java.util.UUID;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+@RestControllerAdvice
+public class ApiError {
+    public static void require(boolean valid,int status,String message) {
+        if (!valid) throw new ResponseStatusException(HttpStatus.valueOf(status),message);
+    }
+    @ExceptionHandler(ResponseStatusException.class)
+    ProblemDetail rule(ResponseStatusException e) { return problem(e.getStatusCode(),e.getReason()); }
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ProblemDetail conflict() { return problem(HttpStatus.CONFLICT,"El recurso ya está ocupado o registrado."); }
+    private ProblemDetail problem(HttpStatusCode status,String message) {
+        var p=ProblemDetail.forStatusAndDetail(status,message);
+        p.setProperty("requestId",UUID.randomUUID()); p.setProperty("code","DF_"+status.value()); return p;
+    }
+}
