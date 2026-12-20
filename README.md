@@ -75,7 +75,7 @@ Push-Location backend
 Pop-Location
 ```
 
-La carga completa se reproduce con `./infra/test-load.ps1`. Crea una base independiente con prefijo df_load_, añade 10.000 reservas históricas, levanta una segunda API en 18444 y la detiene al finalizar. La recuperación usa pg_dump y pg_restore sobre una base nueva con prefijo df_restore_. Los archivos de respaldo se conservan en la carpeta local privada de DriveFlow.
+Con el perfil histórico ya instalado y detenido, la prueba limitada a cuatro CPU lógicas y 8 GiB compartidos se reproduce con `./infra/test-load-capped.ps1` desde PowerShell de 64 bits. Para repetir sin el límite conjunto con PostgreSQL en ejecución usa `./infra/test-load.ps1`. Crea una base independiente con prefijo df_load_, añade 10.000 reservas históricas, levanta una segunda API en 18444 y la detiene al finalizar. La recuperación usa pg_dump y pg_restore sobre una base nueva con prefijo df_restore_. Los archivos de respaldo se conservan en la carpeta local privada de DriveFlow.
 
 ## Comprobar la demo aprobada desde Windows
 
@@ -85,7 +85,10 @@ Con las dependencias de frontend y los navegadores portátiles disponibles, este
 . ./infra/local-env.ps1
 $env:PLAYWRIGHT_BROWSERS_PATH="$rt/browsers"
 $env:DF_DEMO_PASSWORD=(wsl.exe -d DriveFlow-CI -u runner -- cat /home/runner/.local/share/driveflow-demo/demo).Trim()
-try { node frontend/check-demo.mjs } finally { Remove-Item Env:DF_DEMO_PASSWORD }
+try {
+    node frontend/check-demo.mjs
+    node frontend/check-accessibility.mjs
+} finally { Remove-Item Env:DF_DEMO_PASSWORD }
 ```
 
 ## Integración Linux y controles de salida

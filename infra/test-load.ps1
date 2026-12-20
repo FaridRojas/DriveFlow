@@ -17,6 +17,8 @@ $jar=(Resolve-Path "$PSScriptRoot/../backend/build/libs/driveflow-0.1.0.jar").Pa
 $process=Start-Process "$env:JAVA_HOME/bin/java.exe" -ArgumentList @('-Xmx384m','-XX:ActiveProcessorCount=4','-jar',('"'+$jar+'"')) -WindowStyle Hidden -RedirectStandardOutput "$rt/$name.log" -RedirectStandardError "$rt/$name.err" -PassThru
 try {
     $process.ProcessorAffinity=[IntPtr]15
+    if ($null -ne $DriveFlowPerfJob) { [DriveFlowPerfJob]::CheckMember($DriveFlowPerfJob,$process.Id) }
+    Write-Output "Base de ensayo $name"
     for($i=0;$i -lt 100;$i++){
         if($process.HasExited){throw 'Arranque de carga fallido'}
         $health=curl.exe -sf --cacert "$rt/demo.crt" "$env:DF_ORIGIN/actuator/health"

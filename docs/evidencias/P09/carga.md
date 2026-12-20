@@ -27,3 +27,11 @@ El 20 de diciembre, en Windows, `npm run e2e` sobre 1318cdb pasó 15 pruebas en 
 | Administración | [Móvil](admin-chromium-360.png) | [Escritorio](admin-chromium-1440.png) |
 
 Para eliminar la reutilización de una sesión teórica se ejecutó `node infra/test-lots.mjs` con salida 0 en Windows, el 20 de diciembre. Se crearon diez grupos con una plaza ocupada por un alumno adicional y diez franjas de automático, cada par en un día diferente del 31 de diciembre al 9 de enero. De 400 solicitudes simultáneas por lotes hubo 20 respuestas 201 y 380 conflictos 409. Una comprobación SQL posterior contó cero prácticas planificadas sin reserva vigente, cero saldos negativos y cero pares solapados de docente, vehículo o estudiante. El clúster histórico se detuvo al terminar.
+
+## Teclado, contraste y etiquetas
+
+Sobre la demo d0e798b se ejecutó `node frontend/check-accessibility.mjs` en Chromium a 360 × 850. En la primera ejecución se detectaron dos etiquetas Observación, una en la competencia numérica y otra en el comentario. El selector del test se hizo específico del cuadro de texto. La repetición devolvió 0. El recorrido utilizó teclado para iniciar sesión, seleccionar horario y volver desde la confirmación, abrir la asistencia sin enviarla y consultar indicadores. Se comprobaron el foco de los controles elegidos, la etiqueta de los campos visibles, el ancho del documento y el contraste del texto sobre colores de fondo sólidos. El mínimo fue 5,66 a 1 en las ocho vistas. No se evaluaron todos los estados o fondos compuestos ni lectores de pantalla. No hay certificación de conformidad.
+
+## Protocolo de recursos compartidos
+
+Con el clúster histórico detenido, `./infra/test-load-capped.ps1` crea un proceso hijo de PowerShell para el ensayo. Un Job Object de Windows impone conjuntamente 8 GiB de memoria comprometida y afinidad a cuatro procesadores lógicos. Se comprueba con IsProcessInJob y ProcessorAffinity que pertenecen al grupo el servidor PostgreSQL, Java y el intérprete que inicia el generador. Solo se inicia PostgreSQL en el clúster nuevo de DriveFlow, separado de la demo en WSL. Al finalizar se detienen la API de ensayo y el clúster. El primer intento de arranque usó una ruta de PowerShell no disponible, se corrigió tomando la ruta del proceso en uso.
