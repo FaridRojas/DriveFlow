@@ -46,6 +46,14 @@ const schemas: Record<string, string[][]> = {
     ['capacity', 'Plazas', 'number'],
   ],
 };
+const integerLimits: Record<string, [number, number]> = {
+  odometerKm: [0, 2147483647],
+  practiceHours: [0, 500],
+  theoryHours: [0, 500],
+  feeCop: [0, 2147483647],
+  repeatWeeks: [1, 52],
+  capacity: [2, 50],
+};
 type Row = Record<string, any>;
 @Component({
   selector: 'df-catalog',
@@ -59,6 +67,13 @@ type Row = Record<string, any>;
         }
       </select></label
     >
+    @if (!instructor && (type === 'windows' || type === 'vehicles')) {
+      <p class="muted">
+        Para las prácticas, DriveFlow combina cada jornada con los vehículos libres de la flota. El
+        instructor y el vehículo quedan asignados al confirmar la reserva.
+        <a routerLink="/admin/reservar">Reservar para un alumno</a>
+      </p>
+    }
     @if (!instructor || type !== 'theory-sessions') {
       <form (ngSubmit)="save()">
         <h3>{{ editing ? 'Editar registro' : 'Nuevo registro' }}</h3>
@@ -73,6 +88,16 @@ type Row = Record<string, any>;
                     <option [value]="o[0]">{{ o[1] }}</option>
                   }
                 </select>
+              } @else if (f[2] === 'number') {
+                <input
+                  type="number"
+                  step="1"
+                  [min]="limits[f[0]][0]"
+                  [max]="limits[f[0]][1]"
+                  [required]="f[0] !== 'repeatWeeks'"
+                  [(ngModel)]="form[f[0]]"
+                  [name]="f[0]"
+                />
               } @else {
                 <input [type]="f[2] || 'text'" [(ngModel)]="form[f[0]]" [name]="f[0]" />
               }
@@ -136,6 +161,7 @@ type Row = Record<string, any>;
 })
 export class Catalog implements OnInit {
   @Input() instructor = false;
+  readonly limits = integerLimits;
   api = inject(Api);
   cd = inject(ChangeDetectorRef);
   type = 'users';
@@ -175,6 +201,7 @@ export class Catalog implements OnInit {
     this.form = {};
     this.editing = '';
     this.original = {};
+    this.message = '';
   }
   ngOnInit() {
     if (this.instructor) this.type = 'windows';
@@ -237,10 +264,20 @@ export class Catalog implements OnInit {
   }
   private command() {
     const data = { ...this.form };
-    for (const [k, , t] of this.fields) {
+    for (const [k, label, t] of this.fields) {
       if (data[k] === '' || data[k] == null) {
+        const required = k !== 'repeatWeeks' && (!this.editing || this.original[k] != null);
+        if (t === 'number' && required) throw new Error(`Completa el campo ${label}.`);
         delete data[k];
         continue;
+      }
+      if (t === 'number') {
+        const [min, max] = this.limits[k];
+        if (!Number.isInteger(data[k]) || data[k] < min || data[k] > max) {
+          throw new Error(
+            `En ${label} escribe un número entero entre ${min} y ${max}, sin separadores.`,
+          );
+        }
       }
       if (t === 'datetime-local') data[k] += ':00-05:00';
     }
