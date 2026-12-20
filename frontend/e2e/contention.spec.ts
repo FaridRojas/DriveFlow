@@ -56,7 +56,9 @@ test(
       await expect(loser.getByRole('status')).toContainText('disponible');
       await expect(loser.getByRole('button', { name: 'Elegir horario' }).first()).toBeVisible();
       if (capture) {
-        await winner.screenshot({ path: path.join(capture, 'reserva-confirmada.png') });
+        await expect(winner.getByRole('status')).toBeInViewport();
+      await expect(loser.getByRole('status')).toBeInViewport();
+      await winner.screenshot({ path: path.join(capture, 'reserva-confirmada.png') });
         await loser.screenshot({ path: path.join(capture, 'franja-ocupada.png') });
       }
       if (capture) {
