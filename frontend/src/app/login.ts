@@ -6,7 +6,7 @@ import { Api, home } from './api';
   imports: [FormsModule],
   template: ` <main class="login">
     <section class="road">
-      <div class="brand">↗ DriveFlow</div>
+      <div class="brand">DriveFlow</div>
       <div>
         <p class="eyebrow">Academia de conducción · Bogotá</p>
         <h1>Tu próxima<br />clase empieza aquí.</h1>
@@ -50,7 +50,10 @@ export class Login implements OnInit {
   busy = signal(true);
   error = signal('');
   health = signal('');
-  async ngOnInit() {
+  ngOnInit() {
+    void this.initialize();
+  }
+  async initialize() {
     try {
       const r = await fetch('/actuator/health');
       this.health.set(

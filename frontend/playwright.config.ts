@@ -1,4 +1,9 @@
 import { defineConfig } from '@playwright/test';
+function excludedTests(browser: string, width: number) {
+  if (browser !== 'chromium' || width === 768) return /@race|@capture/;
+  if (width === 360) return /@race/;
+  return undefined;
+}
 export default defineConfig({
   testDir: 'e2e',
   workers: 1,
@@ -14,6 +19,8 @@ export default defineConfig({
   projects: (['chromium', 'firefox'] as const).flatMap((browserName) =>
     [360, 768, 1440].map((width) => ({
       name: browserName + '-' + width,
+      // Desktop exercises the two isolated sessions. Capture the narrow and wide layouts.
+      grepInvert: excludedTests(browserName, width),
       use: { browserName, viewport: { width, height: 900 } },
     })),
   ),

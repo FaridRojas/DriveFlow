@@ -291,7 +291,7 @@ export class Desk implements OnInit, OnDestroy {
       if (this.en) this.hours = await this.api.all<Row>('enrollments/' + this.en + '/progress');
     }
   }
-  private async loadAgenda() {
+  private async agendaQuery() {
     const q = new URLSearchParams();
     this.now = Date.now();
     if (this.page === 'agenda') {
@@ -303,6 +303,10 @@ export class Desk implements OnInit, OnDestroy {
         if (this.agendaTeacher) q.set('instructorId', this.agendaTeacher);
       }
     }
+    return q;
+  }
+  private async loadAgenda() {
+    const q = await this.agendaQuery();
     this.agenda = await this.api.all<Row>('agenda?' + q);
     if (this.page === 'inicio') {
       const last = this.agenda

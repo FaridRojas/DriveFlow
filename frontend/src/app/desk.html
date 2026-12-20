@@ -1,20 +1,22 @@
 <header>
-  <a class="brand" [routerLink]="links[0][1]">↗ DriveFlow</a
+  <a class="brand" [routerLink]="links[0][1]">DriveFlow</a
   ><span>{{ label[role] }} · {{ user.displayName }}</span
   ><button class="secondary" [disabled]="busy()" (click)="run(exit.bind(this))">Salir</button>
 </header>
 <nav aria-label="Principal">
   @for (link of links; track link[1]) {
-    <a [routerLink]="link[1]" routerLinkActive="active">{{ link[0] }}</a>
+    <a [routerLink]="link[1]" routerLinkActive="active" ariaCurrentWhenActive="page">{{
+      link[0]
+    }}</a>
   }
-  <a routerLink="/avisos" routerLinkActive="active"
+  <a routerLink="/avisos" routerLinkActive="active" ariaCurrentWhenActive="page"
     >Avisos
     @if (unread) {
-      ({{ unread }})
+      <span class="counter">{{ unread }}</span>
     }
   </a>
 </nav>
-<main class="desk">
+<main class="desk" [class.overview]="page === 'inicio'">
   <p class="eyebrow">Academia de conducción · Bogotá</p>
   <h1>{{ title }}</h1>
   @if (message()) {
@@ -24,7 +26,7 @@
     <df-catalog />
   }
   @if (page === 'inicio' || page === 'reservar' || moving) {
-    <section class="panel">
+    <section class="panel balance">
       <label
         >Matrícula<select [(ngModel)]="en" (change)="reload()" [disabled]="!!moving">
           @for (e of enrollments; track e['id']) {
@@ -46,7 +48,8 @@
             <h3>{{ label[h['kind']] }}</h3>
             <strong>{{ h['target'] ? h['available'] + ' h libres' : 'No aplica' }}</strong>
             <p>
-              {{ h['completed'] }} asistidas de {{ h['target'] }} · {{ h['reserved'] }} reservadas
+              {{ h['completed'] }} de {{ h['target'] }} h completadas · {{ h['reserved'] }} h
+              reservadas
             </p>
             <progress
               [attr.aria-label]="label[h['kind']]"
@@ -102,7 +105,7 @@
     </section>
   }
   @if (page === 'inicio') {
-    <section class="panel">
+    <section class="panel next">
       <h2>Próxima clase</h2>
       @if (upcoming[0]; as b) {
         <h3>{{ fmt(b['startsAt']) }}</h3>
@@ -172,7 +175,7 @@
       }
       <div class="cards">
         @for (b of agenda; track b['id']) {
-          <article>
+          <article class="lesson">
             <time>{{ fmt(b['startsAt']) }}</time>
             <h3>{{ label[b['kind']] }} · {{ b['course'] }}</h3>
             <p>{{ b['teacher'] }} · {{ b['model'] || 'Grupo' }}</p>
@@ -262,7 +265,7 @@
     </section>
   }
   @if (page === 'indicadores') {
-    <section class="panel">
+    <section class="panel metrics">
       <h2>Actividad por período</h2>
       <form class="filters" (ngSubmit)="auditPage = 0; run(reports.bind(this))">
         <label>Desde<input name="from" type="date" [(ngModel)]="periodFrom" required /></label

@@ -207,7 +207,7 @@ describe('Portales', () => {
       'fetch',
       vi.fn(async () => Response.json({ status: 'UP' })),
     );
-    await login.ngOnInit();
+    await login.initialize();
     expect(login.health()).toContain('disponible');
     await login.enter();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/alumno/inicio');
@@ -324,5 +324,13 @@ describe('Formularios', () => {
     w.ngOnChanges();
     expect(w.options.events).toHaveLength(1);
     expect(w.options.timeZone).toBe('America/Bogota');
+    const inspect = vi.spyOn(w.inspect, 'emit');
+    const move = vi.spyOn(w.move, 'emit');
+    const info = { event: { id: booking.id, startStr: '2027-01-06' }, revert: vi.fn() };
+    w.options.eventClick?.(info as never);
+    w.options.eventDrop?.(info as never);
+    expect(inspect).toHaveBeenCalledWith(booking);
+    expect(info.revert).toHaveBeenCalledOnce();
+    expect(move).toHaveBeenCalledWith({ booking, day: '2027-01-06' });
   });
 });
