@@ -43,7 +43,7 @@ test('Docente y administración', async ({ page }) => {
   await page.getByRole('button', { name: 'Salir' }).click();
   await expect(page).toHaveURL(/acceso$/);
   await enter(page, 'admin');
-  const car = page.getByLabel('Vehículo', { exact: true });
+  const car = page.getByRole('combobox', { name: 'Vehículo', exact: true });
   await expect(page.getByRole('button', { name: 'Salir' })).toBeEnabled();
   const [vehicle] = await car.selectOption({ index: 1 });
   await expect(page.getByRole('button', { name: 'Salir' })).toBeEnabled();
