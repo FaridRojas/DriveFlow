@@ -1,0 +1,121 @@
+erDiagram
+    APP_USER ||--o| STUDENT : perfil
+    APP_USER ||--o| INSTRUCTOR : perfil
+    APP_USER ||--o{ AUTH_SESSION : autentica
+    STUDENT ||--o{ ENROLLMENT : cursa
+    COURSE ||--o{ ENROLLMENT : oferta
+    INSTRUCTOR ||--o{ WORK_WINDOW : trabaja
+    INSTRUCTOR o|--o{ CALENDAR_EVENT : imparte_o_bloquea
+    VEHICLE o|--o{ CALENDAR_EVENT : ocupa
+    COURSE o|--o{ CALENDAR_EVENT : programa
+    APP_USER ||--o{ CALENDAR_EVENT : crea
+    APP_USER ||--o{ BOOKING : registra
+    CALENDAR_EVENT ||--o{ BOOKING : contiene
+    ENROLLMENT ||--o{ BOOKING : reserva
+    BOOKING o|--o| BOOKING : sustituye
+    BOOKING ||--o| EVALUATION : acredita
+    EVALUATION ||--o{ SKILL_SCORE : incluye
+    BOOKING ||--o| REVIEW : recibe
+    BOOKING o|--o{ NOTIFICATION : origina
+    APP_USER ||--o{ NOTIFICATION : recibe
+    APP_USER ||--o{ REQUEST_LOG : solicita
+    APP_USER o|--o{ AUDIT_EVENT : actua
+    APP_USER {
+        uuid id PK
+        varchar email UK
+        varchar role
+        boolean enabled
+    }
+    STUDENT {
+        uuid user_id PK,FK
+    }
+    INSTRUCTOR {
+        uuid user_id PK,FK
+        boolean can_practice
+        boolean can_theory
+    }
+    AUTH_SESSION {
+        uuid id PK
+        uuid user_id FK
+        bytea refresh_digest UK
+        timestamptz expires_at
+    }
+    COURSE {
+        uuid id PK
+        varchar code UK
+        smallint practice_hours
+        smallint theory_hours
+    }
+    ENROLLMENT {
+        uuid id PK
+        uuid student_id FK
+        uuid course_id FK
+        varchar status
+    }
+    VEHICLE {
+        uuid id PK
+        varchar plate UK
+        varchar transmission
+    }
+    WORK_WINDOW {
+        uuid id PK
+        uuid instructor_id FK
+        timestamptz starts_at
+        timestamptz ends_at
+    }
+    CALENDAR_EVENT {
+        uuid id PK
+        uuid course_id FK
+        uuid vehicle_id FK
+        uuid instructor_id FK
+        uuid created_by FK
+        varchar kind
+        timestamptz starts_at
+        timestamptz ends_at
+        smallint capacity
+        varchar status
+    }
+    BOOKING {
+        uuid id PK
+        uuid event_id FK
+        uuid enrollment_id FK
+        uuid replaces_id FK,UK
+        uuid student_id FK
+        uuid course_id FK
+        uuid created_by FK
+        timestamptz starts_at FK
+        timestamptz ends_at FK
+        smallint capacity FK
+        smallint seat
+        varchar status
+    }
+    EVALUATION {
+        uuid booking_id PK,FK
+        varchar comments
+    }
+    SKILL_SCORE {
+        uuid booking_id PK,FK
+        varchar skill PK
+        smallint score
+    }
+    REVIEW {
+        uuid booking_id PK,FK
+        smallint stars
+    }
+    NOTIFICATION {
+        uuid id PK
+        uuid user_id FK
+        uuid booking_id FK
+        varchar kind
+    }
+    REQUEST_LOG {
+        uuid user_id PK,FK
+        uuid request_key PK
+        varchar fingerprint
+    }
+    AUDIT_EVENT {
+        bigint id PK
+        uuid actor_id FK
+        uuid object_id
+        uuid request_id
+    }
