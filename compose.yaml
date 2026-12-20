@@ -1,0 +1,46 @@
+name: driveflow
+services:
+  postgres:
+    image: postgres:17.10-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193
+    environment:
+      POSTGRES_DB: driveflow
+      POSTGRES_USER: driveflow
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U driveflow -d driveflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  app:
+    image: driveflow:${DF_TAG:?Indicar el SHA local}
+    build:
+      context: .
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/secrets/
+      DF_JDBC: jdbc:postgresql://postgres/driveflow
+      DF_USER: driveflow
+      SPRING_PROFILES_ACTIVE: demo
+      SERVER_SSL_KEY_STORE: file:/run/secrets/demo.p12
+      SERVER_SSL_KEY_STORE_TYPE: PKCS12
+    ports: ["127.0.0.1:${DF_HOST_PORT:-18443}:18443"]
+    secrets:
+      - {source: db_password, target: DF_PASSWORD}
+      - {source: db_password, target: server.ssl.key-store-password}
+      - {source: demo_password, target: df.demo.password}
+      - {source: tls_store, target: demo.p12}
+    healthcheck:
+      test: ["CMD", "curl","--fail","--silent","--cacert","/run/certs/demo.crt","https://localhost:18443/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    volumes: ["${DF_TLS_CERT:?Ruta del certificado}:/run/certs/demo.crt:ro"]
+secrets:
+  db_password: {file: "${DF_DB_SECRET:?Ruta de secreto PostgreSQL}"}
+  demo_password: {file: "${DF_DEMO_SECRET:?Ruta de secreto demo}"}
+  tls_store: {file: "${DF_TLS_STORE:?Ruta de PKCS12}"}
+volumes: {pgdata: {}}
+
