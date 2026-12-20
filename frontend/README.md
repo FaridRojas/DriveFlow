@@ -1,59 +1,20 @@
-# DriveflowWeb
+# Interfaz de DriveFlow
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.2.
+[Ver la aplicación](../README.md) · [Probar la versión de entrega](../README.md#pruebas-desde-un-clon-limpio)
 
-## Development server
+Angular y TypeScript implementan tres portales. Las [rutas](src/app/app.routes.ts) cargan cada vista según el perfil. El [cliente HTTP](src/app/api.ts) gestiona la sesión y la paginación. La API de Spring Boot valida el acceso a cada recurso.
 
-To start a local development server, run:
+## Seguir una reserva en el código
 
-```bash
-ng serve
-```
+1. [Disponibilidad](src/app/availability-filters.ts) reúne fecha, modalidad, instructor y transmisión en un formulario reactivo.
+2. [Selección de horario](src/app/booking.ts) distingue una práctica con vehículo de una sesión de teoría con plazas. El mismo módulo prepara las cabeceras para reintentos y cambios de versión.
+3. [Agenda](src/app/desk.ts) solicita la reserva, procesa el resultado y actualiza la información visible ante los avisos del servidor.
+4. [Asistencia](src/app/attendance.ts) registra la clase y valida las calificaciones de la práctica.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Pruebas de referencia
 
-## Code scaffolding
+- [Vitest sobre los campos numéricos](src/app/catalog.spec.ts) comprueba el tipo enviado por los controles reales de Angular, incluidos los kilómetros con valor cero.
+- [Playwright con dos sesiones](e2e/contention.spec.ts) comprueba el resultado de dos intentos de reserva del mismo horario.
+- [Compatibilidad y accesibilidad](../docs/evidencias/P09/accesibilidad.md) recoge los resultados en Chromium y Firefox para tres anchos de pantalla.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Ejecuta las pruebas en la copia de compilación **`build/candidate/frontend`** que se genera desde la raíz del repositorio. El directorio fuente conserva las versiones históricas para comparar las correcciones. Los recorridos de navegador que crean reservas requieren una instalación de prueba desechable.

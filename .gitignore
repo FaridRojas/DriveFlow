@@ -37,3 +37,44 @@ jenkins_home/
 .scannerwork/
 
 reports/
+
+# Local credentials and overrides
+secrets/
+credentials/
+credentials.json
+service-account*.json
+*.secret
+.npmrc
+.netrc
+.git-credentials
+.pgpass
+pgpass.conf
+id_rsa
+id_ed25519
+*.p8
+*.pkcs12
+*.kdbx
+*.jceks
+*.crt
+*.cer
+demo-password
+db-password
+app-password
+application-local.properties
+application-local.yml
+application-local.yaml
+compose.override.yml
+compose.override.yaml
+
+# Database snapshots, local exports and browser sessions
+backups/
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sql.zip
+*.sqlite
+*.sqlite3
+*.har
+playwright/.auth/
+storageState.json

@@ -1,10 +1,10 @@
 # DriveFlow · Registro de ejecución
 
-DriveFlow se ejecuta en [la demo local](https://127.0.0.1:18446/acceso). Consulta [cuentas e inicio](README.md) y [los ensayos de entrega](docs/evidencias/P10/entrega.md).
+La demostración se ejecuta en un entorno local con datos ficticios. Consulta [cuentas e inicio](docs/operacion-local.md) y [los ensayos de entrega](docs/evidencias/P10/entrega.md).
 
-**Entrega local** — [Jenkins #10](http://127.0.0.1:18081/job/DriveFlow/10/) aprobó y desplegó 0dd5bc6 con la corrección de vehículos de 47eb913. La huella de 226 filas de la demo se conservó. [Evidencia y huellas](docs/evidencias/P10/entrega.md) · [Guion y comprobación final](docs/evidencias/P11/entrega.md) · [Resultados de carga](docs/evidencias/P09/carga.md).
+**Entrega local** — [Jenkins #10](docs/evidencias/P10/entrega.md#resultados-de-jenkins-10) aprobó y desplegó 0dd5bc6 con la corrección de vehículos de 47eb913. La huella de 226 filas de la demo se conservó. [Evidencia y huellas](docs/evidencias/P10/entrega.md) · [Guion y comprobación final](docs/evidencias/P11/entrega.md) · [Resultados de carga](docs/evidencias/P09/carga.md).
 
-**Siguiente acción** — Para abrir la versión aprobada, consulta [inicio y credenciales locales](README.md). Queda como revisión especializada el uso con tecnologías de asistencia.
+**Alcance** — Queda pendiente una revisión especializada con tecnologías de asistencia.
 
 Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificada. No marcar como verificada una fase con controles obligatorios pendientes.
 
@@ -75,9 +75,9 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 
 2026-12-20 10:46 -05 · P08–P10 · Commit c4fb648. Windows, bootJar check (0) y Playwright (0) con 15 recorridos aprobados y 9 combinaciones de captura o carrera fuera de alcance. Jenkins #4 (1) subió a 82,3 % de cobertura nueva, con 5 observaciones. El ensayo Linux ampliado con test-group.mjs (0) concilió 1 clase de 10, 50 % de ocupación y 10 % de ausencia. Ticket y revocación verificados, evento en 35 ms. Continúa validación tras refactorizar las funciones y definir los proyectos de navegador específicos.
 
-2026-12-20 10:52 -05 · P09–P11 · [Jenkins #5](http://127.0.0.1:18081/job/DriveFlow/5/) sobre 6043fb4 terminó en SUCCESS (0). Candidato e imágenes sin HIGH/CRITICAL detectados. Salud validada desde Windows con `./infra/demo.ps1 salud`. Se detuvo el perfil Windows histórico. La demo privada en 18446 permanece en marcha. Repetir con 1318cdb, 866f958 y el ensayo de recuperación Linux.
+2026-12-20 10:52 -05 · P09–P11 · [Jenkins #5](docs/evidencias/P10/entrega.md) sobre 6043fb4 terminó en SUCCESS (0). Candidato e imágenes sin HIGH/CRITICAL detectados. Salud validada desde Windows con `./infra/demo.ps1 salud`. Se detuvo el perfil Windows histórico. La demo privada en 18446 permanece en marcha. Repetir con 1318cdb, 866f958 y el ensayo de recuperación Linux.
 
-2026-12-20 10:58 -05 · P03–P11 · [Jenkins #6](http://127.0.0.1:18081/job/DriveFlow/6/) d0e798b SUCCESS (0). Copia, promoción y prueba de acceso Windows (0). Se añadieron ensayos de límites de autorización, disponibilidad parcial, 20 lotes con eventos nuevos y graduación, todos con salida 0. Sigue incluir el vehículo en el filtro de agenda en administración y repetir el pipeline.
+2026-12-20 10:58 -05 · P03–P11 · [Jenkins #6](docs/evidencias/P10/entrega.md) d0e798b SUCCESS (0). Copia, promoción y prueba de acceso Windows (0). Se añadieron ensayos de límites de autorización, disponibilidad parcial, 20 lotes con eventos nuevos y graduación, todos con salida 0. Sigue incluir el vehículo en el filtro de agenda en administración y repetir el pipeline.
 
 2026-12-20 11:02 -05 · P09/P10 · La revisión 1d05334 pasó 30 pruebas Vitest en Windows. Jenkins #7 registró 84,1 % en SonarQube con cero observaciones y duplicación nueva. El recorrido de teclado de la demo d0e798b devolvió 0. Se inició una carga del JAR histórico 1d05334 en df_load_d860b6a672 con afinidad 0xF y 8 GiB compartidos. Esperar la medición completa y el nuevo despliegue antes de cerrar.
 
@@ -85,7 +85,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 
 2026-12-20 11:07 -05 · P09 · `./infra/test-load-capped.ps1` (0), [salida limitada](docs/evidencias/P09/limites.txt). Disponibilidad p95 57,74 ms y alta p95 68,43 ms. 31 conflictos y ningún error. El wrapper Windows descargó y validó Gradle 9.6.0 con JDK 21.0.12. Falta confirmar la promoción con la corrección de Playwright.
 
-2026-12-20 11:10 -05 · P09–P11 · [Jenkins #8](http://127.0.0.1:18081/job/DriveFlow/8/) SUCCESS (0) en 87de2e7. Restauración en 2 segundos, filtros y persistencia aprobados en ambos navegadores. El ensayo deliberado con ID incorrecto rechazó la promoción y dejó el contenedor intacto. Confirmada la salud TLS y los tres accesos después del despliegue. Perfil histórico apagado, aplicación y PostgreSQL de demo activos en WSL.
+2026-12-20 11:10 -05 · P09–P11 · [Jenkins #8](docs/evidencias/P10/entrega.md) SUCCESS (0) en 87de2e7. Restauración en 2 segundos, filtros y persistencia aprobados en ambos navegadores. El ensayo deliberado con ID incorrecto rechazó la promoción y dejó el contenedor intacto. Confirmada la salud TLS y los tres accesos después del despliegue. Perfil histórico apagado, aplicación y PostgreSQL de demo activos en WSL.
 
 ## Límites de la revisión
 
@@ -108,6 +108,6 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 
 15:52 -05 · P04/P09. Ensayo aislado del JAR de #9. El primer arranque auxiliar falló al copiar el inicializador de PostgreSQL desde Windows. Se usó la copia Linux con permisos y saltos de línea Git. Los selectores por atributo no encontraban campos dinámicos. Con etiquetas y rol combobox, el reintento interno completó 54 estados sin infracciones automáticas y cuatro tarjetas de jornadas tras recarga. El lanzador de diagnóstico conservó salida 1 del primer intento. La imagen de diagnóstico no se promocionó. Se aisló la decoración de próxima clase para medir el contraste y se retiró el selector redundante de docente. Sigue Jenkins completo.
 
-15:59 -05 · P03/P04/P09/P10. [Jenkins #10](http://127.0.0.1:18081/job/DriveFlow/10/) de 0dd5bc6 SUCCESS (0). Los controles incluyeron 41 pruebas Angular, 5 Java, 15 Playwright, 54 estados de accesibilidad y 83 transacciones conciliadas. SonarQube 86,9 % nuevo y cero observaciones. Trivy sin HIGH/CRITICAL en candidato e imágenes de demo. Recuperación de la base temporal en 2 s. Copia privada verificada antes de promocionar.
+15:59 -05 · P03/P04/P09/P10. [Jenkins #10](docs/evidencias/P10/entrega.md#resultados-de-jenkins-10) de 0dd5bc6 SUCCESS (0). Los controles incluyeron 41 pruebas Angular, 5 Java, 15 Playwright, 54 estados de accesibilidad y 83 transacciones conciliadas. SonarQube 86,9 % nuevo y cero observaciones. Trivy sin HIGH/CRITICAL en candidato e imágenes de demo. Recuperación de la base temporal en 2 s. Copia privada verificada antes de promocionar.
 
 15:59:57 -05 · P11. `./infra/demo.ps1 estado` y `./infra/demo.ps1 salud` (0). Ambos contenedores sanos. Coincidieron la revisión del agente, la etiqueta, el ID de imagen y los seis recursos JS/CSS. La consulta de solo lectura confirmó idéntica [huella](docs/evidencias/P10/entrega.md) y el mismo volumen. Solo se añaden informes y documentación después de esa revisión.

@@ -4,7 +4,7 @@
 
 `wsl.exe -d DriveFlow-CI -u root -- bash infra/negative-ci.sh codex/driveflow-negative-a8654128ab` sirvió solo esa rama en 127.0.0.1:19419 y creó un trabajo independiente con la configuración SCM de DriveFlow. El lanzador devuelve 0 únicamente si el fallo esperado y el aislamiento se verifican. El repositorio temporal de lectura se eliminó al salir. Se conserva la rama de evidencia sin fusionar.
 
-[DriveFlow-Negative-8f9665e411 #1](http://127.0.0.1:18081/job/DriveFlow-Negative-8f9665e411/1/) terminó en FAILURE. Extracto del registro local
+DriveFlow-Negative-8f9665e411 #1 terminó en FAILURE. Extracto del registro local
 
 ```
 NegativeGateTest > deliberateFailure() FAILED

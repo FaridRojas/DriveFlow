@@ -1,110 +1,87 @@
-# DriveFlow
+# <img src="frontend/public/mark.svg" alt="" width="34" align="absmiddle"> DriveFlow · Reservas de clases de conducción
 
-Academia ficticia de conducción en Bogotá. Angular sirve los portales de alumno, instructor y administración desde el mismo JAR que la API Spring Boot. PostgreSQL conserva la agenda, la asistencia y el historial de cada matrícula. Las horas indicadas son parámetros de demostración.
+**Dos alumnos eligen el mismo vehículo a la misma hora. ¿Quién se queda con la clase?** DriveFlow confirma una sola reserva, conserva el saldo del otro alumno y le ofrece horarios alternativos.
 
-## Abrir la demo en este equipo
+Proyecto individual para una academia ficticia de Bogotá. La interfaz en **Angular 22 y TypeScript** y la API REST en **Spring Boot 4 y Java 21** se distribuyen en un solo JAR. **PostgreSQL 17** conserva las reservas, el progreso de cada alumno y la auditoría de cambios. El pipeline de **Jenkins** verifica los cambios y despliega la aplicación con **Docker** en el entorno local.
 
-Abre [DriveFlow](https://127.0.0.1:18446/acceso). Este es el candidato parcheado, instalado con Jenkins en WSL 2 DriveFlow-CI. El certificado TLS local es autofirmado. Ninguna autoridad se añade al equipo. Verifica la salud con el certificado de esta instalación antes de aceptar la excepción local del navegador.
+[Ver la prueba de concurrencia](docs/evidencias/P05/carrera.md) · [Explorar la API](openapi.yaml) · [Revisar las pruebas](#resultados-verificados) · [Probar el código](#pruebas-desde-un-clon-limpio)
 
-Desde PowerShell en la raíz de DriveFlow ejecuta lo siguiente. El último comando copia la contraseña compartida por las cuentas ficticias. Borra el portapapeles al terminar.
+![Portal de alumno en Angular con horas disponibles, próxima clase y evaluación por habilidad](docs/evidencias/P09/inicio-10.png)
 
-```powershell
-./infra/demo.ps1 estado
-./infra/demo.ps1 salud
-./infra/demo.ps1 clave
-```
+## Una reserva, tres perspectivas
 
-Tras un reinicio, ejecuta `./infra/driveflow-ci/entorno.ps1 iniciar` y después `./infra/demo.ps1 iniciar`. Usa `./infra/demo.ps1 detener` para parar solo la aplicación y la base de esta demo. El volumen persiste. Las claves y respaldos están en el directorio privado de runner dentro de la distribución, fuera del repositorio. No reutilices contraseñas ni ingreses datos reales.
-
-| Perfil | Cuenta ficticia | Recorrido |
+| Perfil | Qué puede hacer | Vista real |
 | --- | --- | --- |
-| Alumno | alumno-1@example.invalid | Inicio → Reservar → elegir matrícula, fecha y transmisión → revisar franja → confirmar. La agenda permite mover, cancelar y consultar resultados. |
-| Instructor | docente-2@example.invalid | Mi agenda → Asistencia en la práctica vencida del alumno 7 → marcar presente, indicar cinco notas y una observación → Cerrar clase. |
-| Administración | admin@example.invalid | Catálogos → gestionar personas, cursos, flota o jornadas. Indicadores permite consultar el período y la auditoría. |
+| Alumno | Filtrar por fecha, instructor y transmisión, mover una clase y consultar saldo y evaluación. | [Vista móvil](docs/evidencias/P09/alumno-1-chromium-360.png) |
+| Instructor | Definir jornadas, consultar su agenda, registrar asistencia y evaluar cinco habilidades. | [Agenda](docs/evidencias/P09/docente-1-chromium-1440.png) |
+| Administración | Gestionar la flota, reservar por un alumno y consultar ocupación, ausentismo y auditoría. | [Indicadores](docs/evidencias/P09/admin-chromium-1440.png) |
 
-La instalación crea 25 cuentas. Para la carrera manual abre dos perfiles de navegador independientes y usa alumno-8 y alumno-9, con el mismo dominio de la tabla. Elige el mismo automático, docente y hora antes de confirmar. La franja desaparece al actualizar y solo se genera una reserva. [Ver grabación](docs/evidencias/P05/primera-reserva.webm).
+### Qué sucede al confirmar
 
-Para crear un vehículo, entra en **Catálogos → Flota** y escribe el kilometraje en números enteros, incluido cero para un vehículo nuevo. Las prácticas combinan las jornadas con la flota disponible. La asignación de ambos recursos se guarda al confirmar la reserva. Consulta la [guía de asignación](docs/evidencias/P04/formulario-flota.md).
+| Alumno que obtiene la clase · HTTP 201 | Alumno que encuentra el horario ocupado · HTTP 409 |
+| --- | --- |
+| ![Reserva confirmada con ocho horas libres](docs/evidencias/P05/reserva-confirmada.png) | ![El otro alumno conserva nueve horas y ve alternativas](docs/evidencias/P05/franja-ocupada.png) |
 
-Las jornadas se generan para los próximos 30 días en la primera instalación. Para prolongar el calendario usa Catálogos → Jornadas. La práctica del alumno 7 puede cerrarse una vez. La instalación temporal de CI siempre vuelve a generarla. El perfil de demo es local, sin entregas externas ni mensajes reales.
+1. **Angular** combina los [filtros reactivos](frontend/src/app/availability-filters.ts) y muestra la disponibilidad. Cada confirmación lleva una [clave de idempotencia](frontend/src/app/booking.ts) para reconocer los reintentos.
+2. **Spring Boot** vuelve a validar titularidad, horas y disponibilidad en una [transacción](backend/src/main/java/co/driveflow/scheduling/Bookings.java). En una práctica, la confirmación vincula al alumno, el instructor y el vehículo. En teoría se ocupa una plaza del grupo.
+3. **PostgreSQL** impide cruces de horario mediante [restricciones de exclusión](backend/src/main/resources/db/migration/V1__driveflow.sql). Tras confirmar la transacción, [WebSocket](backend/src/main/java/co/driveflow/messaging/Live.java) avisa a los clientes para que actualicen la agenda.
 
-## Perfil histórico en Windows sin Docker
+La primera versión serializa las escrituras de agenda y catálogo de la academia. Esto simplifica el control del saldo, pero limita las escrituras simultáneas entre recursos independientes. [Decisión de diseño](docs/decisiones/agenda.md) · [Modelo relacional](db/modelo.mmd) · [Prueba de concurrencia](frontend/e2e/contention.spec.ts)
 
-El perfil histórico conserva dependencias con hallazgos conocidos. Ejecútalo solo para reproducir los ensayos en un entorno aislado. Su dirección es [localhost en 18443](https://localhost:18443/acceso) y usa PostgreSQL 17.10 en 127.0.0.1:55439. Tiene datos y credenciales independientes de la demo aprobada. Tras el arranque, copia su clave desde PowerShell con `Get-Content "$env:LOCALAPPDATA\DriveFlow\demo-password" -Raw | Set-Clipboard`.
+Las [rutas de Angular](frontend/src/app/app.routes.ts) guían a cada perfil a su portal. La [API](backend/src/main/java/co/driveflow/identity) comprueba las credenciales y cada operación valida qué datos puede consultar o modificar el usuario. La [matriz de permisos](infra/test-permissions.mjs) prueba, entre otros casos, que un alumno no pueda consultar la reserva de otro.
 
-Usar un clon local independiente en un equipo Windows x64 con PowerShell, Git, curl y tar disponibles. La preparación descarga herramientas portátiles oficiales en `%LOCALAPPDATA%\DriveFlow`. Las credenciales, el certificado privado, el clúster, los navegadores de ensayo y los logs se guardan en esa carpeta. Los scripts pueden reutilizar las herramientas ya instaladas allí.
+## Resultados verificados
 
-```powershell
-./infra/prepare-windows.ps1
-./infra/start.ps1 -Rebuild
+El [pipeline de Jenkins](Jenkinsfile) compila Angular, empaqueta la interfaz en el JAR de Spring Boot y ensaya la imagen de Docker con una base desechable antes de actualizar la demo local. Estos resultados corresponden a la [ejecución local #10](docs/evidencias/P10/entrega.md#resultados-de-jenkins-10) del 20 de diciembre de 2026, revisión `0dd5bc6`.
+
+| Control | Resultado | Evidencia |
+| --- | --- | --- |
+| Pruebas automatizadas | 41 pruebas de Angular, 5 de Java y 15 recorridos en Chromium y Firefox | [Vitest](frontend/src/app/catalog.spec.ts) · [JUnit y Testcontainers](backend/src/test/java/co/driveflow/ServiceIT.java) · [Playwright](docs/evidencias/P09/accesibilidad.md) |
+| Autorización y trazabilidad | 47 operaciones protegidas probadas con seis identidades y 83 de 83 transacciones conciliadas | [Permisos](docs/evidencias/P03/pruebas.md) · [Auditoría](docs/evidencias/P10/conciliacion.md) |
+| Calidad y seguridad | SonarQube midió 86,9 % de cobertura del código nuevo. Trivy no detectó hallazgos altos o críticos en la versión de entrega y sus imágenes en ese análisis. | [Informe de entrega](docs/evidencias/P10/entrega.md#resultados-de-jenkins-10) · [Control de bloqueo](docs/evidencias/P10/negativo.md) |
+
+En un [ensayo de carga independiente](docs/evidencias/P09/carga.md#resultado-acotado) con 20 clientes y 10.000 reservas sintéticas, el 95 % de las consultas de disponibilidad tardó **57,74 ms o menos**. El percentil 95 de las reservas confirmadas fue **68,43 ms**. Son mediciones locales de la revisión `1d05334`.
+
+## Cómo se validó el trabajo con IA
+
+Codex implementó, probó, refactorizó y documentó cambios a partir de [criterios de aceptación](docs/01_producto.md). La revisión manual de la flota reveló un defecto que las pruebas de API no habían detectado. Angular enviaba el kilometraje como texto y el servidor rechazaba un valor válido.
+
+El caso se reprodujo en el navegador antes de corregir el formulario. Las diez primeras pruebas de regresión fallaron con la versión anterior. Tras el cambio pasaron las once del catálogo, incluida una prueba adicional de jornadas. Después de reservar el vehículo desde administración, se verificaron el kilometraje en PostgreSQL y la clase en las agendas del alumno y del instructor.
+
+[Incidencia y corrección](docs/evidencias/P04/formulario-flota.md) · [Registro de uso de IA](docs/ia/uso.md) · [Decisiones y validaciones](docs/ia/validacion.md)
+
+## Pruebas desde un clon limpio
+
+Las pruebas de Angular requieren Git, **Node.js 24.18.1** y **npm 11.19.0**. Puedes ejecutarlas sin configurar una base de datos ni una cuenta de la aplicación.
+
+```sh
+git clone https://github.com/FaridRojas/DriveFlow.git
+cd DriveFlow
+node infra/stage.mjs
+cd build/candidate/frontend
+npm ci --no-audit --no-fund
+npm test
+npm run build
 ```
 
-La primera construcción requiere acceso a los registros oficiales de npm, Gradle y Maven. Usa el lock de npm y el wrapper Gradle con verificación de SHA-256. Flyway aplica las migraciones pendientes y el perfil demo crea los datos iniciales en una base nueva. Para detener exclusivamente el proceso de la aplicación de esta copia y el clúster del proyecto:
+Para repetir las pruebas basta con volver a ejecutar `npm test` en `build/candidate/frontend`. El comando de preparación requiere que `build/candidate` aún no exista.
 
-```powershell
-./infra/stop.ps1
+<details>
+<summary>Probar el backend con PostgreSQL y Testcontainers</summary>
+
+En Linux o WSL, con JDK 21, Gradle 9.6.0 y Docker disponibles, continúa desde la carpeta del frontend del paso anterior.
+
+```sh
+cd ../backend
+DF_TESTCONTAINERS=true gradle -Pcandidate --max-workers=2 check jacocoTestReport
 ```
 
-## Pruebas
+Las pruebas de integración crean su propio PostgreSQL y usan cuentas ficticias. Los informes de pruebas y cobertura quedan en `build/reports/` dentro del backend.
 
-Los comandos siguientes corresponden al perfil histórico en Windows con una base desechable. Las pruebas funcionales crean y cancelan reservas y algunas cierran clases preparadas. La carrera conserva una reserva que puedes inspeccionar en la agenda. Los casos de integración de Jenkins crean su propia base desechable por Testcontainers.
+</details>
 
-```powershell
-. ./infra/local-env.ps1
-$env:NODE_EXTRA_CA_CERTS="$rt/demo.crt"
-node infra/test-race.mjs
-node infra/test-service.mjs
-node infra/test-catalog.mjs
-node infra/test-live.mjs
-node infra/test-contention.mjs
-node infra/test-lots.mjs
-node infra/test-boundaries.mjs
-node infra/test-completion.mjs
-./infra/restore-check.ps1
-```
+## Alcance de la demostración
 
-```powershell
-. ./infra/local-env.ps1
-$env:PLAYWRIGHT_BROWSERS_PATH="$rt/browsers"
-Push-Location frontend
-./node_modules/.bin/playwright.cmd install chromium firefox
-node $npmCli test -- --coverage
-node $npmCli run e2e
-node check-live.mjs
-Pop-Location
-Push-Location backend
-./gradlew.bat check jacocoTestReport
-Pop-Location
-```
+La aplicación usa datos ficticios. La demo y los paneles de CI se ejecutan en un entorno local. Las dependencias históricas se conservan con fines de comparación y tienen hallazgos conocidos. Para reproducir la entrega usa el [perfil validado](infra/candidate). La revisión especializada con lectores de pantalla sigue pendiente.
 
-Con el perfil histórico ya instalado y detenido, la prueba limitada a cuatro CPU lógicas y 8 GiB compartidos se reproduce con `./infra/test-load-capped.ps1` desde PowerShell de 64 bits. Para repetir sin el límite conjunto con PostgreSQL en ejecución usa `./infra/test-load.ps1`. Crea una base independiente con prefijo df_load_, añade 10.000 reservas históricas, levanta una segunda API en 18444 y la detiene al finalizar. La recuperación usa pg_dump y pg_restore sobre una base nueva con prefijo df_restore_. Los archivos de respaldo se conservan en la carpeta local privada de DriveFlow.
-
-## Comprobar la demo aprobada desde Windows
-
-Con `./infra/demo.ps1 estado` y `./infra/demo.ps1 salud` compruebas los contenedores y TLS sin crear sesiones. El formulario de acceso está en [127.0.0.1:18446](https://127.0.0.1:18446/acceso). La demo conserva las altas y clases del usuario entre actualizaciones. Los datos disponibles pueden diferir de la instalación inicial.
-
-Las pruebas que crean cuentas, cambian horarios o envían el formulario de acceso se ejecutan en los entornos desechables de Jenkins. La matriz de permisos y los disparadores de conciliación usan un PostgreSQL nuevo de Testcontainers. El recorrido de accesibilidad y la creación de jornadas en navegador se ejecutan dentro del ensayo Compose en 18445. No apuntes esos recorridos a la base persistente.
-
-## Integración Linux y controles de salida
-
-[Guía de la distribución DriveFlow-CI](infra/driveflow-ci/README.md). El agente local `driveflow-linux` ejecuta el Jenkinsfile y Testcontainers con el socket estándar. Para analizar el último commit:
-
-```powershell
-./infra/driveflow-ci/entorno.ps1 pipeline
-```
-
-El agente parte de un directorio de candidato vacío. `node infra/stage.mjs` copia los fuentes y usa los tres bloqueos de `infra/candidate`. Gradle selecciona las correcciones con `-Pcandidate`. El histórico conserva sus ficheros originales. El código Angular se empaqueta dentro del JAR antes de crear la imagen. El ensayo temporal usa 18445 y elimina su propio volumen. En la promoción la imagen se identifica por commit y se comprueba su ID local. La prueba de inicio de sesión y consulta de saldos utiliza la imagen candidata en el proyecto temporal. Antes de actualizar el servicio persistente se crea una copia privada y se verifica su catálogo con pg_restore. Se comprueban salud, ruta interna, rechazo sin credenciales y saldos en una transacción de solo lectura. La reversión de imagen requiere el mismo historial Flyway.
-
-Después de un pipeline satisfactorio, fuera de una ejecución de Jenkins, `wsl.exe -d DriveFlow-CI -u runner -- bash infra/test-promotion.sh` prepara una copia desechable del control de despliegue con un identificador de imagen incorrecto. Verifica que se rechaza antes de tocar la demo y que los identificadores de imagen y contenedor siguen intactos.
-
-El perfil histórico usa PostgreSQL 17.10 y el perfil de ensayo de despliegue usa las imágenes locales parcheadas en compose.demo.yaml con volumen independiente. El pipeline construye la misma aplicación, escanea la imagen final, el repositorio y PostgreSQL y conserva el SBOM. Un hallazgo bloqueante impide avanzar al ensayo de promoción. [Auditoría y resultados de entrega](docs/evidencias/P10/entrega.md).
-
-## Documentos de la demo
-
-- [Estado, fases y aceptación](ESTADO.md).
-- [Contrato OpenAPI](openapi.yaml) y [modelo relacional](db/modelo.mmd).
-- [Matriz de permisos](docs/evidencias/P03/pruebas.md) y [conciliación de auditoría](docs/evidencias/P10/conciliacion.md).
-- [Control negativo independiente de Jenkins](docs/evidencias/P10/negativo.md).
-- [Carrera de dos alumnos](docs/evidencias/P05/carrera.md).
-- [Versiones y excepciones del perfil](docs/08_versiones.md).
-- [Decisión de concurrencia](docs/decisiones/agenda.md) y [registro de validación asistida](docs/ia/validacion.md).
+[Operación local](docs/operacion-local.md) · [Seguridad](SECURITY.md) · [Matriz de aceptación](ESTADO.md) · [Migraciones Flyway](backend/src/main/resources/db/migration)

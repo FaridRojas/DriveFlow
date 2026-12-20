@@ -1,13 +1,13 @@
 # Compatibilidad y accesibilidad técnica
 
-[Jenkins #10](http://127.0.0.1:18081/job/DriveFlow/10/) de 0dd5bc6, 20 de diciembre de 2026. Registro de la ejecución iniciada con `wsl.exe -d DriveFlow-CI -u root -- /usr/local/sbin/df-ci`. El perfil temporal de Compose en 18445 ejecutó secuencialmente Playwright, la prueba de canal, [check-accessibility.mjs](../../../frontend/check-accessibility.mjs) y [check-windows.mjs](../../../frontend/check-windows.mjs). Todos terminaron con salida 0. Los datos eran ficticios y la instalación se eliminó al terminar el ensayo.
+[Jenkins #10](../P10/entrega.md#resultados-de-jenkins-10) de 0dd5bc6, 20 de diciembre de 2026. Registro de la ejecución iniciada con `wsl.exe -d DriveFlow-CI -u root -- /usr/local/sbin/df-ci`. El perfil temporal de Compose en 18445 ejecutó secuencialmente Playwright, la prueba de canal, [check-accessibility.mjs](../../../frontend/check-accessibility.mjs) y [check-windows.mjs](../../../frontend/check-windows.mjs). Todos terminaron con salida 0. Los datos eran ficticios y la instalación se eliminó al terminar el ensayo.
 
 | Navegador | Anchos | Recorridos E2E | Estados examinados | Infracciones automáticas |
 |---|---|---:|---:|---:|
 | Chromium | 360, 768, 1440 | 9 | 27 | 0 |
 | Firefox | 360, 768, 1440 | 6 | 27 | 0 |
 
-Los 15 recorridos duraron 45,4 s. Cubren reserva y cancelación, agendas, informe, acceso a catálogos, recarga de fecha y transmisión del alumno y filtro de vehículo de administración. Los tres adicionales en Chromium corresponden a dos tamaños de captura y una carrera con dos sesiones en escritorio. [Artefactos del trabajo](http://127.0.0.1:18081/job/DriveFlow/10/artifact/build/candidate/evidence/).
+Los 15 recorridos duraron 45,4 s. Cubren reserva y cancelación, agendas, informe, acceso a catálogos, recarga de fecha y transmisión del alumno y filtro de vehículo de administración. Los tres adicionales en Chromium corresponden a dos tamaños de captura y una carrera con dos sesiones en escritorio. [Capturas del ensayo](.).
 
 Se examinaron nueve estados por configuración con axe-core 4.12.1 y las etiquetas WCAG 2.0, 2.1 y 2.2 de nivel A y AA disponibles. Incluyen acceso, inicio del alumno, horarios, confirmación, agenda del instructor, asistencia, agenda administrativa, indicadores y conflicto de bloqueo. [Registro de los 54 estados](accessibility.txt). Se probaron acceso mediante teclado, foco visible, revisión y vuelta de una reserva, observación larga y aviso de cinco notas pendientes con role alert. Se verificó el conflicto de teoría en role status y la conservación del motivo. Se usaron también selección y llenado automatizados para configurar el bloqueo. Se verificaron etiquetas y ancho sin desbordamiento horizontal del documento.
 
