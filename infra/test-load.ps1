@@ -26,7 +26,7 @@ try {
     for($i=0;$i -lt 45;$i++){if((psql -XAt -d $name -c 'select count(*) from student') -eq '21'){break};Start-Sleep 1}
     psql -X -v ON_ERROR_STOP=1 -d $name -f "$PSScriptRoot/load-fixture.sql"
     if($LASTEXITCODE){throw 'fixture'}
-    node "$PSScriptRoot/load.mjs"
+    node "$PSScriptRoot/load.mjs" | Tee-Object -FilePath "$rt/$name.results.json"
     if($LASTEXITCODE){throw 'Fallos en carga'}
 } finally { if(!$process.HasExited){$process.Kill();$process.WaitForExit()} }
 
