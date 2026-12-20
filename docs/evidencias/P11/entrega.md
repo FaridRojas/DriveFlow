@@ -22,3 +22,5 @@ En Windows se ejecutó también `git archive` de d0e798b en un directorio nuevo,
 2. Durante un minuto, confirmar ambas, contrastar los avisos y mostrar el cambio rechazado de [P06](../P06/pruebas.md). Los resultados de la [carrera grabada](../P05/carrera.md) son reproducibles en la instalación de ensayo.
 3. Durante 45 segundos, abrir la práctica terminada del alumno 7 con docente-2, cerrar con sus cinco notas y verificar el avance del titular.
 4. En los 30 segundos finales, mostrar la puerta de calidad, los informes de Trivy y la diferencia entre el primer plan SQL y V4 en [P09](../P09/carga.md).
+
+La comprobación de dos pestañas extendió este recorrido. Cada pestaña renovó la sesión con la cookie compartida. Al salir de la primera, la segunda redirigió a la pantalla de acceso tras recargar. Se comprobó en alumno, instructor y administración.

@@ -1,3 +1,5 @@
 # Identidad y permisos
 
 20 de diciembre de 2026. La suite Angular con `npm test -- --coverage` pasó sus 29 pruebas, incluidas la renovación compartida y la salida. ServiceIT arrancó Spring con PostgreSQL 17.10 en Testcontainers y ejecutó [test-catalog](../../../infra/test-catalog.mjs), [test-service](../../../infra/test-service.mjs) y [test-live](../../../infra/test-live.mjs) con salida 0. Rechazó desactivar al último administrador, acceder a progreso ajeno y reutilizar sesiones revocadas. El ticket WebSocket reutilizado se rechazó con 1008. Se probaron accesos y redirecciones de los tres perfiles en Playwright. La [prueba de dos pestañas](../P11/entrega.md) comprobó la revocación al recargar en cada rol. Queda la matriz exhaustiva por operación.
+
+Se amplió la matriz con `node infra/test-boundaries.mjs` sobre Windows. Trece respuestas 403 ante lecturas de catálogos, auditoría y calendario desde roles sin permiso. Se inició sesión con una cuenta nueva, se desactivó y las siguientes renovación y entrada fueron rechazadas con 401. Salida 0.

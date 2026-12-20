@@ -1,3 +1,5 @@
 # Cierre y progreso
 
 20 de diciembre de 2026. ServiceIT ejecutó [test-service](../../../infra/test-service.mjs) con cierre de práctica, cinco notas, incremento unitario de progreso, reseña y privacidad. [test-group](../../../infra/test-group.mjs) usa la jornada sintética del 8 de enero de 2020 de 08 a 10 y una clase de 60 minutos. Se rechazaron la lista duplicada, la observación de un ausente y el docente ajeno. La lista se conservó entera. Tras el cierre había nueve asistentes, un ausente y un único registro CLOSED en la auditoría, incluso al repetir la petición. El informe devolvió una clase, 1/2 de ocupación y 1/10 de ausencia. Salida 0 de Gradle con PostgreSQL 17.10. La fecha de la clase es un dato de ensayo.
+
+`node infra/test-completion.mjs` (0) en el clúster Windows histórico creó por API un curso con dos objetivos de una hora y una matrícula. Preparó en SQL una práctica vencida y una teoría vencida y cerró ambas por HTTP. La práctica asistida, con sus cinco notas, dejó ACTIVE. Al terminar la teoría el estado pasó a COMPLETED. La consulta del titular devolvió en ambas modalidades 1 completada, 0 reservadas y 0 libres.

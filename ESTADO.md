@@ -1,25 +1,25 @@
 # DriveFlow · Registro de ejecución
 
-Se inició el trabajo en la copia independiente de DriveFlow. Los resultados se registran cuando se comprueban.
+DriveFlow se ejecuta en [la demo local](https://127.0.0.1:18446/acceso). Consulta [cuentas e inicio](README.md) y [los ensayos de entrega](docs/evidencias/P10/entrega.md).
 
-**Siguiente acción** — Construir el candidato con dependencias corregidas, ejecutar Jenkins y repetir el arranque y las pruebas de aceptación.
+**Siguiente acción** — Completar la matriz de permisos por operación y la revisión de accesibilidad. Antes de cualquier actualización repetir el pipeline completo desde la rama local.
 
 Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificada. No marcar como verificada una fase con controles obligatorios pendientes.
 
 | Fase | Objetivo | Estado | Evidencia, bloqueo o siguiente paso |
 |---|---|---|---|
-| P00 | Herramientas, aislamiento y compatibilidad | en curso | [Inventario inicial](docs/evidencias/P00/inventario.md) |
-| P01 | Estructura, compilación y salud | parcial | Compilación Angular y bootJar. Salud HTTPS con PostgreSQL en 127.0.0.1. |
-| P02 | Flyway, Testcontainers y datos demo | parcial | [Flyway y BD01–BD10](docs/evidencias/P02/migracion.md). BD11 y ServiceIT aprobados en Jenkins #2. |
-| P03 | Cuentas y permisos | parcial | Acceso tres perfiles, renovación y revocación. Revisar matriz de autorización. |
-| P04 | Catálogos, jornadas y disponibilidad | parcial | Catálogos y disponibilidad conectados. Ampliar pruebas de límites. |
-| P05 | Primera reserva práctica en Angular | parcial | [Carrera de dos alumnos](docs/evidencias/P05/carrera.md), idempotencia, aislamiento y reserva desde Chromium 360. |
-| P06 | Teoría, cambio atómico y cancelación | parcial | Última plaza, cambio fallido atómico y cancelación comprobados con infra/test-service.mjs. |
-| P07 | Asistencia, evaluación y progreso | parcial | Cierre, notas, progreso y reseña probados con datos reales de demo. |
-| P08 | Notificaciones y WebSocket | parcial | Buzón persistente probado. [Canal verificado](docs/evidencias/P08/canal.md). Falta ensayar recordatorio. |
-| P09 | Indicadores, accesibilidad y carga | parcial | Indicadores y auditoría consultados. [12 pruebas y dos cargas](docs/evidencias/P09/carga.md). |
-| P10 | Jenkins, seguridad y recuperación | parcial | Docker 29.7.1 y Compose 5.2.0 confirmados en WSL. [Restauración aprobada, Trivy bloqueó Jenkins #2](docs/evidencias/P10/entrega.md). |
-| P11 | Instalación limpia y entrega | parcial | Demo Windows disponible. Completar reproducibilidad y documentación. |
+| P00 | Herramientas, aislamiento y compatibilidad | verificada | [Inventario](docs/evidencias/P00/inventario.md) y [WSL](docs/evidencias/entorno-ci/README.md). Git Windows anfitrión y Git 2.55 en Linux. |
+| P01 | Estructura, compilación y salud | verificada | [Compilación, certificación local y salud](docs/evidencias/P01/pruebas.md). |
+| P02 | Flyway, Testcontainers y datos demo | verificada | [Flyway y BD01–BD11](docs/evidencias/P02/migracion.md), PostgreSQL 17.10 en Testcontainers. |
+| P03 | Cuentas y permisos | parcial | [Acceso y permisos](docs/evidencias/P03/pruebas.md). Falta la matriz completa de combinaciones de rol y titular. |
+| P04 | Catálogos, jornadas y disponibilidad | parcial | [Catálogos y disponibilidad](docs/evidencias/P04/pruebas.md). El bloqueo parcial 4/2/4 pasó en API. Falta la revisión visual de cruces y ventanas contiguas. |
+| P05 | Primera reserva práctica en Angular | verificada | [Reserva real, vídeo, 201/409 y reintento](docs/evidencias/P05/carrera.md). |
+| P06 | Teoría, cambio atómico y cancelación | verificada | [Última plaza, cambio con saldo cero y reversión](docs/evidencias/P06/pruebas.md). |
+| P07 | Asistencia, evaluación y progreso | verificada | [Asistencia y avance](docs/evidencias/P07/pruebas.md). Verificado el paso a COMPLETED al alcanzar los dos objetivos. |
+| P08 | Notificaciones y WebSocket | verificada | [Canal, desconexión, respaldo y aviso único](docs/evidencias/P08/canal.md). |
+| P09 | Indicadores, accesibilidad y carga | parcial | [Mediciones y capturas](docs/evidencias/P09/carga.md). Sin límite de memoria conjunto de referencia ni revisión completa de accesibilidad. |
+| P10 | Jenkins, seguridad y recuperación | parcial | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Fallos reales antes de promoción. Falta inyectar un fallo controlado en una rama temporal. |
+| P11 | Instalación limpia y entrega | verificada | [Instalación, demo y guion](docs/evidencias/P11/entrega.md). Revisión humana pendiente. |
 
 ## Bitácora
 
@@ -31,36 +31,36 @@ Añadir una entrada por sesión o intento sustancial con fecha real, fase, requi
 
 ## Matriz de aceptación
 
-Guardar en docs/evidencias/ una fila por requisito y vínculos a resultados reproducibles. Diferenciar revisión por agente y revisión humana.
+Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 en la demo de WSL. Cada enlace precisa el entorno de la prueba. La revisión humana permanece pendiente.
 
 | ID | Prueba | Entorno y versión | Resultado | Evidencia |
 |---|---|---|---|---|
-| RF01 | | | pendiente | |
-| RF02 | | | pendiente | |
-| RF03 | | | pendiente | |
-| RF04 | | | pendiente | |
-| RF05 | | | pendiente | |
-| RF06 | | | pendiente | |
-| RF07 | | | pendiente | |
-| RF08 | | | pendiente | |
-| RF09 | | | pendiente | |
-| RF10 | | | pendiente | |
-| RF11 | | | pendiente | |
-| RF12 | | | pendiente | |
-| RF13 | | | pendiente | |
-| RF14 | | | pendiente | |
-| RF15 | | | pendiente | |
-| RF16 | | | pendiente | |
-| RNF01 | | | pendiente | |
-| RNF02 | | | pendiente | |
-| RNF03 | | | pendiente | |
-| RNF04 | | | pendiente | |
-| RNF05 | | | pendiente | |
-| RNF06 | | | pendiente | |
-| RNF07 | | | pendiente | |
-| RNF08 | | | pendiente | |
-| RNF09 | | | pendiente | |
-| RNF10 | | | pendiente | |
+| RF01 | Tres roles, renovación concurrente, cierre y segunda pestaña | Windows y WSL · PostgreSQL 17 | verificada | [P03](docs/evidencias/P03/pruebas.md) |
+| RF02 | Altas, desactivación, último administrador y acceso denegado. Falta control completo de cuentas con clases | Windows y WSL · PostgreSQL 17 | parcial | [P03](docs/evidencias/P03/pruebas.md) |
+| RF03 | Matrícula duplicada, tarifa conservada y objetivos congelados | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
+| RF04 | Placa normalizada, kilometraje y baja | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
+| RF05 | Jornada, recorte y rol ajeno. Falta recorrido completo de repeticiones | Windows y WSL · PostgreSQL 17 | parcial | [P04](docs/evidencias/P04/pruebas.md) |
+| RF06 | Bloqueos y conflicto. Falta desglose visual de los cruces | Windows y WSL · PostgreSQL 17 | parcial | [P04](docs/evidencias/P04/pruebas.md) |
+| RF07 | Plaza final 201/409, alta y capacidad entre 2 y 50 | Windows y WSL · PostgreSQL 17 | verificada | [P06](docs/evidencias/P06/pruebas.md) |
+| RF08 | Día, semana y transmisión. Faltan combinaciones de borde | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
+| RF09 | Dos alumnos por un automático, repetición del ganador y alta por administración | Windows y WSL · PostgreSQL 17 | verificada | [P05](docs/evidencias/P05/carrera.md) |
+| RF10 | Reversión, cambio con saldo cero y cancelación | Windows y WSL · PostgreSQL 17 | verificada | [P06](docs/evidencias/P06/pruebas.md) |
+| RF11 | Recarga del estado y agenda. Falta filtro de vehículo en la pantalla administrativa | Windows y WSL · PostgreSQL 17 | parcial | [P11](docs/evidencias/P11/entrega.md) |
+| RF12 | Diez alumnos, lista inválida, ausencia y cierre repetido | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
+| RF13 | Cinco notas, comentario y lectura ajena | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
+| RF14 | Progreso y finalización con los dos objetivos | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
+| RF15 | Reseña, lectura persistente y recordatorio deduplicado | Windows y WSL · PostgreSQL 17 | verificada | [P08](docs/evidencias/P08/canal.md) |
+| RF16 | Informe 1 clase, 50 % y 10 %. Auditoría de cierre único | Windows y WSL · PostgreSQL 17 | verificada | [P07](docs/evidencias/P07/pruebas.md) |
+| RNF01 | Autorización por rol y titular en casos críticos. Sin matriz exhaustiva | Windows y WSL · PostgreSQL 17 | parcial | [P03](docs/evidencias/P03/pruebas.md) |
+| RNF02 | Diez franjas y diez grupos nuevos, 20 solicitudes por lote. Cero solapes | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
+| RNF03 | p95 de lectura 42,70 ms y escritura 62,84 ms. Afinidad parcial | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
+| RNF04 | Teclado en acceso y foco en confirmación. Sin auditoría AA integral | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
+| RNF05 | Chromium y Firefox en tres anchos. Persistencia probada para agenda, no para todos los filtros | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
+| RNF06 | Sesión activa 118 ms, respaldo 30,28 s y reconexión | Windows y WSL · PostgreSQL 17 | verificada | [P08](docs/evidencias/P08/canal.md) |
+| RNF07 | Trivy sin secretos detectados y muestra de auditoría. Sin conciliación del 100 % de escrituras | Windows y WSL · PostgreSQL 17 | parcial | [P10](docs/evidencias/P10/entrega.md) |
+| RNF08 | 943/972 líneas Java y 5/5 funciones de reserva Angular | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
+| RNF09 | Compose desde cero y restauración Windows en 3,71 s | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
+| RNF10 | #2 bloqueado. #5 candidato sin HIGH/CRITICAL detectados | Windows y WSL · PostgreSQL 17 | verificada | [P10](docs/evidencias/P10/entrega.md) |
 
 2026-12-20T02:56:15.4853793-05:00 · P00/P01 · Instalación aislada y ng new + npm ci completados (0). Preparados JDK, wrapper y clúster. Sigue la compilación e integración. Véase el inventario.
 
@@ -74,3 +74,5 @@ Guardar en docs/evidencias/ una fila por requisito y vínculos a resultados repr
 2026-12-20 10:46 -05 · P08–P10 · Commit c4fb648. Windows, bootJar check (0) y Playwright (0) con 15 recorridos aprobados y 9 combinaciones de captura o carrera fuera de alcance. Jenkins #4 (1) subió a 82,3 % de cobertura nueva, con 5 observaciones. El ensayo Linux ampliado con test-group.mjs (0) concilió 1 clase de 10, 50 % de ocupación y 10 % de ausencia. Ticket y revocación verificados, evento en 35 ms. Continúa validación tras refactorizar las funciones y definir los proyectos de navegador específicos.
 
 2026-12-20 10:52 -05 · P09–P11 · [Jenkins #5](http://127.0.0.1:18081/job/DriveFlow/5/) sobre 6043fb4 terminó en SUCCESS (0). Candidato e imágenes sin HIGH/CRITICAL detectados. Salud validada desde Windows con `./infra/demo.ps1 salud`. Se detuvo el perfil Windows histórico. La demo privada en 18446 permanece en marcha. Repetir con 1318cdb, 866f958 y el ensayo de recuperación Linux.
+
+2026-12-20 10:58 -05 · P03–P11 · [Jenkins #6](http://127.0.0.1:18081/job/DriveFlow/6/) d0e798b SUCCESS (0). Copia, promoción y prueba de acceso Windows (0). Se añadieron ensayos de límites de autorización, disponibilidad parcial, 20 lotes con eventos nuevos y graduación, todos con salida 0. Sigue incluir el vehículo en el filtro de agenda en administración y repetir el pipeline.

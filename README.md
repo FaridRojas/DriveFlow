@@ -55,6 +55,9 @@ node infra/test-service.mjs
 node infra/test-catalog.mjs
 node infra/test-live.mjs
 node infra/test-contention.mjs
+node infra/test-lots.mjs
+node infra/test-boundaries.mjs
+node infra/test-completion.mjs
 ./infra/restore-check.ps1
 ```
 

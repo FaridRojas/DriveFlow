@@ -25,3 +25,5 @@ El 20 de diciembre, en Windows, `npm run e2e` sobre 1318cdb pasó 15 pruebas en 
 | Estudiante | [Móvil](alumno-1-chromium-360.png) | [Escritorio](alumno-1-chromium-1440.png) |
 | Instructor | [Móvil](docente-1-chromium-360.png) | [Escritorio](docente-1-chromium-1440.png) |
 | Administración | [Móvil](admin-chromium-360.png) | [Escritorio](admin-chromium-1440.png) |
+
+Para eliminar la reutilización de una sesión teórica se ejecutó `node infra/test-lots.mjs` con salida 0 en Windows, el 20 de diciembre. Se crearon diez grupos con una plaza ocupada por un alumno adicional y diez franjas de automático, cada par en un día diferente del 31 de diciembre al 9 de enero. De 400 solicitudes simultáneas por lotes hubo 20 respuestas 201 y 380 conflictos 409. Una comprobación SQL posterior contó cero prácticas planificadas sin reserva vigente, cero saldos negativos y cero pares solapados de docente, vehículo o estudiante. El clúster histórico se detuvo al terminar.
