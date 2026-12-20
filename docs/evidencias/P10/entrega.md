@@ -11,8 +11,8 @@ La aplicación del perfil solicitado queda limitada a la demo local. La puerta p
 `./infra/restore-check.ps1` terminó con salida 0. Creó df_restore_68ce0d3f7470 con pg_restore en una transacción. Duración 5,45 s. Recuento de 25 usuarios y 14 reservas. Las horas prácticas asistidas/reservadas/libres fueron 1/1/198 y las teóricas 0/1/79. Las sumas de comprobación y estados de las migraciones V1 y V2 coincidieron. El origen continuó en su base y puerto. La bitácora registra también los ensayos posteriores.
 
 
-## Reanudaci�n del 20 de diciembre de 2026
+## Reanudación del 20 de diciembre de 2026
 
-Jenkins #3 sobre 70707e5 pas� las pruebas Angular, Java y Testcontainers. SonarQube rechaz� el candidato por cobertura nueva de 58 % y 59 observaciones. La imagen no se promovi�. Se mantienen los umbrales y se ampl�an las pruebas.
+Jenkins #3 sobre 70707e5 pasó las pruebas Angular, Java y Testcontainers. SonarQube rechazó el candidato por cobertura nueva de 58 % y 59 observaciones. La imagen no se promovió. Se mantienen los umbrales y se amplían las pruebas.
 
-`./infra/restore-check.ps1` devolvi� 0 en Windows. En 3,71 s restaur� en df_restore_47fb38b9e191 y compar� 26 usuarios, 37 reservas y las cuatro migraciones correctas. Saldos en orden completadas, reservadas, disponibles. Pr�ctica 2, 3, 198. Teor�a 0, 1, 79. Checksums V1 a V4 iguales en origen y copia (-1771130691, 548692488, 1360246159, -224571438).
+`./infra/restore-check.ps1` devolvió 0 en Windows. En 3,71 s restauró en df_restore_47fb38b9e191 y comparó 26 usuarios, 37 reservas y las cuatro migraciones correctas. Saldos en orden completadas, reservadas, disponibles. Práctica 2, 3, 198. Teoría 0, 1, 79. Checksums V1 a V4 iguales en origen y copia (-1771130691, 548692488, 1360246159, -224571438).

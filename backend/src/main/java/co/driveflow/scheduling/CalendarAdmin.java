@@ -72,17 +72,7 @@ public class CalendarAdmin {
     } else {
       require(e.endsAt() != null && e.endsAt().isAfter(e.startsAt()), 422, "Revisa el intervalo.");
       if (type.equals(WINDOWS)) {
-        int repeats = e.repeatWeeks() == null ? 1 : e.repeatWeeks();
-        require(repeats >= 1 && repeats <= 52, 422, "Repetición inválida.");
-        id = null;
-        for (int i = 0; i < repeats; i++)
-          id =
-              s.id(
-                  "insert into work_window(instructor_id,starts_at,ends_at) values(?,?,?) returning"
-                      + " id",
-                  e.instructorId(),
-                  e.startsAt().plusWeeks(i),
-                  e.endsAt().plusWeeks(i));
+        id = addWindows(e);
       } else {
         require(
             (e.vehicleId() == null) != (e.instructorId() == null)
@@ -106,6 +96,21 @@ public class CalendarAdmin {
     }
     s.audit("CREATED", type, id, UUID.randomUUID());
     return Map.of("id", id);
+  }
+
+  private UUID addWindows(Entry e) {
+    int repeats = e.repeatWeeks() == null ? 1 : e.repeatWeeks();
+    require(repeats >= 1 && repeats <= 52, 422, "Repetición inválida.");
+    UUID id = null;
+    for (int i = 0; i < repeats; i++)
+      id =
+          s.id(
+              "insert into work_window(instructor_id,starts_at,ends_at) values(?,?,?) returning"
+                  + " id",
+              e.instructorId(),
+              e.startsAt().plusWeeks(i),
+              e.endsAt().plusWeeks(i));
+    return id;
   }
 
   private UUID publishTheory(Actor a, Entry e) {

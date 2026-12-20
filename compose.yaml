@@ -44,7 +44,7 @@ services:
       retries: 15
     volumes: ["${DF_TLS_CERT:?Ruta del certificado}:/run/certs/demo.crt:ro"]
 secrets:
-  app_password: {file: "${DF_APP_SECRET:?Ruta de secreto de aplicaciÃ³n}"}
+  app_password: {file: "${DF_APP_SECRET:?Ruta de secreto de aplicación}"}
   db_password: {file: "${DF_DB_SECRET:?Ruta de secreto PostgreSQL}"}
   demo_password: {file: "${DF_DEMO_SECRET:?Ruta de secreto demo}"}
   tls_store: {file: "${DF_TLS_STORE:?Ruta de PKCS12}"}

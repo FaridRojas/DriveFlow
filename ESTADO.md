@@ -69,4 +69,6 @@ Guardar en docs/evidencias/ una fila por requisito y vínculos a resultados repr
 
 2026-12-20T10:31:43.282100-05:00 · Reanudación P09–P11. Se conservó el trabajo local pendiente sobre db61f85. df-jenkins status confirmó FAILURE en #2. El análisis de los últimos 300 s de la segunda carga arroja p95 de servidor de 19 ms en lectura y 91 ms en escritura. Sigue separar las dependencias parcheadas y medir de nuevo desde cliente.
 
-2026-12-20 10:42 -05 � P09/P10 � Carga y recuperaci�n Windows con V4 finalizadas (0). p95 de 42,70 y 62,84 ms, 0 errores. Restauraci�n en 3,71 s. Jenkins #3 rechazado por calidad. V�anse [mediciones](docs/evidencias/P09/carga.md) y [controles](docs/evidencias/P10/entrega.md).
+2026-12-20 10:42 -05 · P09/P10 · Carga y recuperación Windows con V4 finalizadas (0). p95 de 42,70 y 62,84 ms, 0 errores. Restauración en 3,71 s. Jenkins #3 rechazado por calidad. Véanse [mediciones](docs/evidencias/P09/carga.md) y [controles](docs/evidencias/P10/entrega.md).
+
+2026-12-20 10:46 -05 · P08–P10 · Commit c4fb648. Windows, bootJar check (0) y Playwright (0) con 15 recorridos aprobados y 9 combinaciones de captura o carrera fuera de alcance. Jenkins #4 (1) subió a 82,3 % de cobertura nueva, con 5 observaciones. El ensayo Linux ampliado con test-group.mjs (0) concilió 1 clase de 10, 50 % de ocupación y 10 % de ausencia. Ticket y revocación verificados, evento en 35 ms. Continúa validación tras refactorizar las funciones y definir los proyectos de navegador específicos.

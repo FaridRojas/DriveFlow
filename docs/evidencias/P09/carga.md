@@ -12,6 +12,6 @@ El plan mostró 1.890.378 filas descartadas por la condición de unión de los d
 Registro recuperado de df_load_5f6a319aa5.log. En los últimos 300 segundos hasta las 03:22:56, RequestLog midió 13.620 consultas HTTP 200 con p95 de 19 ms y 1.288 reservas 201 con p95 de 91 ms. Hubo 72 conflictos 409 y 1.288 bajas. Es la duración dentro de Spring. La salida de percentiles del cliente se perdió al interrumpirse la sesión.
 
 
-## Repetici�n con V4, 20 de diciembre de 2026
+## Repetición con V4, 20 de diciembre de 2026
 
-`./infra/test-load.ps1` termin� con c�digo 0 sobre la API Windows en 18444, con datos de `infra/load-fixture.sql` en una base nueva. [Medici�n del cliente](cliente.json) en milisegundos. En 13.606 lecturas, p50 29,04, p95 42,70 y p99 54,48. En 1.323 altas p50 29,65, p95 62,84 y p99 88,63. Hubo 37 conflictos esperados y 0 errores. Se cumplieron los tiempos de RNF03 con la afinidad y el heap indicados. Falta reproducir el l�mite conjunto de CPU y memoria en contenedores. El ensayo precede a los �ltimos cambios de cobertura y no identifica un binario de entrega.
+`./infra/test-load.ps1` terminó con código 0 sobre la API Windows en 18444, con datos de `infra/load-fixture.sql` en una base nueva. [Medición del cliente](cliente.json) en milisegundos. En 13.606 lecturas, p50 29,04, p95 42,70 y p99 54,48. En 1.323 altas p50 29,65, p95 62,84 y p99 88,63. Hubo 37 conflictos esperados y 0 errores. Se cumplieron los tiempos de RNF03 con la afinidad y el heap indicados. Falta reproducir el límite conjunto de CPU y memoria en contenedores. El ensayo precede a los últimos cambios de cobertura y no identifica un binario de entrega.
