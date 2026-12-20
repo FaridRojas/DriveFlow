@@ -1,0 +1,5 @@
+{
+  "/api/**": {"target":"https://localhost:18443","changeOrigin":false,"secure":false},
+  "/actuator/health": {"target":"https://localhost:18443","secure":false},
+  "/ws": {"target":"https://localhost:18443","ws":true,"secure":false}
+}

@@ -3,7 +3,7 @@ import java.security.*;
 import java.time.Clock;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
-import jakarta.servlet.http.HttpServletRequest;
+
 import java.util.UUID;
 import org.springframework.context.annotation.*;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -44,3 +44,4 @@ public class Security {
             .oauth2ResourceServer(o->o.jwt(j->{})).build();
     }
 }
+

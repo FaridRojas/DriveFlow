@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import co.driveflow.identity.Actor;
 import co.driveflow.shared.Store;
+import co.driveflow.shared.Commands;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,8 +14,8 @@ import static co.driveflow.shared.ApiError.require;
 
 @RestController @RequestMapping("/api/v1")
 public class Bookings {
-    final Store s; final Clock clock;
-    public Bookings(Store s,Clock clock){this.s=s;this.clock=clock;}
+    final Store s; final Clock clock; final Commands commands;
+    public Bookings(Store s,Clock clock,Commands commands){this.s=s;this.clock=clock;this.commands=commands;}
     public record Choice(UUID enrollmentId,String kind,OffsetDateTime startsAt,UUID instructorId,UUID vehicleId,UUID eventId){}
     public record Change(String reason,Choice destination){}
     Map<String,Object> enrollment(UUID en){
@@ -25,6 +26,7 @@ public class Bookings {
     public Object mine(){return s.rows("select e.id,c.name,e.status,e.fee_cop as fee from enrollment e join course c on c.id=e.course_id where e.student_id=? order by c.name",Actor.get().id());}
     @GetMapping("/enrollments/{id}/progress")
     public Object progress(@PathVariable UUID id){enrollment(id);return s.rows("select kind,target,reserved,completed,available from v_enrollment_hours where enrollment_id=? order by kind",id);}
+    @GetMapping("/availability/instructors") public Object teachers(){return s.rows("select u.id,u.display_name as name from app_user u join instructor i on i.user_id=u.id where u.enabled order by name");}
     @Transactional @GetMapping("/availability")
     public Object offers(@RequestParam UUID enrollmentId,@RequestParam String kind,@RequestParam OffsetDateTime from,@RequestParam OffsetDateTime to,
         @RequestParam(required=false) UUID instructorId,@RequestParam(required=false) String transmission,@RequestParam(required=false) UUID replacingBookingId){
@@ -64,21 +66,16 @@ public class Bookings {
         var d=s.one("select * from booking_detail where id=?",id);var a=Actor.get();
         require(a.admin()||a.id().equals(d.get("studentId"))||a.id().equals(d.get("instructorId")),404,"Reserva no disponible.");return d;
     }
-    UUID replay(UUID key,Object body){
-        s.lock();String fingerprint;
-        try{fingerprint=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(body.toString().getBytes(StandardCharsets.UTF_8)));}catch(Exception ex){throw new IllegalStateException(ex);}
-        var a=Actor.get();var rows=s.rows("select fingerprint,resource_id from request_log where user_id=? and request_key=?",a.id(),key);
-        if(!rows.isEmpty()){var r=rows.getFirst();require(fingerprint.equals(r.get("fingerprint")),409,"Esta clave ya se usó para otra operación.");return (UUID)r.get("resource_id");}
-        s.db.update("insert into request_log(user_id,request_key,fingerprint) values(?,?,?)",a.id(),key,fingerprint);return null;
-    }
     void record(UUID id,UUID key,int code,String action){
-        s.db.update("update request_log set resource_id=?,http_status=? where user_id=? and request_key=?",id,code,Actor.get().id(),key);
+        commands.finish(key,id,code,detail(id));
         s.audit(action,"booking",id,key);
         s.db.update("insert into notification(user_id,booking_id,kind) select student_id,id,? from booking where id=? on conflict do nothing",action,id);
     }
     @PostMapping("/bookings") @Transactional public ResponseEntity<?> book(@RequestBody Choice c,@RequestHeader("Idempotency-Key") UUID key){
-        UUID id=replay(key,"book"+c);if(id==null){id=create(c,null);record(id,key,201,"BOOKED");}
-        return ResponseEntity.created(java.net.URI.create("/api/v1/bookings/"+id)).body(detail(id));
+        var prior=commands.begin(key,"book"+c);UUID id; Object result;
+        if(prior!=null){id=prior.resource();var current=detail(id);result=prior.body()!=null?prior.body():current;}
+        else{id=create(c,null);record(id,key,201,"BOOKED");result=detail(id);}
+        return ResponseEntity.created(java.net.URI.create("/api/v1/bookings/"+id)).body(result);
     }
     UUID create(Choice c,UUID replaces){
         require(c!=null && c.enrollmentId()!=null && c.kind()!=null,422,"Falta la matrícula o la modalidad.");
@@ -103,8 +100,8 @@ public class Bookings {
     }
     @Transactional @PostMapping("/bookings/{id}/{action:move|cancel}")
     public ResponseEntity<?> change(@PathVariable UUID id,@PathVariable String action,@RequestBody Change command,@RequestHeader("Idempotency-Key") UUID key,@RequestHeader("If-Match") String version){
-        UUID previous=replay(key,action+id+version+command);boolean move=action.equals("move");
-        if(previous!=null)return ResponseEntity.status(move?201:200).body(detail(previous));
+        var previous=commands.begin(key,action+id+version+command);boolean move=action.equals("move");
+        if(previous!=null){var current=detail(previous.resource());return ResponseEntity.status(move?201:200).body(previous.body()!=null?previous.body():current);}
         var d=detail(id);var a=Actor.get();require(a.admin()||a.id().equals(d.get("studentId")),403,"Sin permiso.");
         require(version.equals("\""+d.get("version")+"\""),412,"La reserva cambió.");
         Instant start=((Timestamp)d.get("startsAt")).toInstant();
@@ -116,4 +113,5 @@ public class Bookings {
         record(id,key,move?201:200,move?"MOVED":"CANCELLED");return ResponseEntity.status(move?201:200).body(detail(id));
     }
 }
+
 

@@ -26,7 +26,6 @@ public class Auth {
     Map<String,Object> login(@RequestBody Login input,HttpServletResponse response,HttpServletRequest request){
         String email=Objects.toString(input.email(),"").trim().toLowerCase(Locale.ROOT);
         require(email.length()<=254 && input.password()!=null && input.password().length()<=256,401,"Acceso inválido.");
-        // Counters use independent committed transactions, including rejected attempts.
         limiter.check(email,request.getRemoteAddr());
         var user=db.sql("select id,email,display_name,role,password_hash from app_user where enabled and email=?").param(email).query(User.class).optional();
         boolean matches=hash.matches(input.password(),user.map(User::passwordHash).orElse(dummy));

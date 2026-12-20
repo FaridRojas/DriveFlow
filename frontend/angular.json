@@ -30,7 +30,7 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "node_modules/fullcalendar/skeleton.css", "node_modules/fullcalendar/themes/classic/theme.css", "node_modules/fullcalendar/themes/classic/palette.css", "src/styles.scss"
             ]
           },
           "configurations": {
@@ -59,6 +59,7 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {"proxyConfig":"proxy.conf.json","host":"127.0.0.1"},
           "configurations": {
             "production": {
               "buildTarget": "driveflow-web:build:production"
@@ -76,3 +77,4 @@
     }
   }
 }
+

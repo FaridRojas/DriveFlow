@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @EnabledIfEnvironmentVariable(named="DF_TESTCONTAINERS",matches="true")
 class PostgresIT {
     @Test void migrationAndConflict()throws Exception{
-        var image=DockerImageName.parse("postgres:17.10-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193");
+        var image=DockerImageName.parse("postgres@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193").asCompatibleSubstituteFor("postgres");
         try(var pg=new PostgreSQLContainer(image)){
             pg.start();var fly=Flyway.configure().dataSource(pg.getJdbcUrl(),pg.getUsername(),pg.getPassword()).load();
             assertTrue(fly.migrate().success);assertEquals(0,fly.migrate().migrationsExecuted);fly.validate();
@@ -28,3 +28,4 @@ class PostgresIT {
         }
     }
 }
+

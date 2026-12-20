@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
-@Component @Profile("demo")
+@Component @Profile("demo") @org.springframework.core.annotation.Order(10)
 public class Demo implements ApplicationRunner {
     @org.springframework.beans.factory.annotation.Value("${df.demo.password}") String demoPassword; final JdbcClient db; final Argon2PasswordEncoder hash;
     public Demo(JdbcClient db,Argon2PasswordEncoder hash){this.db=db;this.hash=hash;}
@@ -55,4 +55,5 @@ public class Demo implements ApplicationRunner {
         }
     }
 }
+
 
