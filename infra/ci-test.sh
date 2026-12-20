@@ -12,6 +12,7 @@ cmp frontend/package-lock.json infra/candidate/package-lock.json
 cmp backend/gradle.lockfile infra/candidate/gradle.lockfile
 export DF_TESTCONTAINERS=true
 export DOCKER_HOST=unix:///var/run/docker.sock
+(cd infra/a11y && npm ci --ignore-scripts --no-audit --no-fund)
 (cd frontend && npm ci --no-audit --no-fund && npm test -- --configuration=ci --coverage --coverage-reporters=lcov --coverage-reporters=text && npm run build)
 (cd backend && bash gradlew -Pcandidate --max-workers=2 clean check jacocoTestReport bootJar)
 python3 infra/coverage.py

@@ -1,0 +1,8 @@
+{
+  "name": "driveflow-accessibility-tests",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": {
+    "axe-core": "4.12.1"
+  }
+}

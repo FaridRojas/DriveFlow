@@ -101,3 +101,5 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 12:59 -05 · P03 y P10. Gradle candidato con Testcontainers y JaCoCo (0) tras corregir la paginación del ensayo. 47 operaciones protegidas, 291 solicitudes autenticadas, 32 comandos conciliados. Sigue P04 con series, continuidad y conflictos.
 
 13:01 -05 · P04. [Calendario](docs/evidencias/P04/pruebas.md) y [formulario de flota](docs/evidencias/P04/formulario-flota.md) en la misma línea de integración. Testcontainers (0), 52 fechas, 4/2/4 y reversión de serie. Próximo control de interfaz y ensayo negativo separado.
+
+15:45 -05 · P10. Se retomó la sesión con el resultado de Testcontainers de las 13:01. Commit a865412 a las 15:43. [Ensayo negativo](docs/evidencias/P10/negativo.md) en trabajo aislado (FAILURE esperado, lanzador 0). La demo siguió en 87de2e7. Siguiente paso, validar y promocionar la rama de integración con copia privada.

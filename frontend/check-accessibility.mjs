@@ -1,7 +1,14 @@
-// Local, non-mutating keyboard and computed-style checks. Never log field values.
-import { chromium, expect } from '@playwright/test';
-const baseURL = 'https://127.0.0.1:18446';
-const browser = await chromium.launch();
+// Dedicated CI database only. Never log field values.
+import { fileURLToPath } from 'node:url';
+import { chromium, firefox, expect } from '@playwright/test';
+const baseURL = process.env.DF_ORIGIN;
+expect(baseURL).toBe('https://localhost:18445');
+const axePath = fileURLToPath(
+  new URL('../infra/a11y/node_modules/axe-core/axe.min.js', import.meta.url),
+);
+const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
+const issues = [];
+let current;
 async function survey(page, name) {
   const stats = await page.evaluate(() => {
     const rgb = (value) => value.match(/[0-9.]+/g)?.map(Number) ?? [];
@@ -51,7 +58,16 @@ async function survey(page, name) {
       overflow: document.documentElement.scrollWidth > innerWidth,
     };
   });
-  console.log(name, JSON.stringify(stats));
+  const scan = await page.evaluate(async (tags) => {
+    const result = await window.axe.run({ runOnly: { type: 'tag', values: tags } });
+    return {
+      passes: result.passes.length,
+      incomplete: result.incomplete.map((r) => r.id),
+      violations: result.violations.map((r) => [r.id, r.nodes.map((n) => n.target).slice(0, 4)]),
+    };
+  }, wcag);
+  console.log(current, name, JSON.stringify({ ...stats, ...scan }));
+  if (scan.violations.length) issues.push([current, name, scan.violations]);
   expect(stats.failures).toHaveLength(0);
   expect(stats.overflow).toBe(false);
 }
@@ -68,7 +84,7 @@ async function tabTo(page, locator) {
   }
   throw Error('Sin acceso al control desde teclado');
 }
-try {
+async function verify(browser, width) {
   for (const [profile, path] of [
     ['alumno-1', '/alumno/inicio'],
     ['docente-2', '/instructor/agenda'],
@@ -77,8 +93,9 @@ try {
     const page = await browser.newPage({
       baseURL,
       ignoreHTTPSErrors: true,
-      viewport: { width: 360, height: 850 },
+      viewport: { width, height: 850 },
     });
+    await page.addInitScript({ path: axePath });
     const key = (k) => page.keyboard.press(k);
     const button = (name) => page.getByRole('button', { name, exact: true });
     await page.goto('/acceso');
@@ -111,18 +128,61 @@ try {
       const attendance = page.getByLabel('Asistencia').first();
       await tabTo(page, attendance);
       await key('ArrowDown');
+      await key('Enter');
       await expect(page.getByRole('textbox', { name: 'Observación' })).toBeVisible();
+      await tabTo(page, page.getByRole('textbox', { name: 'Observación' }));
+      await page.keyboard.insertText('Comprobación de un texto largo. '.repeat(24));
+      await tabTo(page, button('Cerrar clase'));
+      await key('Enter');
+      await expect(page.getByRole('alert')).toContainText('cinco notas');
       await survey(page, 'asistencia');
     } else {
       await tabTo(page, page.getByRole('link', { name: 'Indicadores' }));
       await key('Enter');
       await expect(page.getByRole('heading', { name: 'Ocupación' })).toBeVisible();
       await survey(page, 'indicadores');
+      await tabTo(page, page.getByRole('link', { name: 'Catálogos' }));
+      await key('Enter');
+      await page.getByLabel('Sección').selectOption('blocks');
+      const form = page.locator('df-catalog');
+      const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Bogota' }).format(
+        new Date(Date.now() + 2 * 86400000),
+      );
+      await form.locator('[name=instructorId]').selectOption({ label: 'docente 1' });
+      await form.locator('[name=startsAt]').fill(date + 'T10:00');
+      await form.locator('[name=endsAt]').fill(date + 'T11:00');
+      await form.getByLabel('Motivo').fill('Comprobación de cruce');
+      await tabTo(page, button('Guardar'));
+      const pending = page.waitForResponse(
+        (r) => r.url().endsWith('/api/v1/blocks') && r.request().method() === 'POST',
+      );
+      await key('Enter');
+      expect((await pending).status()).toBe(409);
+      const feedback = form.getByRole('status');
+      await expect(feedback).toContainText(/Teoría del .*10:00.*11:00/);
+      await expect(form.getByLabel('Motivo')).toHaveValue('Comprobación de cruce');
+      await survey(page, 'cruce');
+      if (process.env.DF_CAPTURE_DIR && current === 'chromium-360') {
+        await form.screenshot({ path: process.env.DF_CAPTURE_DIR + '/cruce.png' });
+      }
     }
     await button('Salir').click();
     await expect(page).toHaveURL(baseURL + '/acceso');
     await page.close();
   }
-} finally {
-  await browser.close();
 }
+for (const engine of [chromium, firefox]) {
+  const browser = await engine.launch();
+  try {
+    for (const width of [360, 768, 1440]) {
+      current = engine.name() + '-' + width;
+      await verify(browser, width);
+    }
+  } finally {
+    await browser.close();
+  }
+}
+expect(issues).toEqual([]);
+console.log(
+  '54 estados en 6 configuraciones. Teclado, formularios, contraste y axe-core sin infracciones automáticas.',
+);

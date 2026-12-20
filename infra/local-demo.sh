@@ -45,13 +45,21 @@ if [[ -n "$previous" ]]; then
   snapshot="$runtime/backup-$(date -u +%Y%m%dT%H%M%SZ).dump"
   docker compose exec -T postgres pg_dump -U driveflow -Fc driveflow > "$snapshot"
   docker compose exec -T postgres pg_restore -l < "$snapshot" >/dev/null
+  echo "Copia privada validada $(basename "$snapshot") ($(stat -c %s "$snapshot") bytes)"
   before=$(schema)
 fi
 export DF_TAG="$revision"
 verify() {
   docker compose up --wait --wait-timeout 180 --no-build || return 1
   curl --cacert "$DF_TLS_CERT" -fsS "$DF_ORIGIN/alumno/inicio" | grep -q '<app-root' || return 1
-  DF_DEMO_PASSWORD="$(cat "$DF_DEMO_SECRET")" node infra/smoke.mjs
+  # No synthetic sessions in the persistent database. Authenticated smoke runs in ci-demo.sh.
+  curl --cacert "$DF_TLS_CERT" -fsS "$DF_ORIGIN/actuator/health" | grep -Eq '"status"[ ]*:[ ]*"UP"' || return 1
+  [[ "$(curl --cacert "$DF_TLS_CERT" -sS -o /dev/null -w '%{http_code}' "$DF_ORIGIN/api/v1/me")" == 401 ]] || return 1
+  docker compose exec -T postgres psql -XAtq -U driveflow -d driveflow -v ON_ERROR_STOP=1 -c "
+    begin read only;
+    set local role df_app;
+    select count(*)>0 and min(available)>=0 from v_enrollment_hours;
+    commit;" | grep -qx t
 }
 if ! verify; then
   docker compose stop app
