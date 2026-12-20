@@ -7,7 +7,15 @@ group = 'co.driveflow'
 version = '0.1.0'
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 repositories { mavenCentral() }
+def candidate = providers.gradleProperty('candidate').isPresent()
 dependencies {
+    if (candidate) {
+        implementation enforcedPlatform('org.springframework:spring-framework-bom:7.0.9')
+        implementation enforcedPlatform('tools.jackson:jackson-bom:3.1.7')
+        ['core', 'el', 'websocket'].each { module ->
+            implementation "org.apache.tomcat.embed:tomcat-embed-${module}:11.0.25"
+        }
+    }
     implementation platform('org.springframework.boot:spring-boot-dependencies:4.1.0')
     implementation enforcedPlatform('org.junit:junit-bom:6.1.2')
     for (module in ['webmvc','security','jdbc','validation','flyway','websocket','actuator','data-jpa','security-oauth2-resource-server']) {
@@ -21,7 +29,12 @@ dependencies {
     testImplementation 'org.testcontainers:testcontainers-postgresql:2.0.5'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
-dependencyLocking { lockAllConfigurations() }
+dependencyLocking {
+    lockAllConfigurations()
+    if (candidate) {
+        lockFile = file('../infra/candidate/gradle.lockfile')
+    }
+}
 test { useJUnitPlatform() }
 jacoco { toolVersion = '0.8.15' }
 jacocoTestReport { reports { xml.required = true } }

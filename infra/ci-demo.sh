@@ -13,9 +13,13 @@ openssl rand -hex 32 | tr -d '\n' >"$DF_DEMO_SECRET"
 keytool -genkeypair -storetype PKCS12 -keystore "$DF_TLS_STORE" -storepass:file "$DF_DB_SECRET" -alias driveflow -keyalg RSA -dname CN=localhost -ext SAN=dns:localhost
 keytool -exportcert -rfc -keystore "$DF_TLS_STORE" -storepass:file "$DF_DB_SECRET" -alias driveflow -file "$DF_TLS_CERT"
 chmod 444 "$runtime"/*
+# The non-root postgres UID must be able to read the public initialization scripts.
+chmod a+r infra/postgres-init.sh infra/runtime-role.sql
 docker compose up --wait --wait-timeout 180 --no-build
 export NODE_EXTRA_CA_CERTS="$DF_TLS_CERT" DF_DEMO_PASSWORD="$(cat "$DF_DEMO_SECRET")" DF_ORIGIN=https://localhost:18445
 node infra/test-race.mjs
+export DF_CAPTURE_DIR="$PWD/evidence"
+mkdir -p "$DF_CAPTURE_DIR"
 (cd frontend && npm run e2e)
 
 
