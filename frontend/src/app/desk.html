@@ -305,7 +305,8 @@
       @for (a of audit; track a['id']) {
         <p>
           {{ fmt(a['occurredAt']) }} · {{ a['action'] }} · {{ a['objectType'] }} ·
-          {{ a['actorId'] }}
+          {{ a['actorId'] || 'Sistema' }}<br />
+          Objeto {{ a['objectId'] }} · Solicitud {{ a['requestId'] }}
         </p>
       }
       <div class="actions">

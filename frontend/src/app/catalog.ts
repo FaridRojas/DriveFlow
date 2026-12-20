@@ -110,7 +110,9 @@ type Row = Record<string, any>;
         }
       </form>
     }
-    <p role="status">{{ message }}</p>
+    <p role="status" aria-atomic="true" [class.conflict]="message.startsWith('Cruces')">
+      {{ message }}
+    </p>
     <div class="cards">
       @for (r of rows; track r['id']) {
         <article>
@@ -132,6 +134,14 @@ type Row = Record<string, any>;
                 r['status']
             }}
           </p>
+          @if (calendar && r['endsAt']) {
+            <p>Fin {{ fmt(r['endsAt']) }}</p>
+            @if (r['instructorId']) {
+              <p>{{ refName('teachers', r['instructorId']) }}</p>
+            } @else if (r['vehicleId']) {
+              <p>{{ refName('vehicles', r['vehicleId']) }}</p>
+            }
+          }
           <p>{{ r['enabled'] === false ? 'Inactivo' : '' }}</p>
           @if (type === 'windows' || (!calendar && type !== 'enrollments')) {
             <button class="secondary" (click)="edit(r)">Editar</button>
@@ -224,7 +234,7 @@ export class Catalog implements OnInit {
             .filter((r) => r['role'] === 'INSTRUCTOR')
             .map((r) => [r['id'], r['displayName']]),
           courses: c.map((r) => [r['id'], r['name']]),
-          vehicles: v.map((r) => [r['id'], r['model']]),
+          vehicles: v.map((r) => [r['id'], r['plate'] + ' · ' + r['model']]),
         };
       } else
         this.refs = {
