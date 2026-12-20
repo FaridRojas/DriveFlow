@@ -1,10 +1,14 @@
 name: driveflow-demo
 services:
   postgres:
+    mem_limit: 768m
+    cpus: 2.0
     image: driveflow/postgres:17.12-local
     volumes:
       - pgdemo:/var/lib/postgresql/data
   app:
+    mem_limit: 768m
+    cpus: 2.0
     build:
       args:
         RUNTIME_IMAGE: driveflow/java:21-demo

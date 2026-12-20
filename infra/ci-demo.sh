@@ -22,6 +22,5 @@ node infra/test-service.mjs
 node infra/test-contention.mjs
 export DF_CAPTURE_DIR="$PWD/evidence"
 mkdir -p "$DF_CAPTURE_DIR"
-(cd frontend && npm run e2e)
-
-
+(cd frontend && npm run e2e && node check-live.mjs)
+bash infra/restore-demo.sh | tee evidence/restore.txt
