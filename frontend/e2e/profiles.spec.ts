@@ -14,6 +14,10 @@ test('Perfil estudiante, reserva y cancelación', async ({ page }) => {
   await page.getByLabel('Desde').fill(tomorrow);
   await page.getByLabel('Desde').blur();
   await page.getByLabel('Transmisión').selectOption('AUTOMATIC');
+  await expect(page.getByRole('button', { name: 'Elegir horario' }).first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel('Transmisión')).toHaveValue('AUTOMATIC');
+  await expect(page.getByLabel('Desde')).toHaveValue(tomorrow);
   await page.getByRole('button', { name: 'Elegir horario' }).first().click();
   await page.getByRole('button', { name: 'Confirmar reserva' }).click();
   await expect(page.getByRole('status')).toContainText('Reserva confirmada');
@@ -39,6 +43,13 @@ test('Docente y administración', async ({ page }) => {
   await page.getByRole('button', { name: 'Salir' }).click();
   await expect(page).toHaveURL(/acceso$/);
   await enter(page, 'admin');
+  const car = page.getByLabel('Vehículo', { exact: true });
+  await expect(page.getByRole('button', { name: 'Salir' })).toBeEnabled();
+  const [vehicle] = await car.selectOption({ index: 1 });
+  await expect(page.getByRole('button', { name: 'Salir' })).toBeEnabled();
+  await page.reload();
+  await expect(car).toHaveValue(vehicle);
+  await car.selectOption('');
   await page.getByRole('link', { name: 'Indicadores' }).click();
   await expect(page.getByRole('heading', { name: 'Clases dictadas' })).toBeVisible();
   await page.getByRole('link', { name: 'Catálogos' }).click();

@@ -185,15 +185,35 @@ describe('Portales', () => {
     await d.close([{ bookingId: 'b', present: false }]);
     expect(router.navigateByUrl).toHaveBeenCalledWith('/instructor/agenda');
   });
+  it('restaura la búsqueda del titular sin compartirla con otro alumno', async () => {
+    const d = desk('STUDENT', '/alumno/reservar');
+    d.filtered({
+      kind: 'PRACTICE',
+      transmission: 'AUTOMATIC',
+      instructor: 'i',
+      week: true,
+      date: d.date,
+    });
+    const next = desk('STUDENT', '/alumno/reservar');
+    expect(next.transmission).toBe('AUTOMATIC');
+    expect(next.week).toBe(true);
+    expect(next.instructor).toBe('i');
+    api.session.mockReturnValue({ id: 'z', role: 'STUDENT', displayName: 'Otro' });
+    const other = TestBed.runInInjectionContext(() => new Desk());
+    expect(other.transmission).toBe('');
+  });
   it('administra filtros, matrículas e indicadores', async () => {
     const d = desk('ADMIN', '/admin/agenda');
     d.status = 'BOOKED';
     d.agendaTeacher = 'i';
+    d.agendaVehicle = 'v';
     d.agendaFrom = '2027-01-01';
     d.agendaTo = '2027-02-01';
     await d.load();
     expect(api.all).toHaveBeenCalledWith(expect.stringContaining('instructorId=i'));
+    expect(api.all).toHaveBeenCalledWith(expect.stringContaining('vehicleId=v'));
     d.reload();
+    expect(desk('ADMIN', '/admin/agenda').agendaVehicle).toBe('v');
     const a = desk('ADMIN', '/admin/reservar');
     await a.load();
     expect(a.enrollments[0]['name']).toContain('Curso');

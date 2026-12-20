@@ -162,6 +162,14 @@
                 }
               </select></label
             >
+            <label
+              >Vehículo<select [(ngModel)]="agendaVehicle" (change)="reload()">
+                <option value="">Todos</option>
+                @for (v of vehicles; track v['id']) {
+                  <option [value]="v['id']">{{ v['plate'] }} · {{ v['model'] }}</option>
+                }
+              </select></label
+            >
           }
         </div>
         <label

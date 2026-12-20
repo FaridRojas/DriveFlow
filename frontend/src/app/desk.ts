@@ -77,15 +77,16 @@ export class Desk implements OnInit, OnDestroy {
     this.links.find((l) => l[1] === this.router.url)?.[0] ??
     (this.page === 'avisos' ? 'Avisos' : 'Cerrar clase');
   date = localStorage.getItem('df-date') ?? today(1);
-  kind = 'PRACTICE';
-  transmission = '';
+  private readonly filterKey = 'df-search/' + this.user.id + '/';
+  kind = sessionStorage.getItem(this.filterKey + 'kind') ?? 'PRACTICE';
+  transmission = sessionStorage.getItem(this.filterKey + 'transmission') ?? '';
   en = '';
   status = localStorage.getItem('df-status') ?? '';
   reason = '';
   key = '';
-  week = false;
+  week = sessionStorage.getItem(this.filterKey + 'week') === 'true';
   showCalendar = false;
-  instructor = '';
+  instructor = sessionStorage.getItem(this.filterKey + 'instructor') ?? '';
   generation = 0;
   agenda: Row[] = [];
   enrollments: Row[] = [];
@@ -120,6 +121,8 @@ export class Desk implements OnInit, OnDestroy {
   periodTo = localStorage.getItem('df-report-to') ?? today(1);
   agendaFrom = localStorage.getItem('df-agenda-from') ?? '';
   agendaTo = localStorage.getItem('df-agenda-to') ?? '';
+  vehicles: Row[] = [];
+  agendaVehicle = sessionStorage.getItem(this.filterKey + 'vehicle') ?? '';
   agendaTeacher = localStorage.getItem('df-agenda-teacher') ?? '';
   latest: Row | null = null;
   now = Date.now();
@@ -299,7 +302,11 @@ export class Desk implements OnInit, OnDestroy {
       if (this.agendaFrom) q.set('from', this.agendaFrom + 'T00:00:00-05:00');
       if (this.agendaTo) q.set('to', this.agendaTo + 'T00:00:00-05:00');
       if (this.role === 'ADMIN') {
-        this.teachers = await this.api.all<Row>('availability/instructors');
+        [this.teachers, this.vehicles] = await Promise.all([
+          this.api.all<Row>('availability/instructors'),
+          this.api.all<Row>('vehicles'),
+        ]);
+        if (this.agendaVehicle) q.set('vehicleId', this.agendaVehicle);
         if (this.agendaTeacher) q.set('instructorId', this.agendaTeacher);
       }
     }
@@ -365,6 +372,11 @@ export class Desk implements OnInit, OnDestroy {
   }
   filtered(f: Filters) {
     Object.assign(this, f);
+    if (!this.moving) {
+      for (const key of ['kind', 'transmission', 'week', 'instructor'] as const) {
+        sessionStorage.setItem(this.filterKey + key, String(f[key]));
+      }
+    }
     void this.filter();
   }
   async reserve() {
@@ -471,6 +483,7 @@ export class Desk implements OnInit, OnDestroy {
     this.detail = null;
   }
   reload() {
+    sessionStorage.setItem(this.filterKey + 'vehicle', this.agendaVehicle);
     localStorage.setItem('df-agenda-teacher', this.agendaTeacher);
     localStorage.setItem('df-agenda-from', this.agendaFrom);
     localStorage.setItem('df-agenda-to', this.agendaTo);
