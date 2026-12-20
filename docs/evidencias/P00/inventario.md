@@ -19,3 +19,5 @@ Recursos de la validación anterior disponibles al realizar el inventario, bajo 
 La verificación de compatibilidad, versiones de imágenes, plugins, dependencias y controles de servicio continúa durante las fases correspondientes.
 
 Registro de arranque del 2026-12-20T02:50:52.0893711-05:00.
+
+2026-12-20T02:56:15.4853793-05:00 — Temurin 21.0.12+8 (Adoptium, ZIP comprobado contra SHA-256 de la API), Gradle 9.6.0 (suma en wrapper), Node 24.18.1, npm 11.19.0 y PostgreSQL EDB 17.10 en %LOCALAPPDATA%\DriveFlow. Clúster nuevo con SCRAM en 127.0.0.1:55439. Git anfitrión 2.40.1.windows.1. Docker y Jenkins ausentes del PATH Windows. DriveFlow-CI en preparación por separado.

@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.0'
+    id 'jacoco'
+}
+group = 'co.driveflow'
+version = '0.1.0'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+repositories { mavenCentral() }
+dependencies {
+    implementation platform('org.springframework.boot:spring-boot-dependencies:4.1.0')
+    implementation enforcedPlatform('org.junit:junit-bom:6.1.2')
+    for (module in ['webmvc','security','jdbc','validation','flyway','websocket','actuator','data-jpa','security-oauth2-resource-server']) {
+        implementation "org.springframework.boot:spring-boot-starter-${module}"
+    }
+    implementation 'org.flywaydb:flyway-core:12.11.0'
+    implementation 'org.flywaydb:flyway-database-postgresql:12.11.0'
+    runtimeOnly 'org.postgresql:postgresql:42.7.13'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.85'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.testcontainers:testcontainers-postgresql:2.0.5'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+dependencyLocking { lockAllConfigurations() }
+test { useJUnitPlatform() }
+jacoco { toolVersion = '0.8.15' }
+jacocoTestReport { reports { xml.required = true } }
+processResources { from('../frontend/dist/driveflow-web/browser') { into 'static' } }
+wrapper { gradleVersion = '9.6.0'; distributionSha256Sum = 'bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01' }

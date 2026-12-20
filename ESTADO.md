@@ -61,3 +61,5 @@ Guardar en docs/evidencias/ una fila por requisito y vínculos a resultados repr
 | RNF08 | | | pendiente | |
 | RNF09 | | | pendiente | |
 | RNF10 | | | pendiente | |
+
+2026-12-20T02:56:15.4853793-05:00 · P00/P01 · Instalación aislada y ng new + npm ci completados (0). Preparados JDK, wrapper y clúster. Sigue la compilación e integración. Véase el inventario.
