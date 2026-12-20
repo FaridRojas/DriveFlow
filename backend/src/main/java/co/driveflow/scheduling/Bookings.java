@@ -25,10 +25,17 @@ public class Bookings {
     public Object mine(){return s.rows("select e.id,c.name,e.status,e.fee_cop as fee from enrollment e join course c on c.id=e.course_id where e.student_id=? order by c.name",Actor.get().id());}
     @GetMapping("/enrollments/{id}/progress")
     public Object progress(@PathVariable UUID id){enrollment(id);return s.rows("select kind,target,reserved,completed,available from v_enrollment_hours where enrollment_id=? order by kind",id);}
-    @GetMapping("/availability")
+    @Transactional @GetMapping("/availability")
     public Object offers(@RequestParam UUID enrollmentId,@RequestParam String kind,@RequestParam OffsetDateTime from,@RequestParam OffsetDateTime to,
-        @RequestParam(required=false) UUID instructorId,@RequestParam(required=false) String transmission){
+        @RequestParam(required=false) UUID instructorId,@RequestParam(required=false) String transmission,@RequestParam(required=false) UUID replacingBookingId){
         require(to.isAfter(from)&&Duration.between(from,to).compareTo(Duration.ofDays(7))<=0,422,"Elige un período de hasta siete días.");
+        if(replacingBookingId!=null){
+            s.lock();var original=detail(replacingBookingId);var a=Actor.get();
+            require((a.admin()||a.id().equals(original.get("studentId")))&&enrollmentId.equals(original.get("enrollmentId"))&&kind.equals(original.get("kind"))&&"BOOKED".equals(original.get("status")),422,"Reserva incompatible.");
+            s.db.update("update booking set status='CANCELLED',cancel_reason='Simulación' where id=?",replacingBookingId);
+            if(kind.equals("PRACTICE"))s.db.update("update calendar_event set status='CANCELLED' where id=?",original.get("eventId"));
+            org.springframework.transaction.interceptor.TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+        }
         var en=enrollment(enrollmentId);require(Set.of("THEORY","PRACTICE").contains(kind),422,"Modalidad inválida.");
         if(!"ACTIVE".equals(en.get("status"))||!balance(enrollmentId,kind))return List.of();
         boolean practice=kind.equals("PRACTICE");
@@ -109,3 +116,4 @@ public class Bookings {
         record(id,key,move?201:200,move?"MOVED":"CANCELLED");return ResponseEntity.status(move?201:200).body(detail(id));
     }
 }
+

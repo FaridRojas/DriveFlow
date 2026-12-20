@@ -2,24 +2,24 @@
 
 Se inició el trabajo en la copia independiente de DriveFlow. Los resultados se registran cuando se comprueban.
 
-**Siguiente acción** — Completar el inventario de herramientas de P00 y preparar el primer arranque de P01.
+**Siguiente acción** — Validar la aplicación empaquetada en las seis combinaciones Playwright y ejecutar integración real en DriveFlow-CI.
 
 Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificada. No marcar como verificada una fase con controles obligatorios pendientes.
 
 | Fase | Objetivo | Estado | Evidencia, bloqueo o siguiente paso |
 |---|---|---|---|
 | P00 | Herramientas, aislamiento y compatibilidad | en curso | [Inventario inicial](docs/evidencias/P00/inventario.md) |
-| P01 | Estructura, compilación y salud | pendiente | |
-| P02 | Flyway, Testcontainers y datos demo | pendiente | |
-| P03 | Cuentas y permisos | pendiente | |
-| P04 | Catálogos, jornadas y disponibilidad | pendiente | |
-| P05 | Primera reserva práctica en Angular | pendiente | |
-| P06 | Teoría, cambio atómico y cancelación | pendiente | |
-| P07 | Asistencia, evaluación y progreso | pendiente | |
-| P08 | Notificaciones y WebSocket | pendiente | |
-| P09 | Indicadores, accesibilidad y carga | pendiente | |
-| P10 | Jenkins, seguridad y recuperación | pendiente | |
-| P11 | Instalación limpia y entrega | pendiente | |
+| P01 | Estructura, compilación y salud | parcial | Compilación Angular y bootJar. Salud HTTPS con PostgreSQL en 127.0.0.1. |
+| P02 | Flyway, Testcontainers y datos demo | parcial | [Flyway y BD01–BD10](docs/evidencias/P02/migracion.md). Testcontainers en ejecución en WSL. |
+| P03 | Cuentas y permisos | parcial | Acceso tres perfiles, renovación y revocación. Revisar matriz de autorización. |
+| P04 | Catálogos, jornadas y disponibilidad | parcial | Catálogos y disponibilidad conectados. Ampliar pruebas de límites. |
+| P05 | Primera reserva práctica en Angular | parcial | [Carrera de dos alumnos](docs/evidencias/P05/carrera.md), idempotencia, aislamiento y reserva desde Chromium 360. |
+| P06 | Teoría, cambio atómico y cancelación | parcial | Última plaza, cambio fallido atómico y cancelación comprobados con infra/test-service.mjs. |
+| P07 | Asistencia, evaluación y progreso | parcial | Cierre, notas, progreso y reseña probados con datos reales de demo. |
+| P08 | Notificaciones y WebSocket | parcial | Buzón persistente probado. Medir WebSocket y recordatorio. |
+| P09 | Indicadores, accesibilidad y carga | parcial | Indicadores y auditoría consultados. Matriz de navegador en ejecución. |
+| P10 | Jenkins, seguridad y recuperación | parcial | Docker 29.7.1 y Compose 5.2.0 confirmados en WSL. Ensayar respaldo y pipeline. |
+| P11 | Instalación limpia y entrega | parcial | Demo Windows disponible. Completar reproducibilidad y documentación. |
 
 ## Bitácora
 
@@ -63,3 +63,5 @@ Guardar en docs/evidencias/ una fila por requisito y vínculos a resultados repr
 | RNF10 | | | pendiente | |
 
 2026-12-20T02:56:15.4853793-05:00 · P00/P01 · Instalación aislada y ng new + npm ci completados (0). Preparados JDK, wrapper y clúster. Sigue la compilación e integración. Véase el inventario.
+
+2026-12-20T03:04:58.4029205-05:00 · P03–P09 · node infra/test-service.mjs (0): carrera por teoría 201/409, sustitución y reversión, cierre incompleto rechazado, cinco notas, avance +1, reseña, aviso, informe, auditoría y revocación. Playwright Chromium 360: 2/2. PostgreSQL: cero prácticas huérfanas. Sigue matriz completa y medición.

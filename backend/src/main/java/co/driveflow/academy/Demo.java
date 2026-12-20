@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 @Component @Profile("demo")
 public class Demo implements ApplicationRunner {
-    final JdbcClient db; final Argon2PasswordEncoder hash;
+    @org.springframework.beans.factory.annotation.Value("${df.demo.password}") String demoPassword; final JdbcClient db; final Argon2PasswordEncoder hash;
     public Demo(JdbcClient db,Argon2PasswordEncoder hash){this.db=db;this.hash=hash;}
     UUID user(String name,String role,String password){
         UUID id=db.sql("insert into app_user(email,display_name,password_hash,role) values(?,?,?,?) returning id")
@@ -18,7 +18,7 @@ public class Demo implements ApplicationRunner {
     }
     @Transactional public void run(ApplicationArguments args){
         if(db.sql("select exists(select from app_user)").query(Boolean.class).single())return;
-        String password=Objects.requireNonNull(System.getenv("DF_DEMO_PASSWORD"));
+        String password=demoPassword;
         UUID admin=user("admin","ADMIN",password);
         UUID course=db.sql("insert into course(code,name,practice_hours,theory_hours,fee_cop) values('B1','Conducción particular',10,4,950000) returning id").query(UUID.class).single();
         db.sql("insert into course(code,name,practice_hours,theory_hours,fee_cop) values('A2','Curso de motocicleta',8,2,690000)").update();
@@ -55,3 +55,4 @@ public class Demo implements ApplicationRunner {
         }
     }
 }
+
