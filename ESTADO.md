@@ -4,7 +4,7 @@ DriveFlow se ejecuta en [la demo local](https://127.0.0.1:18446/acceso). Consult
 
 **Entrega local** — [Jenkins #8](http://127.0.0.1:18081/job/DriveFlow/8/) aprobó y desplegó 87de2e7. [Evidencia y huellas](docs/evidencias/P10/entrega.md) · [Guion y comprobación final](docs/evidencias/P11/entrega.md) · [Resultados de carga](docs/evidencias/P09/carga.md).
 
-**Siguiente acción** — Completar la matriz de permisos por operación y la revisión de accesibilidad. Antes de cualquier actualización repetir el pipeline completo desde la rama local.
+**Siguiente acción** — Completar la validación visual y la nueva entrega con Jenkins. Antes de cualquier actualización repetir el pipeline completo desde la rama local.
 
 Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificada. No marcar como verificada una fase con controles obligatorios pendientes.
 
@@ -20,7 +20,7 @@ Valores de estado permitidos: pendiente, en curso, parcial, bloqueada, verificad
 | P07 | Asistencia, evaluación y progreso | verificada | [Asistencia y avance](docs/evidencias/P07/pruebas.md). Verificado el paso a COMPLETED al alcanzar los dos objetivos. |
 | P08 | Notificaciones y WebSocket | verificada | [Canal, desconexión, respaldo y aviso único](docs/evidencias/P08/canal.md). |
 | P09 | Indicadores, accesibilidad y carga | parcial | [Mediciones y capturas](docs/evidencias/P09/carga.md). Límites conjuntos de CPU y memoria probados. Revisión integral de accesibilidad pendiente. |
-| P10 | Jenkins, seguridad y recuperación | parcial | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Bloqueo real en #7 y rechazo controlado de ID de imagen incorrecto. Sin inyección en otra rama. |
+| P10 | Jenkins, seguridad y recuperación | parcial | [Jenkins, escaneos y recuperación](docs/evidencias/P10/entrega.md). Bloqueo real en #7 y rechazo controlado de ID de imagen incorrecto. [Prueba JUnit aislada](docs/evidencias/P10/negativo.md) verificada. |
 | P11 | Instalación limpia y entrega | verificada | [Instalación, demo y guion](docs/evidencias/P11/entrega.md). [Guía aprobada por el usuario](docs/evidencias/P11/reporte-usuario.md). |
 
 ## Bitácora
@@ -41,10 +41,10 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 | RF02 | Altas, desactivación, último administrador y acceso denegado. Bajas con clase rechazadas | Windows y WSL · PostgreSQL 17 | verificada | [P03](docs/evidencias/P03/pruebas.md) |
 | RF03 | Matrícula duplicada, tarifa conservada y objetivos congelados | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
 | RF04 | Placa normalizada, kilometraje y baja | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
-| RF05 | Jornada, recorte y rol ajeno. Falta recorrido completo de repeticiones | Windows y WSL · PostgreSQL 17 | parcial | [P04](docs/evidencias/P04/pruebas.md) |
+| RF05 | Jornada, recorte y rol ajeno. Serie de 52 y reversión | Windows y WSL · PostgreSQL 17 | verificada | [P04](docs/evidencias/P04/pruebas.md) |
 | RF06 | Bloqueos y conflicto. Falta desglose visual de los cruces | Windows y WSL · PostgreSQL 17 | parcial | [P04](docs/evidencias/P04/pruebas.md) |
 | RF07 | Plaza final 201/409, alta y capacidad entre 2 y 50 | Windows y WSL · PostgreSQL 17 | verificada | [P06](docs/evidencias/P06/pruebas.md) |
-| RF08 | Día, semana y transmisión. Faltan combinaciones de borde | Windows y WSL · PostgreSQL 17 | parcial | [P09](docs/evidencias/P09/carga.md) |
+| RF08 | Día, semana, límite de siete días, transmisión y recursos inactivos | Windows y WSL · PostgreSQL 17 | verificada | [P09](docs/evidencias/P09/carga.md) |
 | RF09 | Dos alumnos por un automático, repetición del ganador y alta por administración | Windows y WSL · PostgreSQL 17 | verificada | [P05](docs/evidencias/P05/carrera.md) |
 | RF10 | Reversión, cambio con saldo cero y cancelación | Windows y WSL · PostgreSQL 17 | verificada | [P06](docs/evidencias/P06/pruebas.md) |
 | RF11 | Fecha, estado, docente y vehículo. Filtro de vehículo tras recargar | Windows y WSL · PostgreSQL 17 | verificada | [P11](docs/evidencias/P11/entrega.md) |
@@ -89,7 +89,7 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 
 ## Límites de la revisión
 
-- Quedan sin agotar las combinaciones de rol y titularidad sobre escrituras, el cotejo íntegro de auditoría y los estados visuales de todos los cruces y repeticiones de jornada.
+- La [conciliación de auditoría](docs/evidencias/P10/conciliacion.md) abarca las transacciones de negocio del conjunto desechable. La matriz de métodos HTTP usa recursos representativos, con y sin titularidad.
 - Las pruebas de accesibilidad son parciales. Quedan la revisión humana, tecnologías de asistencia y pruebas de uso prolongado.
 - El entorno CI reutiliza un agente privado con un ejecutor. La distribución tiene 5 GB. El ensayo de 8 GiB compartidos se ejecutó en Windows. Los locks históricos conservan sus detecciones de Trivy y se reservan para ensayos aislados.
 - El servidor usa Spring JDBC y Flyway. La agenda serializa escrituras mediante un bloqueo asesor común. Ver [decisiones](docs/decisiones/entrega.md) y [concurrencia](docs/decisiones/agenda.md). No se ha autorizado ni efectuado una publicación externa.
@@ -103,3 +103,5 @@ Resultados del agente con PostgreSQL 17.10 en Windows y Testcontainers y 17.12 e
 13:01 -05 · P04. [Calendario](docs/evidencias/P04/pruebas.md) y [formulario de flota](docs/evidencias/P04/formulario-flota.md) en la misma línea de integración. Testcontainers (0), 52 fechas, 4/2/4 y reversión de serie. Próximo control de interfaz y ensayo negativo separado.
 
 15:45 -05 · P10. Se retomó la sesión con el resultado de Testcontainers de las 13:01. Commit a865412 a las 15:43. [Ensayo negativo](docs/evidencias/P10/negativo.md) en trabajo aislado (FAILURE esperado, lanzador 0). La demo siguió en 87de2e7. Siguiente paso, validar y promocionar la rama de integración con copia privada.
+
+15:49 -05 · P09/P10. Jenkins #9 de 41b91c8 (1). 41 pruebas Angular y 994/1018 líneas Java. SonarQube midió 87,1 % nuevo y 0 % de duplicación. Bloqueó por dos literales repetidos de CalendarAdmin y complejidad 25 en el comando de catálogo. Se extrajeron las constantes y la validación numérica. Sigue comprobar la interfaz y repetir todos los controles.

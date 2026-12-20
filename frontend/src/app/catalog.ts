@@ -272,30 +272,31 @@ export class Catalog implements OnInit {
     }
     this.original = { ...this.form };
   }
-  private command() {
-    const data = { ...this.form };
-    for (const [k, label, t] of this.fields) {
-      if (data[k] === '' || data[k] == null) {
-        const required = k !== 'repeatWeeks' && (!this.editing || this.original[k] != null);
-        if (t === 'number' && required) throw new Error(`Completa el campo ${label}.`);
-        delete data[k];
-        continue;
-      }
-      if (t === 'number') {
-        const [min, max] = this.limits[k];
-        if (!Number.isInteger(data[k]) || data[k] < min || data[k] > max) {
-          throw new Error(
-            `En ${label} escribe un número entero entre ${min} y ${max}, sin separadores.`,
-          );
-        }
-      }
-      if (t === 'datetime-local') data[k] += ':00-05:00';
+  private checkNumber(key: string, label: string, value: unknown) {
+    const [min, max] = this.limits[key];
+    if (typeof value !== 'number' || !Number.isInteger(value) || value < min || value > max) {
+      throw new Error(
+        `En ${label} escribe un número entero entre ${min} y ${max}, sin separadores.`,
+      );
     }
+  }
+  private fieldsToSend() {
+    const data = { ...this.form };
+    for (const [key, label, type] of this.fields) {
+      if (data[key] === '' || data[key] == null) {
+        const required = key !== 'repeatWeeks' && (!this.editing || this.original[key] != null);
+        if (type === 'number' && required) throw new Error(`Completa el campo ${label}.`);
+        delete data[key];
+      } else if (type === 'number') this.checkNumber(key, label, data[key]);
+      else if (type === 'datetime-local') data[key] += ':00-05:00';
+    }
+    return data;
+  }
+  private command() {
+    const data = this.fieldsToSend();
     if (this.editing && !this.calendar) {
       for (const key of Object.keys(data)) if (data[key] === this.original[key]) delete data[key];
-      if (!Object.keys(data).length) {
-        return null;
-      }
+      if (!Object.keys(data).length) return null;
     }
     if (this.instructor) data['instructorId'] = this.api.session()!.id;
     return data;

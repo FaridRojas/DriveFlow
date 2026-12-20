@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1")
 public class CalendarAdmin {
+  private static final String START_COLUMN = "starts_at";
+  private static final String END_COLUMN = "ends_at";
   private static final String WINDOWS = "windows";
   private static final String INSTRUCTOR_ID = "instructor_id";
   private static final String THEORY_SESSIONS = "theory-sessions";
@@ -162,9 +164,9 @@ public class CalendarAdmin {
                 ranges.add(
                     row.get("label")
                         + " del "
-                        + format.format(((java.sql.Timestamp) row.get("starts_at")).toInstant())
+                        + format.format(((java.sql.Timestamp) row.get(START_COLUMN)).toInstant())
                         + " al "
-                        + format.format(((java.sql.Timestamp) row.get("ends_at")).toInstant())));
+                        + format.format(((java.sql.Timestamp) row.get(END_COLUMN)).toInstant())));
     if (rows.size() > 5) ranges.add("Hay más cruces en la agenda");
     throw new org.springframework.web.server.ResponseStatusException(
         org.springframework.http.HttpStatus.CONFLICT,
@@ -226,8 +228,8 @@ public class CalendarAdmin {
             "select exists(select from calendar_event where instructor_id=? and status='PLANNED'"
                 + " and starts_at<? and ends_at>? and (starts_at<? or ends_at>?))",
             w.get(INSTRUCTOR_ID),
-            w.get("ends_at"),
-            w.get("starts_at"),
+            w.get(END_COLUMN),
+            w.get(START_COLUMN),
             e.startsAt(),
             e.endsAt()),
         409,
@@ -251,8 +253,8 @@ public class CalendarAdmin {
               "select exists(select from calendar_event where instructor_id=? and status='PLANNED'"
                   + " and starts_at<? and ends_at>?)",
               w.get(INSTRUCTOR_ID),
-              w.get("ends_at"),
-              w.get("starts_at")),
+              w.get(END_COLUMN),
+              w.get(START_COLUMN)),
           409,
           "La jornada tiene clases o bloqueos.");
       s.db.update("delete from work_window where id=?", id);
